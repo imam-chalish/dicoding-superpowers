@@ -37,4 +37,4 @@ digraph when_to_use {
 **Shared state:** Agents would interfere (editing same files, using same resources)
 
 
-Terapkan hanya dengan izin delegasi yang berlaku. Tetapkan satu pertanyaan, batas file, sumber dan format bukti per agen. Untuk eksplorasi gunakan baca saja. Jika dua temuan bergantung pada kontrak yang sama, tetapkan kontraknya dulu. Periksa silang hasil, laporkan konflik sumber dan tangani integrasi secara terpusat. Jangan menjalankan proses yang berebut database, worktree atau bundle.
+Delegate only when authorized. Give each agent one question, file boundaries, sources and a format for reporting evidence. Keep exploration read-only. Settle shared contracts first. Cross-check findings, report conflicting sources and integrate centrally. Avoid concurrent operations that compete for a database, worktree or bundle.

@@ -1,70 +1,52 @@
 ---
 name: dicoding-design
-description: "Compare approaches and document technical decisions. Eksplorasi codebase, brainstorming alternatif, keputusan arsitektur, dan spec teknis untuk card atau PR Dicoding. Cocok untuk desain Domain, data, integrasi, Web, UI, dan refactor. Untuk pembagian PR atau langkah coding saja gunakan dicoding-writing-plans."
+description: Explore technical approaches and write a Dicoding design spec for a feature or refactor. Use dicoding-writing-plans for PR splits and task lists.
 ---
 
-# Rancang solusi
+# Design
 
 ## Project context
 
 Use the language requested by the user. Treat “Vault” as the project notes folder identified by the user or repository instructions. Use available project standards, examples, and review notes. If a source is unavailable, identify what could not be verified. Honor repository requirements and keep private notes outside public artifacts. The bundled upstream texts are methodological references. Follow the scope and authorization rules in this skill.
 
-## Dasar Superpowers dan penyesuaian Dicoding
+## Method and boundaries
 
-Untuk desain substantif baca [brainstorming lengkap](references/upstream/brainstorming.md) dari Look Before You Ask sampai The Written Design dan gunakan [pemeriksaan implementer](references/upstream/builder-check-prompt.md). Gunakan prosedur eksplorasi, pendekatan, playback, ukuran desain, penulisan dan builder check. Ganti aturan giliran pesan, approval, penyimpanan dan handoff dengan aturan lokal. Diskusi progresif boleh singkat. Kelengkapan dokumen tetap wajib, termasuk saat hanya ada satu keputusan atau semua pilihan sudah jelas. Untuk investigasi independen gunakan [parallel agents](references/upstream/dispatching-parallel-agents.md) sesuai izin.
+Read [brainstorming](references/upstream/brainstorming.md) from Look Before You Ask through The Written Design and the [builder check](references/upstream/builder-check-prompt.md). Apply exploration, comparison, playback, sizing and design review. For authorized independent work see [parallel agents](references/upstream/dispatching-parallel-agents.md). Even a short discussion needs a complete design.
 
-Salinan upstream adalah referensi metode pada revisi yang ditautkan di akhir dokumen. Gunakan hanya bagian yang sesuai tahap. Aturan lokal di sini mengatur alur, visual, lokasi Vault, otorisasi, dan batas pekerjaan. Abaikan pemanggilan otomatis skill lain, skrip, server, worktree, staging, commit, publikasi, cleanup dan gerbang persetujuan upstream. Rujukan internal upstream bukan dependensi runtime. Jangan mengganti isi upstream dengan ringkasan ketika memperbarui versi. Bandingkan perubahan sumber dengan adaptasi lokal dan uji kembali.
+Use only the upstream sections relevant to the current stage. Local instructions govern scope, presentation, storage and authorization. Upstream references do not automatically trigger other skills, scripts, servers, worktrees, approvals, staging, commits, publication or cleanup. Preserve upstream documents in full. Compare changes against local adaptations and retest when updating them.
 
-## Ritme diskusi dan batas keputusan
+Check available evidence and existing decisions before asking questions. Distinguish business requirements, visible behavior and implementation choices. A layout alone does not determine storage. Resolve routine details using project conventions. Ask only about material gaps that affect the requested work. Keep authorization separate from design decisions.
 
-Saring sebelum bertanya. Periksa keputusan pengguna, PRD, Basecamp dan komentar, Figma relevan serta guideline, pola kode beserta test dan indeks review yang berlaku dalam batas akses uji. Lakukan pemeriksaan sendiri. Bedakan fakta bisnis, perilaku visual, dan keputusan internal. Jangan simpulkan struktur penyimpanan dari layout. Bila sumber bertentangan atau kurang, klarifikasi hanya dampak material yang masih menghalangi pekerjaan.
+## Establish the constraints
 
-Terapkan otomatis ketentuan yang jelas, pilihan rutin dan solusi yang jelas unggul untuk konteks ini. Jelaskan singkat alasan pilihan penting tanpa meminta konfirmasi. Diskusikan arsitektur hanya jika setelah penyaringan masih ada minimal dua pendekatan layak, tidak ada pemenang jelas, konsekuensi signifikan dan preferensi pengguna benar-benar menentukan pilihan. Jika sudah didelegasikan, rekomendasikan dan lanjut. Nol pertanyaan sah. Jangan jadikan pencarian sumber atau melanjutkan proses sebagai opsi arsitektur. Aturan otorisasi tindakan tetap berlaku.
+Read the requirements summary or original card and latest decisions. For exploration only, report findings and evidence limits without committing to a solution or coding.
 
-Saat brainstorming interaktif, bahas satu keputusan arsitektur yang berdampak pada satu waktu. Mulai dari masalah dan contoh kegagalan yang nyata. Perlihatkan dampak alternatif dengan data yang sama, rekomendasi, risiko, dan kondisi yang akan mengubahnya. Kalau ingin mendalami, jelaskan lapis berikutnya (alur, struktur, lalu kode) sesuai pertanyaan pengguna sebelum meminta pilihan.
+- Identify checkout and base. Read AGENTS.md, docs/README.md, applicable guidelines, project standards and relevant review lessons across features. Check PRD, Basecamp comments and relevant design frames. Trace one or two close implementations with tests from input to result.
+- Separate merged contracts, other PR proposals and assumptions. Link source lines or review comments. Explain what can be reused and where it stops fitting.
+- When authorized and useful, assign independent read-only investigations with clear questions, sources and evidence requirements. Cross-check conclusions. Investigate directly for small tasks or when delegation is unavailable.
 
-Gunakan kriteria penyaringan di atas juga saat membahas kepemilikan aturan dan batas transaksi. Jika pengguna mendelegasikan, pilih dan sebut alasannya. Bila perlu pilihan interaktif, beri nama opsi yang menjelaskan akibatnya, ruang untuk meminta contoh atau menunda, serta jawaban bebas. Jangan menafsirkan diam sebagai persetujuan. Tahan hanya bagian yang tergantung keputusan tersebut. Jika tidak ada pilihan material langsung rangkum.
+## Discuss material decisions
 
-Pisahkan penjelasan belajar di chat dari spec ringkas (sekitar 4–7 menit baca). Simpan keputusan, alasan, alternatif inti, satu contoh dan risiko tersisa. Tidak ada kuota keputusan. Tandai pertanyaan produk untuk pemiliknya. Draf noninteraktif tetap boleh dibuat bila diminta.
+Present one issue at a time in interactive discussions. Explain the problem first, compare feasible approaches on the same concrete example, show consequences and recommend one. Include the existing pattern when viable. Describe failure behavior, cost and what would change the recommendation.
 
-Pisahkan kebutuhan dari pilihan engineering. Baca understanding atau card dan keputusan terbaru lebih dulu. Kalau diminta eksplorasi saja, laporkan temuan dan batas bukti. Jangan langsung membuat keputusan atau coding.
+Discuss a choice only when multiple viable paths remain, the consequences matter, no clear winner exists and user preference is decisive. Apply this to ownership of rules and transaction boundaries. Do not reopen decisions already settled by evidence. If the user delegates a choice, decide and give the reason.
 
-## Temukan batas yang nyata
+Label options by outcome and allow free-form replies, deferral or requests for examples. Silence is not approval. Hold only dependent work. When nothing needs a decision, summarize directly. Keep product questions with their owners.
 
-- Tentukan checkout dan base yang tepat. Baca AGENTS.md, docs/README.md, guideline terkait, serta bagian relevan dari standar eksekusi proyek dan indeks pelajaran review bila tersedia. Cari pelajaran lintas PR terkait masalah ini, termasuk di luar stack. Telusuri satu atau dua implementasi terdekat beserta test dari input hingga hasil.
-- Bedakan kontrak yang sudah merge, usulan PR lain dan asumsi. Berikan tautan baris atau komentar reviewer yang mendasari keputusan. Sebut yang bisa dipakai ulang dan bagian yang tidak cocok beserta alasannya.
-- Jika diizinkan dan memang menghemat waktu, delegasikan eksplorasi independen secara paralel, misalnya pola repo, histori review, dan dependensi. Beri batas baca saja serta pertanyaan dan bukti yang diperlukan. Periksa silang kesimpulan utama sendiri. Untuk kasus kecil atau saat delegasi tidak tersedia, telusuri langsung.
+Teach conversationally in chat. Use neutral prose in the spec. Select visuals for relationships or trace values through a decision. Verify facts in the checkout. Keep comparison cells short.
 
-## Diskusikan keputusan
+## Record decisions once
 
-Saat berdiskusi di chat, jelaskan pilihan dengan gaya mentor. Di spec.md gunakan bahasa netral. Catat masalah, keputusan, alasan dan konsekuensi dengan contoh seperlunya. Hindari transkrip diskusi, pertanyaan pengajaran dan rincian checklist implementasi.
+For requested designs, write `spec.md` in the task notes. Link requirements and cover context, intent, boundaries, failures to prevent, cross-PR rules, alternatives, status, rationale, sample data, failure paths and implementation freedom. Identify sources and avoid copying the whole brief. Aim for a four-to-seven-minute read. Provide a noninteractive draft when requested.
 
-Pilih satu kasus konkret. Tunjukkan perubahan data atau pengalaman pengguna terlebih dulu. Untuk keputusan bermakna, bandingkan dua atau tiga opsi yang layak memakai kasus dan kriteria sama. Sertakan mengikuti pola lama bila masuk akal. Jelaskan kegagalan, biaya, risiko, dan kondisi yang akan mengubah rekomendasi. Jika kontrak sudah menentukan satu pilihan, tunjukkan sumbernya tanpa membuat alternatif semu.
+The spec must stand alone. Show minimum input, automatic defaults, later edits, and failure consequences. On revision check permitted roadmaps and plans for decisions missing from the spec. Keep proposed choices distinct from approved product rules. Reconcile examples and open questions within scope. Report outstanding discrepancies elsewhere.
 
-Gunakan contoh sebagai gaya, verifikasi fakta di checkout. Pilih diagram relasi untuk kepemilikan dan jejak nilai untuk perilaku. Misalnya, visualisasikan dua admin mengurangi stok bersamaan atau Batal dan Tambah pada picker. Hindari paragraf di dalam sel tabel.
+Add a PR-specific spec only for a complex local decision. For small choices record the rationale in the plan. Preserve the notes structure. Keep discussion-only answers in chat. Do not write a spec into the application repository or commit automatically.
 
-Sampaikan rekomendasi dan implikasinya sebelum meminta keputusan penting yang masih terbuka. Tanyakan satu keputusan paling menentukan bila diperlukan. Tangani detail rutin mengikuti repo. Jangan menyebut rekomendasi sebagai persetujuan. Bila diminta membuat draf, tulis pilihan tertunda dan bagian yang aman dilanjutkan.
+## Review
 
-## Simpan keputusan sekali
-
-Untuk permintaan menyusun spec, gunakan `spec.md` di folder eksekusi card dalam Vault. Catat tujuan, batas dan kegagalan yang harus dicegah, aturan lintas PR, alternatif, status dan alasan pilihan, kontrak dengan contoh data, skenario gagal, serta detail yang bebas ditentukan saat implementasi. Tautkan understanding. Tunjukkan sumber, jangan menyalin ulang seluruh PRD.
-
-Jadikan `spec.md` rujukan bersama untuk konteks, alur pengguna dan semua keputusan yang memengaruhi perilaku atau kontrak antar-PR. Pembaca harus dapat mengikuti fitur dari tindakan pertama sampai hasil akhir tanpa membuka checklist implementasi. Tunjukkan input minimum, nilai otomatis, perubahan berikutnya dan akibat jika gagal. Tandai sumber tiap keputusan penting.
-
-Saat merevisi spec, periksa juga roadmap dan plan PR yang diizinkan. Angkat keputusan yang hanya tercatat di sana sesuai statusnya. Bedakan usulan teknis dari keputusan produk. Selaraskan contoh dan keputusan terbuka di dokumen dalam cakupan. Laporkan perbedaan yang tersisa di luar cakupan.
-
-Buat spec lokal dekat plan PR hanya untuk keputusan kompleks yang khusus PR itu. Tautkan spec utama. Untuk perubahan kecil cukup tulis alasan pilihan di plan yang sama. Ikuti struktur Vault yang sudah ada. Untuk diskusi saja jawab di chat. Jangan menulis spec ke repo atau menjalankan commit otomatis.
-
-Cek desain dengan satu kasus sukses dan satu kasus batas. Pastikan pembaca bisa melihat siapa yang memiliki aturan, apa yang disimpan, dan apa yang tetap utuh jika operasi gagal. Untuk lintas engineer, tunjukkan kontrak yang perlu disepakati.
-
-## Kelengkapan spec dan pemeriksaan akhir
-
-Gunakan [panduan spec](references/spec-check.md) saat menyusun atau meninjau spec. Periksa semua bagian yang relevan sebelum handoff. Jangan membatasi isi teknis berdasarkan durasi diskusi.
-
-## Prosedur desain
-
-Untuk brainstorming atau spec substansial baca [panduan diskusi dan pemeriksaan spec](references/brainstorming.md). Pada eksplorasi independen yang diizinkan gunakan [panduan paralel](references/parallel.md). Handoff ke perencanaan hanya dalam cakupan yang diminta. Tidak ada auto-commit atau kewajiban membuka server visual.
+Read the [discussion guide](references/brainstorming.md) and [spec checklist](references/spec-check.md) for substantive designs. For authorized parallel work follow [parallel guidance](references/parallel.md). Trace success and a boundary failure, showing who owns each rule, what persists and what remains unchanged. Identify contracts engineers need to share. Proceed to planning only within the requested scope.
 
 ---
 
-Adaptasi lokal [obra/superpowers](https://github.com/obra/superpowers/tree/522986dabe61efd8bee711a6ffe30df679cf6195/skills) dari brainstorming, builder-check-prompt dan dispatching-parallel-agents. Lihat [lisensi MIT](LICENSE.superpowers). Tidak perlu memasang plugin upstream.
+Adapted from [obra/superpowers](https://github.com/obra/superpowers/tree/522986dabe61efd8bee711a6ffe30df679cf6195/skills). See the [MIT license](LICENSE.superpowers). No separate Superpowers installation is required.

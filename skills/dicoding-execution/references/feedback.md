@@ -37,4 +37,4 @@ Push back when:
 - Reference working tests/code
 - Involve your human partner if architectural
 
-Periksa komentar terhadap revisi saat ini. Bedakan pertanyaan, preferensi dan bug. Lanjutkan poin independen yang jelas. Uji koreksi dan periksa pola serupa dalam scope. Jangan membalas di GitHub atau menyelesaikan thread tanpa instruksi pengguna.
+Check feedback against the current revision. Distinguish questions, preferences and bugs. Continue clear independent items. Test corrections and look for similar patterns in scope. Only reply on GitHub or resolve threads when instructed by the user.

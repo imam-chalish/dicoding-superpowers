@@ -37,19 +37,19 @@ digraph when_to_use {
 **Shared state:** Agents would interfere (editing same files, using same resources)
 
 
-Terapkan hanya dengan izin delegasi yang berlaku. Tetapkan satu pertanyaan, batas file, sumber dan format bukti per agen. Untuk eksplorasi gunakan baca saja. Jika dua temuan bergantung pada kontrak yang sama, tetapkan kontraknya dulu. Periksa silang hasil, laporkan konflik sumber dan tangani integrasi secara terpusat. Jangan menjalankan proses yang berebut database, worktree atau bundle.
+Delegate only when authorized. Give each agent one question, file boundaries, sources and a format for reporting evidence. Keep exploration read-only. Settle shared contracts first. Cross-check findings, report conflicting sources and integrate centrally. Avoid concurrent operations that compete for a database, worktree or bundle.
 
-## Handoff implementasi
+## Implementation handoff
 
-Gunakan satu implementer untuk perubahan terkait. Bila delegasi diizinkan dan bermanfaat, berikan konteks, spec, task lengkap, constraint, baseline, kepemilikan file, dan bukti yang diharapkan. Jangan delegasikan stage, commit, publish atau cleanup. Gunakan proses repo untuk preflight.
+Keep related changes with one implementer. When authorized and useful, provide context, spec, full task, constraints, baseline, file ownership and expected evidence. Never delegate staging, commits, publishing or cleanup. Follow the repository preflight process.
 
 ### 2. Handle the report
 
 Implementer subagents report one of four statuses. Handle each appropriately:
 
-- DONE — periksa diff dan uji bukti.
-- DONE_WITH_CONCERNS — selidiki dampak kekhawatiran pada integrasi.
-- NEEDS_CONTEXT — berikan kontrak yang hilang sebelum melanjutkan.
-- BLOCKED — periksa dependensi, ambil alih jika bisa. Jangan ulangi penugasan tanpa informasi baru.
+- DONE — review the diff and verify test evidence.
+- DONE_WITH_CONCERNS — investigate the integration impact.
+- NEEDS_CONTEXT — provide the missing contract before continuing.
+- BLOCKED — check dependencies and take over where possible. Avoid reassigning without new information.
 
-Untuk reviewer independen berikan batas diff dan spec. Minta temuan dengan lokasi dan dampak. Cek kesesuaian spec kemudian kualitas. Verifikasi temuan sebelum revisi. Tinjau integrasi akhir tanpa menduplikasi preflight.
+Give independent reviewers the diff boundaries and spec. Request findings with locations and impact. Check spec compliance before quality. Verify findings before revising. Review final integration without duplicating preflight.

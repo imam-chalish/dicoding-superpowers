@@ -65,7 +65,7 @@ notes/reading-list/
         └── plan.md
 ```
 
-The operational guidance is primarily in Indonesian. The skill names, launcher prompts, and repository documentation are in English. Request your preferred output language in the prompt.
+All four skills and their supporting references are written in English. The skills follow your preferred language for conversations and generated documents.
 
 For a blind planning exercise, specify the allowed sources and base revision. Keep the completed solution and its reviews out of the planning context. Compare the result only after the plan is complete.
 

@@ -1,6 +1,6 @@
-# Siklus implementasi
+# Implementation cycle
 
-Catat baseline termasuk perubahan pengguna dan file baru. Cocokkan task dengan spec, batas dan kontrak pendahulu. Gunakan checklist sesi. Contoh test di bawah bersifat ilustratif.
+Record the baseline, including user changes and new files. Check the task against the spec, scope and prerequisite contracts. Use a session checklist. The tests below are illustrative.
 
 ## Work the steps
 
@@ -17,16 +17,16 @@ read its output, and compare. Three outcomes:
 - **The code is wrong.** Use [debugging](debugging.md). Find the
   cause; never patch the symptom to make the step's output match.
 
-- **Plan keliru.** Untuk deviasi teknis rutin, pakai solusi terkecil sesuai spec. Catat task, temuan, alasan dan dampak ke task berikutnya. Angkat perubahan keputusan bisnis atau scope ke pengguna sambil melanjutkan bagian independen.
+- **Incorrect plan.** For routine technical deviations, use the smallest solution consistent with the spec. Record the task, finding, reason and downstream impact. Raise business or scope changes with the user and continue independent work.
 
-## Bukti per task
+## Evidence per task
 
-Catat command, status keluar, hasil kunci dan batas verifikasi. Periksa test benar-benar ditemukan. Bandingkan hasil dengan ekspektasi. Tinjau perubahan termasuk untracked dan unstaged tanpa mencampur pekerjaan pengguna.
+Record commands, exit status, key results and verification limits. Confirm test discovery. Compare actual and expected results. Review unstaged and untracked changes separately from user work.
 
-1. Kesesuaian spec. Cari aturan yang hilang dan tambahan di luar scope. Telusuri satu input sampai observasi test, termasuk kegagalan.
-2. Kualitas kode. Cek pola repo, mapping, kepemilikan aturan, regresi dan kualitas test. Setelah perbaikan ulangi check terdampak.
+1. Spec compliance. Look for missing rules and out-of-scope additions. Trace an input through to an observable test result, including failure.
+2. Code quality. Check repository patterns, mappings, rule ownership, regressions and test quality. Rerun affected checks after fixes.
 
-Untuk refactor atau test regresi yang perilakunya sudah benar gunakan baseline hijau. Pertahankan pekerjaan sebelumnya. Jangan membuang kode demi memperoleh test merah. Laporkan kegagalan lain secara terpisah. Gunakan command dan suite sesuai repo.
+For refactors or regression tests where behavior is already correct, start from a passing baseline. Preserve existing work. Never discard code to force a failing test. Report unrelated failures separately. Use repository commands and suites.
 
 ## Red-Green-Refactor
 
@@ -99,7 +99,7 @@ Vague name, tests mock not code
 **MANDATORY. Never skip.**
 
 ```bash
-<command test dari repo>
+<repository test command>
 ```
 
 Confirm:
@@ -154,7 +154,7 @@ Don't add features, refactor other code, or "improve" beyond the test.
 **MANDATORY.**
 
 ```bash
-<command test dari repo>
+<repository test command>
 ```
 
 Confirm:

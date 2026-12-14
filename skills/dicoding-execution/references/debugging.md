@@ -25,7 +25,7 @@ You MUST complete each phase before proceeding to the next.
    - Environmental differences
 
 
-4. Periksa batas komponen. Gunakan bukti lokal yang disamarkan untuk menemukan titik pertama penyimpangan. Jangan merekam token, data pribadi, atau isi environment.
+4. Inspect component boundaries. Locate the first divergence using redacted local evidence. Never record tokens, personal data or environment contents.
 
 5. **Trace Data Flow**
 
@@ -117,4 +117,4 @@ You MUST complete each phase before proceeding to the next.
 | **4. Implementation** | Create test, fix, verify | Bug resolved, tests pass |
 
 
-Jika hipotesis berulang kali terpatahkan, tinjau asumsi arsitektur sebelum memperluas perbaikan.
+When repeated tests disprove your hypotheses, revisit architectural assumptions before broadening the fix.

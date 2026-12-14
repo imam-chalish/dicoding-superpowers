@@ -59,4 +59,4 @@ Skip any step = lying, not verifying
 ```
 
 
-Gunakan bukti untuk diff akhir. Jika hanya test terarah yang berjalan, nyatakan batasnya. Jangan menganggap seluruh suite lulus.
+Use evidence from the final diff. State when only targeted tests ran. Never infer that the full suite passed.

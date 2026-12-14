@@ -1,55 +1,53 @@
 ---
 name: dicoding-understanding
-description: "Explore requirements, user flows, and open questions. Pahami dulu task Dicoding, grooming kebutuhan, atau jelaskan apa yang diminta card dari PRD, Basecamp, dan diskusi. Fokus pada pengguna, alasan, batas, dan contoh perilaku sebelum desain teknis."
+description: Explore a Dicoding task, user needs, acceptance criteria and scope from briefs, Basecamp, and design discussions before choosing a solution.
 ---
 
-# Pahami card
+# Understanding
 
 ## Project context
 
 Use the language requested by the user. Treat “Vault” as the project notes folder identified by the user or repository instructions. Use available project standards, examples, and review notes. If a source is unavailable, identify what could not be verified. Honor repository requirements and keep private notes outside public artifacts. The bundled upstream texts are methodological references. Follow the scope and authorization rules in this skill.
 
-## Dasar Superpowers dan penyesuaian Dicoding
+## Method and boundaries
 
-Untuk memahami kebutuhan, gunakan bagian Look Before You Ask, Your First Message, dan Play It Back dari [brainstorming](references/upstream/brainstorming.md). Ambil hanya penggalian tujuan, konteks, contoh dan konfirmasi makna. Hentikan di kebutuhan. Jangan mengulang pertanyaan yang sudah dijawab atau memaksa panjang pesan.
+Use Look Before You Ask, Your First Message and Play It Back from [brainstorming](references/upstream/brainstorming.md). Limit the work to goals, context, examples and shared understanding. Avoid repeated questions or a fixed response length.
 
-Salinan upstream adalah referensi metode pada revisi yang ditautkan di akhir dokumen. Gunakan hanya bagian yang sesuai tahap. Aturan lokal di sini mengatur alur, visual, lokasi Vault, otorisasi, dan batas pekerjaan. Abaikan pemanggilan otomatis skill lain, skrip, server, worktree, staging, commit, publikasi, cleanup dan gerbang persetujuan upstream. Rujukan internal upstream bukan dependensi runtime. Jangan mengganti isi upstream dengan ringkasan ketika memperbarui versi. Bandingkan perubahan sumber dengan adaptasi lokal dan uji kembali.
+Use only the upstream sections relevant to the current stage. Local instructions govern scope, presentation, storage and authorization. Upstream references do not automatically trigger other skills, scripts, servers, worktrees, approvals, staging, commits, publication or cleanup. Preserve upstream documents in full. Compare changes against local adaptations and retest when updating them.
 
-## Ritme diskusi dan batas keputusan
+Check available evidence and existing decisions before asking questions. Distinguish business requirements, visible behavior and implementation choices. A layout alone does not determine storage. Resolve routine details using project conventions. Ask only about material gaps that affect the requested work. Keep authorization separate from design decisions.
 
-Default “mulai dari understanding”, “pahami dulu” dan “lanjut understanding” adalah diskusi bertahap di chat, termasuk saat folder card sudah berisi understanding.md. Jangan membuat, menimpa atau memperbarui Markdown selama eksplorasi. Permintaan eksplisit menulis dokumen langsung tetap diutamakan.
+## Start in chat
 
-- Mulai dengan tujuan, satu contoh dan batas card. Lanjutkan per topik mengikuti kebutuhan pengguna, dari alur utama ke aturan, kasus batas dan dependensi. Pakai sumber lengkap untuk menyiapkan jawaban, tetapi tampilkan hanya bagian yang sedang dibahas.
-- Untuk sesi interaktif, beri ruang merespons setelah satu topik. Bila membantu, tawarkan satu arah lanjutan atau contoh lain. Hindari meminta persetujuan rutin atau meminta pengguna memutuskan kebijakan yang belum dikonfirmasi tim.
-- Saat pengguna mengatakan “lanjut”, teruskan topik berikutnya tanpa mengulang pembukaan atau menyimpulkan diskusi selesai. Bila diminta membahas semua sekaligus, jawab lengkap di chat. Permintaan hasil lengkap saja tidak otomatis berarti menulis file.
+Requests to start, resume or understand a task default to progressive discussion, even when an existing summary is present. Leave Markdown untouched during exploration. Honor explicit requests to write a document immediately.
 
-Pada tahap ini pakai sumber bisnis. Jangan membuka pedoman engineering untuk membahas solusi. Untuk blind test gunakan hanya paket yang diizinkan, tanpa contoh spesifik dari hasil lama.
+- Start with who benefits, what they can do and why it matters. Use one concrete example and show the boundary of the task.
+- Cover one topic at a time in interactive mode. Follow the user's questions through the main flow, business rules, edge cases and dependencies. Read broadly but present only the relevant part.
+- Leave room for a response. Offer a next topic or another example when helpful. Avoid routine approvals and asking users to guess team policy.
+- On “continue”, resume at the next topic. Skip the introduction. A request to explain everything calls for a complete chat response. It does not by itself authorize writing files.
 
-Mulai dengan satu kalimat tentang siapa yang terbantu, apa yang kini bisa dilakukan, dan kenapa penting. Gunakan bahasa sehari-hari sesuai pilihan pengguna. Untuk “pahami dulu”, berhenti setelah kebutuhan jelas. Jangan memilih solusi, class, schema, batas PR, atau mulai coding.
+Stay with business evidence. Avoid implementation guidelines, architecture, classes, schemas, PR splits and coding. For blind exercises use only the allowed source package and exclude examples that reveal an earlier solution.
 
-Periksa PRD, Basecamp beserta diskusi, dan Figma relevan dalam batas akses atau paket blind test. Jawaban yang sudah tersedia langsung dijelaskan. Bedakan perilaku yang tampak dari dugaan mekanisme internal. Jika bukti belum cukup, sebutkan dampaknya. Klarifikasi hanya kekosongan atau konflik material yang menghalangi pemahaman. Jangan menawarkan pemeriksaan sumber sebagai pilihan pengguna bila bisa dikerjakan sendiri.
+## Read primary sources
 
-## Baca sumber mentah
+Match the card title, ID and context. Locate the original PRD, card copy, grooming notes and related discussions in the project notes. Read tables in DOCX files. Prefer live sources when accessible. Distinguish archived copies from current comments actually read.
 
-- Cocokkan judul, ID, dan konteks card. Cari PRD, salinan card dan diskusi terkait dalam catatan proyek. Baca isi DOCX termasuk tabel. Gunakan sumber langsung bila tersedia. Bedakan salinan Vault dari komentar terbaru yang benar-benar berhasil dibaca.
-- Hubungkan user story lintas card dengan expected conditions dan impact. Periksa juga revisi desain atau keputusan tim yang mengubah makna. Plan lama memberi petunjuk, bukan bukti kesepakatan. Kutip singkat dengan tautan, bagian atau nomor US dekat klaim.
-- Bedakan permintaan eksplisit, hasil diskusi, kesimpulan sementara, dan hal yang belum diputuskan. Jika sumber bertentangan, perlihatkan kedua konsekuensi dengan contoh. Catat ketidakpastian produk beserta dampaknya. Jangan meminta pengguna menebak kebijakan tim. Lanjutkan bagian yang bisa dipastikan.
+Check relevant Figma frames, revisions and team decisions. Connect related user stories to expected conditions and impact. Treat previous plans as leads. Cite the relevant story, section, frame or comment near each claim.
 
-## Bantu pembaca membayangkan hasil
+Separate explicit requirements, discussion outcomes, tentative conclusions and unresolved questions. Show both consequences of a conflict using the same example. Explain why missing information matters. Continue with independent topics.
 
-Di chat, gunakan bahasa percakapan. Di understanding.md, rangkum kebutuhan secara netral. Tunjukkan siapa yang mengalami kendala, tindakan yang dibutuhkan dan hasil yang diharapkan. Bedakan kebutuhan yang sudah dikonfirmasi dari hal yang masih terbuka.
+## Make the outcome concrete
 
-Ikuti satu orang atau objek dari keadaan awal ke aksi dan hasil. Jelaskan istilah bisnis saat pertama muncul. Perlihatkan jalur gagal atau batas yang mengubah hasil. Pilih visual ringkas sesuai kebutuhan. Pisahkan apa yang dilihat admin dan pengunjung. Tandai data ilustrasi.
+Use conversational language in chat. In the summary use neutral prose. Follow one person or object from the initial state through an action to its outcome. Define business terms on first use. Show a failure or boundary case that changes the outcome. Separate what different roles can see. Label illustrative data.
 
-Petakan apa yang masuk card ini, pekerjaan pihak lain, dan hal di luar cakupan. Ubah aturan penting menjadi contoh penerimaan yang bisa dicek tanpa membaca kode. Untuk pertanyaan pendek, jawab titik yang ditanya saja.
+Identify work owned by this card, dependencies on other teams and exclusions. Express key rules as observable acceptance examples. Answer narrow follow-ups directly.
 
-Setelah pengguna menutup tahap understanding atau meminta rangkuman di Vault, atau jika diminta langsung menulis dokumen, simpan atau perbarui `understanding.md` di folder eksekusi card yang benar dan tautkan sumbernya. Gunakan bagian singkat di catatan yang ada untuk pekerjaan kecil. Untuk diskusi, “nanya aja”, atau analisis tanpa edit, jawab di chat. Jangan timpa catatan pribadi atau mengubah dokumen sumber.
+## Close the discussion
 
+When the user closes the understanding stage or asks for a saved summary, create or update `understanding.md` in the correct task folder with source links. A short section may suffice for small changes. Honor discussion-only requests and preserve personal notes and original sources.
 
-## Pemeriksaan internal
-
-Cek pengguna, tujuan, situasi saat ini, hasil yang diharapkan, batas dan contoh kegagalan. Jangan bacakan checklist sebagai kuesioner. Bila istilah ambigu, tunjukkan satu situasi dengan dua kemungkinan hasil. Bedakan sumber resmi dan ilustrasi. Ringkas hasil diskusi saja di dokumen akhir, sekitar 2–4 menit baca, tanpa transkrip.
+Privately check users, motivation, current behavior, desired outcome, boundaries and failure cases. Resolve ambiguous terms with one scenario and two potential outcomes. Aim for a two-to-four-minute summary without a transcript.
 
 ---
 
-Adaptasi lokal [obra/superpowers](https://github.com/obra/superpowers/tree/522986dabe61efd8bee711a6ffe30df679cf6195/skills) dari brainstorming (penggalian kebutuhan). Lihat [lisensi MIT](LICENSE.superpowers). Tidak perlu memasang plugin upstream.
+Adapted from [obra/superpowers](https://github.com/obra/superpowers/tree/522986dabe61efd8bee711a6ffe30df679cf6195/skills). See the [MIT license](LICENSE.superpowers). No separate Superpowers installation is required.

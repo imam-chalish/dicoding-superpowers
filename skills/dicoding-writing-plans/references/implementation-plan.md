@@ -29,49 +29,49 @@ independently testable deliverable.
 
 - "Inspect the diff and propose a commit boundary" - step
 
-## Isi awal plan PR
+## Opening the PR plan
 
-Tulis tujuan, batas, base dan revisi acuan, tautan spec, arsitektur singkat, stack dan prasyarat. Catat constraint global yang mengikat setiap task. Pertahankan nilai literal seperti tipe, batas angka, format, label UI, akses, transaksi dan versi kontrak. Tautkan sumber dan tandai asumsi.
+State the goal, scope, base and reference revision, spec link, architecture, stack, dependencies and open decisions.
 
-## Analisis kompleksitas
+## Complexity analysis
 
-Gunakan sebagai pertanyaan pemeriksaan internal sebelum menyusun peta file. Pilih yang relevan. Untuk perubahan lokal sederhana, satu contoh input dan hasil bisa cukup.
+Use these questions internally before mapping files. Select risks based on observed behavior rather than assuming a particular solution.
 
-- **Alur dan tanggung jawab.** Telusuri satu nilai dari sumber ke hasil. Identifikasi kapan salinan sementara boleh berubah, kapan perubahan berlaku, dan siapa yang bisa membatalkannya. Pisahkan modul bila ada perilaku mandiri yang perlu dijaga.
-- **Interaksi UI.** Periksa kondisi awal, edit, batal, konfirmasi, kegagalan dan pemulihan. Untuk interaksi yang bergantung pada posisi, tentukan identitas stabil, tujuan fokus, cara memakai keyboard dan letak pesan setelah tampilan berubah. Gunakan komponen repo yang sesuai.
-- **Operasi tertunda.** Simulasikan dua aksi yang saling mendahului, respons terlambat dan percobaan ulang bila mungkin. Pilih pembatasan sederhana atau koordinasi paralel berdasarkan kebutuhan. Sebut tindakan yang masih aman selama menunggu.
-- **Kontrak dan integrasi.** Cocokkan tipe dan nilai dari kedua sisi. Periksa akibat data kosong, perubahan sebagian, kegagalan di tengah proses atau pengiriman ulang. Jangan mengarang kemampuan backend. Tandai perubahan yang perlu diselesaikan di PR lain.
-- **Ukuran review.** Kaitkan area sulit dengan file, skenario tes dan batas commit. Evaluasi apakah bagian independen bisa dikirim tanpa merusak alur. Jelaskan singkat keputusan pembagian. Hindari estimasi presisi tanpa dasar.
+- **Flow and ownership.** Trace a value from source to result. Identify rule owners, state changes and failure boundaries.
+- **UI interactions.** Check initialization, edits, cancellation, confirmation, failure and recovery. Consider stable identity, keyboard access and focus when items move.
+- **Pending operations.** Simulate overlapping actions, late responses, retries and cancellation. Identify which result remains valid and who prevents stale writes.
+- **Contracts and integration.** Compare types and values on both sides. Check missing, empty and invalid inputs, compatibility and partial failure.
+- **Review size.** Map difficult areas to files, tests and commit boundaries. Split only when each slice can be reviewed and verified independently.
 
-Sebelum menyerahkan, pilih satu skenario yang rentan luput. Pastikan plan menyebut hasil yang diharapkan, pemilik perilaku dan cara memeriksanya. Pada revisi skill, cek juga contoh berlawanan seperti halaman baca saja agar aturan tidak memaksakan form, proses async atau komponen tambahan.
+Before handing off, choose one easily missed scenario. Check that the plan identifies the owner, observable result and proof. Keep a small read-only change small. A single query and static list may need only a file map and sample result.
 
-## Pratinjau perubahan
+## Change preview
 
-Tulis bagian awal sebagai ringkasan diff usulan. Prioritaskan tujuan, struktur file, bentuk objek atau skema, operasi dan hasil. Gunakan nama dan nilai contoh secara langsung. Hindari bab pengajaran dan pengulangan penjelasan di bawah visual. Pisahkan bukti kode existing dari kontrak usulan. Pindahkan rincian langkah dan tes ke callout terlipat.
+Open with a neutral summary of the proposed diff. Prioritize purpose, file structure, concrete values, changed behavior and important failures. Avoid tutorials and repeated descriptions.
 
-Pilih tampilan yang menjawab pertanyaan pembaca. Tidak perlu satu visual per task atau per file.
+Choose the view that answers the question. Vary the format as needed and combine related tasks.
 
-| Pertanyaan | Bentuk yang membantu |
+| Question | Useful view |
 |---|---|
-| Apa isi objek ini? | Pohon nilai bertingkat |
-| Bagaimana input menjadi hasil? | Cuplikan pemanggil dan nilai kembali |
-| Apa yang berubah saat disimpan? | Diff sebelum dan sesudah |
-| Siapa yang menolak aksi? | Alur bercabang beserta akibatnya |
-| Apa yang dilihat pengguna? | Wireframe atau perbandingan keadaan |
+| What does the object contain? | Nested value tree |
+| How does input become output? | Caller and return value |
+| What changes on save? | Before and after diff |
+| Who rejects the action? | Branches and consequences |
+| What does the user see? | Wireframe or state comparison |
 
-### Pilih detail sesuai perubahan
+### Select details by change type
 
-- **Domain.** Perlihatkan isi VO dengan nilai contoh, termasuk satu baris per jenis bila daftar campuran. Untuk enum baru, tunjukkan case dan nilai serialisasinya dalam cuplikan bahasa repo. Hubungkan satu nilai dengan validasi, hasil getter atau event yang memakainya.
-- **Database.** Untuk tabel baru tampilkan seluruh kolom, tipe, nullable, default, PK, FK serta constraint yang relevan. Bedakan nilai contoh dari default skema. Untuk migrasi tabel lama sorot bagian yang berubah dan nasib data lama. Perlihatkan baris sebelum dan sesudah serta satu data yang harus tetap utuh.
-- **Web.** Hubungkan payload dengan sumber identitas, pemanggil, keputusan, mapping ke penyimpanan dan respons. Tunjukkan batas transaksi atau efek samping bila ada. Pilih satu kegagalan yang mengubah hasil.
-- **UI.** Perlihatkan susunan layar dan transisi state, misalnya saat memilih, membatalkan, menyimpan atau mengoreksi input. Bedakan nilai lokal dari hasil server.
-- **Integrasi dan refactor.** Bandingkan kontrak lama dan baru, termasuk dampak bagi pemanggil. Perlihatkan perilaku yang harus tetap sama serta hasil saat dependensi gagal jika relevan.
+- **Domain.** Show values inside each VO, one example per item type, enum cases and serialized values, rule ownership and rejection outcomes.
+- **Database.** For new tables show all columns, types, nullability, defaults, primary and foreign keys, indexes and constraints. Include example rows. For existing tables highlight changed columns and affected data.
+- **Web.** Connect the payload to identity sources, callers, decisions, persistence mappings and success or error responses.
+- **UI.** Show screen structure and state transitions during selection, edits, cancellation, submission, failure and recovery. Distinguish local and persisted state.
+- **Integration and refactoring.** Compare old and new contracts, affected callers and behavior that must stay unchanged.
 
-Ambil data contoh dari sumber task aktif atau gunakan ilustrasi berlabel. Tunjukkan nilai input, bagian yang berubah dan keluaran yang dipakai langkah berikutnya. Rujuk contoh itu saat menulis assertion tanpa menyalin implementasi lengkap.
+Use examples from current task sources or label illustrative data. Show how the same values move across layers. Distinguish proposed code from verified excerpts.
 
-### Beralih ke eksekusi
+### Moving to execution
 
-Sediakan tautan ke judul langkah implementasi yang benar-benar ada. Letakkan risiko, dependensi dan keputusan terbuka di luar lipatan. Di bawah setiap hasil yang bisa diuji, gunakan callout Obsidian terlipat untuk detail kontrak, langkah TDD, assertion dan perintah. Pertahankan seluruh pemeriksaan Superpowers dan audit Dicoding.
+Link to actual implementation step headings. Keep risks, dependencies and open decisions visible. Under each testable outcome, use collapsed Obsidian callouts for detailed contracts, TDD steps, assertions and commands. Preserve all Superpowers checks and the Dicoding audit.
 
 ## Review Focus
 
@@ -128,7 +128,7 @@ Expected: PASS
 - [ ] **Step 5 — Check the diff and propose the files for this commit. Leave Git untouched.**
 ````
 
-Terjemahkan template ke Indonesia, ganti seluruh contoh Python dengan stack dan command sebenarnya dari repo. Untuk refactor gunakan baseline hijau dan buktikan perilaku tetap sama. Untuk perubahan tanpa test otomatis pilih bukti manual yang bisa diulang. Jangan menandai checkbox dari rencana saja.
+Use the requested output language. Replace Python examples with the actual repository stack and commands. For refactors start from passing tests and demonstrate unchanged behavior. Use repeatable manual evidence when automated tests are unavailable. Leave planned steps unchecked.
 
 ## What a Step Contains
 
@@ -169,10 +169,10 @@ After writing the complete plan, look at the spec with fresh eyes and check the 
 
 If you find issues, fix them inline. No need to re-review — just fix and move on. If you find a spec requirement with no task, add the task.
 
-**6. Cek ulang batas PR.** Baca peta file, kontrak dan test bersama pertanyaan utama reviewer. Apakah ada alur independen yang layak dipisah, atau PR yang belum bisa dibuktikan sendiri? Pastikan setiap base tetap berfungsi dan tidak bergantung pada perubahan di PR berikutnya. Jika pembagian berubah, perbarui urutan, base, dependensi dan bukti di dokumen yang diminta. Bila roadmap di luar cakupan, cukup laporkan rekomendasinya.
+**6. Recheck PR boundaries.** Compare the file map, contracts and tests against the main review question. Ensure the PR stands without later changes. Update order, bases, dependencies and evidence in requested documents when the split changes. If the roadmap is outside scope, report the recommendation only.
 
-**7. Audit Dicoding.** Jalankan [audit di skill utama](../SKILL.md#Audit%20Dicoding%20sebelum%20menyerahkan%20roadmap%20atau%20plan). Cocokkan setiap kasus Review Focus dengan pemilik test dan periksa agar handoff tidak mengulang skenario yang sudah dibuktikan PR ini.
+**7. Dicoding audit.** Run the [main skill audit](../SKILL.md#dicoding-audit). Match each Review Focus case to its test owner and avoid repeating proven scenarios in the handoff.
 
-## Handoff ke eksekusi
+## Execution handoff
 
-Tautkan plan dan spec yang dibutuhkan. Sebut task pertama yang siap, kontrak penghambat, dan apakah lebih baik dikerjakan berurutan atau dengan investigasi independen. Hanya rencanakan jika diminta plan. Bila pengguna juga meminta eksekusi, lanjutkan bagian yang sudah jelas sesuai otorisasi. Jangan mengubah index saat merencanakan.
+Link the necessary plan and spec. Name the first ready task, blocking contracts and whether sequential work or independent investigation is appropriate. Stop at planning for plan-only requests. If execution is also requested, continue authorized clear work. Leave the Git index untouched during planning.
