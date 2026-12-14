@@ -1,0 +1,4 @@
+interface:
+  display_name: "Dicoding · Plan pull requests"
+  short_description: "Split work into reviewable PRs and plan implementation"
+  default_prompt: "Use $dicoding-writing-plans to propose a PR roadmap and detail the first PR without changing application code."

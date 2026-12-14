@@ -1,0 +1,4 @@
+interface:
+  display_name: "Dicoding · Understand a task"
+  short_description: "Explore requirements, user flows, and open questions"
+  default_prompt: "Use $dicoding-understanding to understand this task one topic at a time. Start in chat and wait to write the summary."
