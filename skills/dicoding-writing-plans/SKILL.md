@@ -80,6 +80,14 @@ Apply these checks where the change introduces the corresponding risk. Record th
 4. Fix conflicts within scope. Check summaries, tasks, commands, test names, Tested at references and handoff. Report discrepancies elsewhere without editing unrelated files.
 5. Read with callouts collapsed. Ensure the purpose, changes and important outcomes remain clear. Compare examples with contracts, fixtures, assertions and the spec. Reconcile cross-PR decisions in the spec when authorized or flag the gap.
 
+### UI plans
+
+Apply the relevant UI review lessons (U1–U6 where available) to the proposed files and tests. Keep detailed checks inside the implementation callouts. Skip form and mutation steps for read-only screens.
+
+- **Data and rendering (U1–U3, U5).** Trace a real value from its source through props to the screen. Name the owner of editable state, derived labels and permissions. Reuse nearby controls and keep helpers local until another caller needs them. For React, compare JSX with a reviewed example. Check imports, multiline props and callbacks, and move complex decisions out of nested expressions.
+- **Interaction and outcome (U4).** For each changed action, specify the initial state, user input and visible result. For saves, check the submitted values and what the user sees after the server responds, including refreshed data and dialog state. Cover relevant failures, preserved input, retry and stale responses. Keep related assertions in one page test when they follow the same interaction.
+- **Verification (U4, U6).** Look up the repository commands for focused page tests, lint, type checking and build. Include applicable commands and protect existing build output. For visual changes, specify what to compare in a browser at the reference width and on a narrow screen. Pick data that exposes layout issues, such as long labels or mixed item states.
+
 Use the user's preferred language and the repository's programming language. Keep chat summaries short.
 
 ---
