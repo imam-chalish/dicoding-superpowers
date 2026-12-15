@@ -68,6 +68,12 @@ For substantial plans read the [implementation template](references/implementati
 
 After drafting or revising a roadmap or completing plan self-review, check the actual document against current standards and review lessons. Prefer guidance applicable to the reference base over older examples. Disclose unavailable evidence.
 
+Apply these checks where the change introduces the corresponding risk. Record the evidence in the relevant task and keep unresolved decisions visible.
+
+- **Contract semantics.** Trace each decision input from its source to the caller and consumer. Distinguish omitted values and skipped lookups from confirmed empty or negative results. Verify that names, types and defaults preserve those meanings. Define what happens when a required fact is unavailable.
+- **Rejected changes.** For each rejection, specify the observable error and what must remain unchanged. Check state, emitted events and writes where applicable, including any intentional side effects. Assign each assertion to the layer that can prove it. A mock can prove a write was never requested. Proving rollback requires database evidence.
+- **Concurrent writes.** When changing locks or shared writes, trace competing operations, including deletes, foreign keys and cascades. Compare transaction boundaries and lock order across paths. Plan a two-connection check in both orders with expected outcomes and final data. Flag unverified assumptions about isolation, stale reads or deadlocks.
+
 1. Trace each PR from behavior to owner, input, output and proof. Review naming, permissions, VO and aggregate responsibilities, explicit mappings and cross-PR contracts.
 2. Default to one integration happy path per HTTP operation, including GET in UI PRs. Combine related assertions. Test rejections in the owning unit and display states in page tests. Unit-test Specifications when they own a decision. Cover each Repository from lookup through save in one complete flow.
 3. Add failing integration scenarios when requested by reviewers or agreed for a specific need. Identify what mocks cannot prove and provide separate database verification. Preserve coverage when moving tests.
