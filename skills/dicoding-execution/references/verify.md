@@ -1,3 +1,13 @@
+## Review the diff before handoff
+
+Use the actual PR base, pending changes and new files. Keep this review internal. For each relevant lesson, locate the affected line and the observation that would expose a mistake. A reference to a checklist or an earlier preflight cannot prove the current behavior.
+
+- **Read from the caller.** Which current operation uses each addition? Flag work needed only by a later PR. Trace a business decision back to its owner. Check for a second implementation in a repository, adapter or UI.
+- **Challenge complexity.** Mentally remove the extra branch, nullable state, query or guard. What breaks? Check the actual data constraints and concurrent writers before simplifying. Preserve required safeguards. If evidence is missing, name the unverified risk.
+- **Challenge the test.** Imagine a different error with the same status, or a successful update with the old value still in the event. Would the test catch it? Check specific outcomes, forbidden writes and relevant event fields. Before removing a test, identify the application behavior it protects and where that behavior is still verified.
+
+Fix issues within scope and rerun affected checks. Report material trade-offs and gaps without adding a new approval step or replacing the repository's preflight.
+
 ## The Gate Function
 
 ```

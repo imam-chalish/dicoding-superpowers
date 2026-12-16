@@ -1,4 +1,4 @@
 interface:
   display_name: "Dicoding · Design a solution"
   short_description: "Compare approaches and document technical decisions"
-  default_prompt: "Use $dicoding-design to compare feasible approaches and write a design spec. Do not implement it."
+  default_prompt: "Use $dicoding-design to write a design spec using project defaults. Ask only about material unresolved decisions. Do not implement it."

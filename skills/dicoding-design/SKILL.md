@@ -25,11 +25,16 @@ Read the requirements summary or original card and latest decisions. For explora
 - Separate merged contracts, other PR proposals and assumptions. Link source lines or review comments. Explain what can be reused and where it stops fitting.
 - When authorized and useful, assign independent read-only investigations with clear questions, sources and evidence requirements. Cross-check conclusions. Investigate directly for small tasks or when delegation is unavailable.
 
-## Discuss material decisions
+## Decide what needs discussion
 
-Present one issue at a time in interactive discussions. Explain the problem first, compare feasible approaches on the same concrete example, show consequences and recommend one. Include the existing pattern when viable. Describe failure behavior, cost and what would change the recommendation.
+This filter takes precedence over upstream prompts to present options or request approval for routine design choices, including in interactive mode. Keep explicit approval requirements for actions separate.
 
-Discuss a choice only when multiple viable paths remain, the consequences matter, no clear winner exists and user preference is decisive. Apply this to ownership of rules and transaction boundaries. Do not reopen decisions already settled by evidence. If the user delegates a choice, decide and give the reason.
+1. **Use settled answers.** Take business rules from current requirements and confirmed decisions. For engineering defaults, check current repository guidelines, project standards, the review index and comparable implementations. Use previous preflight findings as leads. Verify them against the current code and later human feedback. A past approval does not establish a requirement.
+2. **Try the simplest viable design first.** Walk through a success and a failure. Before adding a guard, query optimization, extra state or lock, identify a concrete failure or cost the existing approach leaves uncovered. Check constraints, existing writers and deployment assumptions. Keep protections needed for correctness even when a failure is rare.
+3. **Decide routine details independently.** If one option fits the evidence best, use it. Mention a consequential default briefly where it affects behavior. Skip option menus for settled details. Compare alternatives in chat when requested.
+4. **Ask only what changes the outcome.** Bring one unresolved trade-off at a time when viable approaches differ materially and the user's priorities determine the answer. If a missing or contradictory requirement changes behavior, identify the missing rule and draft the question for its owner. Send it externally only when authorized. Continue independent work. Respect delegated technical choices.
+
+For a real trade-off, show the problem, compare options on the same input, explain the failure and cost, then recommend one. A design can need zero, one or several decisions.
 
 Label options by outcome and allow free-form replies, deferral or requests for examples. Silence is not approval. Hold only dependent work. When nothing needs a decision, summarize directly. Keep product questions with their owners.
 
@@ -37,7 +42,7 @@ Teach conversationally in chat. Use neutral prose in the spec. Select visuals fo
 
 ## Record decisions once
 
-For requested designs, write `spec.md` in the task notes. Link requirements and cover context, intent, boundaries, failures to prevent, cross-PR rules, alternatives, status, rationale, sample data, failure paths and implementation freedom. Identify sources and avoid copying the whole brief. Aim for a four-to-seven-minute read. Provide a noninteractive draft when requested.
+For requested designs, write `spec.md` in the task notes. Link requirements and cover context, intent, boundaries, failures to prevent, cross-PR rules, alternatives, status, rationale, sample data, failure paths and implementation freedom. Identify sources and avoid copying the whole brief. Put settled rules in the flow or constraints. Reserve decision sections for consequential trade-offs and their rationale. Omit empty sections and scale length to the change. Provide a noninteractive draft when requested.
 
 The spec must stand alone. Show minimum input, automatic defaults, later edits, and failure consequences. On revision check permitted roadmaps and plans for decisions missing from the spec. Keep proposed choices distinct from approved product rules. Reconcile examples and open questions within scope. Report outstanding discrepancies elsewhere.
 

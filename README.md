@@ -49,6 +49,12 @@ $dicoding-execution Implement PR 01 only. Run the relevant tests.
 Report what passed and what remains unverified. Do not commit or push.
 ```
 
+## How decisions work
+
+The agent applies settled requirements and project conventions directly. A spec can have no open choices. When a trade-off depends on your priorities, the agent explains one concrete case and recommends an option. Ask for a deeper comparison whenever you want one.
+
+Plans place each change with the first PR that needs it. Execution checks the diff against the agreed behavior and relevant review lessons before handoff. Repository preflight remains a separate step.
+
 ## Configure project context
 
 Point the agent to your repository instructions, project notes, and review lessons. Supply the brief, design frames, and discussion links or authorized local exports. These skills do not include credentials or grant access to external services.

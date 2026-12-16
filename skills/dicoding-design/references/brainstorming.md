@@ -27,21 +27,9 @@ out as questions:
 - current state: what exists now, what they've tried
 - the details they care about
 
-**Make every question specific** to their project and what they've told
-you. Ask Socratically, the way a sharp colleague would: build each
-question on their last answer or on something you found, so it helps
-them think through a consequence or a case they may have missed
-("Voting closes before the meeting, and two members joined this month.
-Does someone who joins mid-round get a vote?"). When the reason isn't
-already plain, say what you're hoping to learn or what the answer would
-change. A proposal they can correct, plus your reason for it, often
-beats a question.
-**Lay out the approaches.** Once you understand what they want, and
-before you write anything up, show the viable ways of building it. Come up with several real alternatives and drop the weak
-ones, including any that work against why they want it and any the
-existing work rules out. Sketch the two or three that remain concretely
-enough to picture, grounded in what the project actually does, with what
-each trades off. State which choices are already settled. Recommend one approach and explain which change in constraints would make the runner-up preferable.
+**Explore before presenting.** Compare plausible approaches internally. Discard choices ruled out by the brief or repository. When one path clearly meets the constraints, proceed with it. Include the reason if someone implementing the design could otherwise make a consequential mistake.
+
+For example, a project may already reject stale edits using a version number. If this screen has the same contract, carry it forward. If two editors need to keep independent edits and the policy is open, show what each would see after saving the same record. Ask whether a conflict should reject the second save or preserve compatible changes. Do not ask the user to pick a locking mechanism to answer a product question.
 
 ## Test alternatives against the same case
 
@@ -59,7 +47,7 @@ from without going back to your human partner. Cover:
 - intent and the why
 - goals, non-goals, anti-goals
 - constraints
-- approaches (above)
+- consequential choices and credible alternatives, if any
 - the parts of the how they decided, as they decided them
 - what's left to the builder
 
