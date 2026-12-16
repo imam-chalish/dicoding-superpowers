@@ -46,6 +46,8 @@ For requested designs, write `spec.md` in the task notes. Link requirements and 
 
 The spec must stand alone. Show minimum input, automatic defaults, later edits, and failure consequences. On revision check permitted roadmaps and plans for decisions missing from the spec. Keep proposed choices distinct from approved product rules. Reconcile examples and open questions within scope. Report outstanding discrepancies elsewhere.
 
+When a screen shows whether an action is allowed, name the domain rule that both the read and write paths use. Show how the UI receives the decision and what the server rechecks against current data when the user acts. Keep display values separate from the decision. Carry this contract across PR boundaries even when the screen ships later.
+
 Add a PR-specific spec only for a complex local decision. For small choices record the rationale in the plan. Preserve the notes structure. Keep discussion-only answers in chat. Do not write a spec into the application repository or commit automatically.
 
 ## Review

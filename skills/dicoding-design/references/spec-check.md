@@ -16,6 +16,7 @@ Follow one example from creation through the next read. Combine similar cases an
 
 - **Initial state and changes.** Show minimum valid input, defaults and how updates treat missing values, nulls and empty lists.
 - **Interacting rules.** Use a small matrix for interacting flags or permissions. Distinguish stored state from eligibility for display.
+- **Shared decisions.** Trace one action from the displayed permission to the write. Could the UI or read handler independently reconstruct the rule from a count or status and still pass the example? If so, specify how it uses the domain decision. Show the outcome if eligibility changes after the page loads. Keep purely local UI behavior local.
 - **Value sources.** Identify session, route, form and persisted values. Show who verifies ownership and how ordering works.
 - **Cross-PR decisions.** Trace material plan decisions back to the spec. Flag gaps and inconsistencies across PRs.
 - **Consistent examples.** Carry the same values through the workflow. Label illustrative fixtures and distinguish them from verified contracts.
