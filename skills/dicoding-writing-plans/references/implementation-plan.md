@@ -12,12 +12,7 @@ This structure informs the task decomposition. Each task should produce self-con
 
 ## Task Right-Sizing
 
-A task is the smallest unit that carries its own test cycle and is worth a
-fresh reviewer's gate. When drawing task boundaries: fold setup,
-configuration, scaffolding, and documentation steps into the task whose
-deliverable needs them; split only where a reviewer could meaningfully
-reject one task while approving its neighbor. Each task ends with an
-independently testable deliverable.
+Keep task sizing inside the agreed PR scope. Group setup, configuration, scaffolding and documentation with the behavior they support. Give each task a verifiable outcome and its own test cycle where useful. If mapping the work exposes a material risk or dependency, revisit the [roadmap split](../SKILL.md#split-from-the-reviewers-perspective) before proposing a separate PR.
 
 ## Step Granularity
 

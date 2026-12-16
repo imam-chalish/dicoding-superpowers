@@ -39,12 +39,19 @@ For blind exercises establish permitted sources and the reference revision befor
 
 ## Split from the reviewer's perspective
 
-Inspect comparable merged PRs, diffs, tests and dependencies. Link relevant examples and explain transferable patterns. Respect blind-test dates. Without history, label the split as a snapshot-based proposal.
+Check current review guidelines (including `docs/guidelines/review/review.md` where available) and comparable merged PRs. Group related PRs by feature and inspect the diffs, tests and dependencies. Link the closest examples and explain which boundaries transfer. Respect blind-test dates. Without history, label the split as a snapshot-based proposal.
 
-- Start with Domain → Web → UI where consistent with local practice. Include cross-layer files needed to prove one behavior. Keep tests with the change they prove. For each new field, query or permission, name the first caller. If only a later screen needs it, move the read path and its tests to that PR. Keep independently required contracts, migrations and rollout prerequisites with the behavior that needs them.
-- State one reviewer question and supporting evidence per PR. Split independent business operations or independently testable flows. Combine empty scaffolding with observable behavior.
-- Evaluate rule complexity, regression exposure, dependencies, shared contracts and likely files. Distinguish source, tests and generated assets. Avoid fixed line limits, broken intermediate builds and exposed unfinished flows.
-- Choose the clearest split and briefly justify it. Reassess after mapping files and tests.
+For a feature spanning all three layers, start with **three PRs for the whole feature**. Use these review boundaries by default.
+
+1. **Domain** — business rules and their tests. Related operations can share this PR even when they use separate aggregates.
+2. **Web** — connect requests, persistence and responses. Keep a single-use parser or mapper with its caller.
+3. **UI** — screens, interactions and the read paths they first consume.
+
+Skip unused layers and combine small, tightly coupled changes. Place cross-layer files where needed to prove the behavior. Keep tests with the change they prove. For each new field, query or permission, name the first caller. If only a later screen needs it, move the read path and its tests to that PR. Keep independently required contracts, migrations and rollout prerequisites with the behavior that needs them.
+
+Use one review question and observable evidence per PR. Within it, use **commits** for coherent changes and **tasks** for checkable implementation outcomes. Independently testable components can stay together.
+
+Before adding PRs, map the likely files and tests, separating generated assets. Apply the repository's current size guidance and its exceptions. Split an oversized or risky PR along an independently reviewable behavior, or isolate a genuine rollout dependency. Explain what makes the combined review difficult. If adjacent PRs require the reviewer to reconstruct the same flow, prefer commits within one PR. Keep intermediate builds working and unfinished flows hidden. Reassess after detailed planning.
 
 ## Choose the document
 
