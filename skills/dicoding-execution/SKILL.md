@@ -35,11 +35,12 @@ Search by operation as well as feature. Start with a nearby example for layer ow
 
 Compare the plan against the code, latest product decisions and user scope. Use current conventions for routine deviations. Report business or shared-contract conflicts and ask only about necessary decisions. Continue independent work. Avoid extending into the next PR, demanding new documents or redoing completed work.
 
-Proceed without per-task approval. Discuss new architectural choices only when multiple options remain viable, the consequences matter, there is no clear winner and the user's preference is decisive. Show the problem, consequences and recommendation. If delegated, choose and proceed.
+Own routine technical decisions within the agreed scope. Choose names, existing helpers, validation placement, iteration style, method boundaries and test cases using the contract and repository conventions. Apply and verify those choices directly. Ask only when an unresolved decision materially affects business behavior, scope or a shared contract and needs the author's judgment. Explain the consequence with one concrete case and recommend an option. Honor explicit requests to review first or delegate the decision.
 
 ## Work one behavior at a time
 
 - Follow the [execution and TDD guide](references/execute.md). Define an observable outcome. For bugs, reproduce first, trace inputs and test one hypothesis. Confirm the initial failure is relevant, implement the smallest fix and rerun. Preserve proven behavior in refactors. Use [debugging](references/debugging.md) for unexpected results.
+- After each behavior passes, [review and simplify that change](references/execute.md#refactor---clean-up) before starting the next one. Rerun affected tests after edits.
 - Use [delegation guidance](references/delegation.md) only when authorized and beneficial. Require independent work, stable contracts, separate file ownership and isolated test environments. Specify scope, references, evidence and no publication. Avoid contention over migrations, databases, builds or the index. Verify the combined diff and integration yourself. Work directly when tasks are sequential.
 - [Review the actual diff](references/verify.md#review-the-diff-before-handoff) against the spec, code patterns and review history. Treat proposed mechanisms in the plan as revisable when a simpler implementation preserves the contract. Avoid redundant preflight passes. Evaluate [feedback](references/feedback.md) on its merits and look for similar issues within the active diff.
 

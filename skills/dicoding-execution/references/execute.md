@@ -47,7 +47,7 @@ digraph tdd_cycle {
     verify_green -> refactor [label="yes"];
     verify_green -> green [label="no"];
     refactor -> verify_green [label="stay\ngreen"];
-    verify_green -> next;
+    refactor -> next [label="reviewed, no further edits"];
     next -> red;
 }
 ```
@@ -164,12 +164,11 @@ Confirm:
 
 ### REFACTOR - Clean Up
 
-After green only:
-- Remove duplication
-- Improve names
-- Extract helpers
+Read the changed behavior from its caller while the inputs and expected result are fresh. Look for duplicated rules, confusing names, nested conditions and helpers that only forward arguments. Compare manual checks and loops with the closest matching repository pattern. Reuse examples already found during implementation.
 
-Keep tests green. Don't add behavior.
+Choose the clearest version that preserves the result and failure behavior. For example, a uniqueness rule may work for required IDs. When new records can share a null ID, verify that case and the error for a repeated saved ID before switching. Keep the existing solution if the alternative adds complexity.
+
+Make routine improvements directly within this behavior. Rerun affected tests after edits and resolve regressions before moving on. Keep this check internal and reserve independent review for the combined implementation.
 
 ### Repeat
 
