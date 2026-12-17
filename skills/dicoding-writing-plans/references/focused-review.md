@@ -1,0 +1,38 @@
+# Focused independent review
+
+Run after self-review of a substantial spec, roadmap or implementation plan. Use one fresh read-only reviewer per document. A spec and roadmap prepared together can share one reviewer with separate records. Use a clean context without author chat, scores or previous verdicts. Follow user and host permissions. Never impersonate the reviewer.
+
+## Prepare
+
+Use the absolute path to this skill's `scripts/focused_review.py` as `$helper`. Set `$stage` to `design`, `roadmap` or `plan` and `$doc` to the saved document.
+
+```bash
+python3 "$helper" prepare "$stage" "$doc"
+```
+
+This prints the SHA-256 and expected local report path. Give the reviewer the document, digest, scope, confirmed requirements, base revision, relevant specs and roadmap, guidelines, standards, review index, nearby code and tests. Include relevant workflow lessons if available. Respect blind exercise exclusions. Never supply hidden answers. Ask the reviewer to verify the digest and return it with their findings.
+
+## Reviewer assignment
+
+Review independently for simplicity and responsibility. Treat technical choices in the spec and roadmap as hypotheses. Preserve confirmed business requirements. Compare each consequential choice with the simplest viable alternative. What fails if we remove it? Give a concrete example and cite the relevant lines. Keep protections needed for correctness.
+
+- Design and roadmap. Separate data loading from business decisions. Trace a decision from display to the write. Identify the first consumer. If the next PR never ships, what still needs this change? Place reads and their tests with their consumer unless required earlier.
+- Implementation. Check method inputs, mappings, actual writers and transaction boundaries. Compare a direct lookup with passing an unknown state. Show the failing interleaving before recommending extra locks. Check valid deployments with missing optional data. Identify the test that would fail for a wrong decision or unintended write.
+- For each issue give location, impact, evidence, minimal correction and trade-off. Flag assumptions separately. No quota. If clear, return an empty list with a concrete decision checked and its supporting source. Do not edit or publish.
+
+## Resolve and verify
+
+Verify every finding against the sources. Fix clear problems in scope and record the evidence. Decline unsupported changes with a reason. Surface unresolved consequential choices. Never dismiss a blocker to pass. If the text changes, have the same reviewer recheck the changed scope and confirm the final digest. Keep earlier findings and decisions. Stop after one corrective pass if unresolved and report pending work.
+
+Save a local JSON record at the printed path, creating the parent directory as needed. Keep it out of the application diff and public artifacts. Preserve previous evidence when revising. Populate these fields with real values only.
+
+- `stage`, `sha256` confirmed by the reviewer for the final document.
+- `agent_id`, `model`, `effort` from the actual review session, and `independent` set to true only for a fresh independent context.
+- `evidence` as a string identifying the decision checked and source lines, even with no findings.
+- `findings` as an array, each with strings `issue`, `source`, `change`, `decision` (fixed or declined), and `reason` including verification. Leave unresolved decisions open so validation fails.
+
+```bash
+python3 "$helper" validate "$stage" "$doc"
+```
+
+Only report reviewed after exit 0 and checking the actual reviewer response. Include the report path, model, outcome and any declined trade-off in the handoff. If delegation, identity, storage or validation is unavailable, deliver the draft with review pending and explain why. Never silently substitute self-review. The helper checks record structure and document freshness. It cannot authenticate a reviewer or launch one.

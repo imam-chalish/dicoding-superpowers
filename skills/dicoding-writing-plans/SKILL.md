@@ -9,6 +9,14 @@ description: Split a Dicoding task into reviewable PRs, create a roadmap, or wri
 
 Use the language requested by the user. Treat “Vault” as the project notes folder identified by the user or repository instructions. Use available project standards, examples, and review notes. If a source is unavailable, identify what could not be verified. Honor repository requirements and keep private notes outside public artifacts. The bundled upstream texts are methodological references. Follow the scope and authorization rules in this skill.
 
+## Focused review before handoff
+
+For a saved roadmap or implementation plan with substantive changes to behavior, architecture, shared contracts, PR boundaries, persistence or tests, follow the [focused review procedure](references/focused-review.md) after drafting and self-review. Explicitly dispatch one independent read-only subagent with fresh context when permitted. Validate the final document with [the helper](scripts/focused_review.py) before marking it reviewed or handing it to the next phase. A missing or stale record means review pending. Deliver available work and disclose the gap. Honor explicit user overrides.
+
+Skip for discussion, isolated wording edits and small routine work. Reuse a valid review of unchanged decisions when the base and requirements still match. Do not duplicate a builder check or automatically start the next stage.
+
+When consuming a substantive saved spec or roadmap, run the same validation with its stage before relying on it. If evidence is missing or stale, include the relevant upstream decisions in the next independent review. Never label the upstream document reviewed without its own evidence. Do not edit unrelated documents.
+
 ## Method and boundaries
 
 Use the full [writing plans guide](references/upstream/writing-plans.md) from Scope Check through Self-Review. Preserve file maps, task sizing, shared constraints, risks, contracts, assertions and verification. Convert commit steps into proposed boundaries. For roadmaps use the scope and PR split checks below. Audit both new and revised documents.

@@ -17,6 +17,16 @@ Use only the upstream sections relevant to the current stage. Local instructions
 
 Check available evidence and existing decisions before asking questions. Distinguish business requirements, visible behavior and implementation choices. A layout alone does not determine storage. Resolve routine details using project conventions. Ask only about material gaps that affect the requested work. Keep authorization separate from design decisions.
 
+## Check the planning handoff
+
+Before implementing a substantive PR plan, run the companion planning skill's validator on the selected document. Resolve the helper from the installed dicoding-writing-plans folder.
+
+```bash
+python3 "$helper" validate plan "$plan"
+```
+
+Read the report and check that the relevant base and requirements still match. On missing, stale or incomplete evidence, follow the focused review procedure from dicoding-writing-plans for this plan before coding. Reuse existing valid evidence. If the check still fails, report the reason and continue safe preparation only until resolved or the user explicitly proceeds without review. Honor explicit overrides. If the companion is unavailable, disclose the missing check and follow the standalone execution workflow. Do not require a new plan for direct fixes, discussions or small routine work. Repository preflight remains separate.
+
 ## Confirm the target
 
 Identify the checkout, branch, base, working tree, diff and index. Preserve user changes. Read the target AGENTS.md, docs/README.md and applicable guidelines, project standards, cross-PR review lessons, task, active PR plan and related spec. Read one or two comparable implementations and tests end to end. For stacked PRs verify the actual predecessor contract after review.

@@ -9,6 +9,12 @@ description: Explore technical approaches and write a Dicoding design spec for a
 
 Use the language requested by the user. Treat “Vault” as the project notes folder identified by the user or repository instructions. Use available project standards, examples, and review notes. If a source is unavailable, identify what could not be verified. Honor repository requirements and keep private notes outside public artifacts. The bundled upstream texts are methodological references. Follow the scope and authorization rules in this skill.
 
+## Focused review before handoff
+
+For a saved spec with substantive changes to behavior, architecture, shared contracts, PR boundaries, persistence or tests, follow the [focused review procedure](references/focused-review.md) after drafting and self-review. Explicitly dispatch one independent read-only subagent with fresh context when permitted. Validate the final document with [the helper](scripts/focused_review.py) before marking it reviewed or handing it to the next phase. A missing or stale record means review pending. Deliver available work and disclose the gap. Honor explicit user overrides.
+
+Skip for discussion, isolated wording edits and small routine work. Reuse a valid review of unchanged decisions when the base and requirements still match. Do not duplicate a builder check or automatically start the next stage.
+
 ## Method and boundaries
 
 Read [brainstorming](references/upstream/brainstorming.md) from Look Before You Ask through The Written Design and the [builder check](references/upstream/builder-check-prompt.md). Apply exploration, comparison, playback, sizing and design review. For authorized independent work see [parallel agents](references/upstream/dispatching-parallel-agents.md). Even a short discussion needs a complete design.

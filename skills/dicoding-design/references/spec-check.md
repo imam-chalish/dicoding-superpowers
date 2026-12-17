@@ -23,7 +23,7 @@ Follow one example from creation through the next read. Combine similar cases an
 
 ## Independent review
 
-For a larger spec use the [review prompt](upstream/builder-check-prompt.md) with a read-only reviewer when authorized and useful. Otherwise review without chat context. Group findings following the upstream process.
+Combine the [builder questions](upstream/builder-check-prompt.md) with the [focused review](focused-review.md) in one independent pass. Group findings following the upstream process.
 
 - Already answered by sources or discussion → incorporate the answer and reference.
 - Minor detail or clear choice → decide and explain consequential assumptions.

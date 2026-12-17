@@ -55,6 +55,18 @@ The agent applies settled requirements and project conventions directly. A spec 
 
 Plans place each change with the first PR that needs it. Execution checks the diff against the agreed behavior and relevant review lessons before handoff. Repository preflight remains a separate step.
 
+## Focused review
+
+For substantive written designs, roadmaps and PR plans, the author requests one independent reviewer to challenge technical choices and check the simplest safe alternative. The author verifies each recommendation and records the outcome in a local `.reviews/<document>.json` next to the document. Keep these records private. See the [procedure](skills/dicoding-writing-plans/references/focused-review.md).
+
+With Python 3, check a planning handoff from this clone using the appropriate stage (`design`, `roadmap` or `plan`).
+
+```bash
+python3 skills/dicoding-writing-plans/scripts/focused_review.py validate plan "/path/to/pr/plan.md"
+```
+
+A missing report, unresolved finding or changed document returns a nonzero exit code. Execution rechecks the selected plan when the companion skill is installed. This is a workflow check invoked by the agent. It cannot attest reviewer identity or enforce a Git or CI policy. The design and planning skills bundle identical helpers for standalone installs.
+
 ## Configure project context
 
 Point the agent to your repository instructions, project notes, and review lessons. Supply the brief, design frames, and discussion links or authorized local exports. These skills do not include credentials or grant access to external services.
