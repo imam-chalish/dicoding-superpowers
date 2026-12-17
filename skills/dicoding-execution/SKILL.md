@@ -31,6 +31,8 @@ Read the report and check that the relevant base and requirements still match. O
 
 Identify the checkout, branch, base, working tree, diff and index. Preserve user changes. Read the target AGENTS.md, docs/README.md and applicable guidelines, project standards, cross-PR review lessons, task, active PR plan and related spec. Read one or two comparable implementations and tests end to end. For stacked PRs verify the actual predecessor contract after review.
 
+Search by operation as well as feature. Start with a nearby example for layer ownership. Before hand-writing validation or list processing, look across domains for the same operation, including PHP or Laravel facilities and existing Dicoding helpers. Check the actual caller, validator and tests for compatible types, optional values, ordering and errors. Prefer the simplest matching pattern. Keep explicit logic when the contract needs it.
+
 Compare the plan against the code, latest product decisions and user scope. Use current conventions for routine deviations. Report business or shared-contract conflicts and ask only about necessary decisions. Continue independent work. Avoid extending into the next PR, demanding new documents or redoing completed work.
 
 Proceed without per-task approval. Discuss new architectural choices only when multiple options remain viable, the consequences matter, there is no clear winner and the user's preference is decisive. Show the problem, consequences and recommendation. If delegated, choose and proceed.
@@ -40,6 +42,12 @@ Proceed without per-task approval. Discuss new architectural choices only when m
 - Follow the [execution and TDD guide](references/execute.md). Define an observable outcome. For bugs, reproduce first, trace inputs and test one hypothesis. Confirm the initial failure is relevant, implement the smallest fix and rerun. Preserve proven behavior in refactors. Use [debugging](references/debugging.md) for unexpected results.
 - Use [delegation guidance](references/delegation.md) only when authorized and beneficial. Require independent work, stable contracts, separate file ownership and isolated test environments. Specify scope, references, evidence and no publication. Avoid contention over migrations, databases, builds or the index. Verify the combined diff and integration yourself. Work directly when tasks are sequential.
 - [Review the actual diff](references/verify.md#review-the-diff-before-handoff) against the spec, code patterns and review history. Treat proposed mechanisms in the plan as revisable when a simpler implementation preserves the contract. Avoid redundant preflight passes. Evaluate [feedback](references/feedback.md) on its merits and look for similar issues within the active diff.
+
+## Independent implementation review
+
+After local checks and self-review, use [the independent review procedure](references/verify.md#independent-implementation-review) before handing off substantive implementations. This includes changes to business rules, contracts, persistence, layer ownership or multi-step interactions. For these changes explicitly dispatch one fresh, read-only reviewer when permitted. Skip isolated routine edits, discussion and unchanged work already independently reviewed at the same scope and base. Honor the author's explicit review instructions.
+
+This review examines the actual code, separate from planning and repository preflight. It does not authorize staging, committing, publishing or running preflight. A reviewer assigned this pass returns findings directly without starting another review.
 
 ## Verify and report
 
