@@ -7,8 +7,7 @@ description: Implement, resume or fix a selected Dicoding PR and verify its beha
 
 ## Core implementation principles
 
-- Search by feature to see which layer owns the behavior. Search by operation across domains, shared utilities and the framework before writing custom logic.
-- Prefer the simplest existing mechanism that fits. Keep explicit code when it makes a business rule clearer or preserves behavior the alternative would lose.
+- Use a nearby feature to determine ownership. Search across domains for the technical operation before choosing how to implement it.
 - Trace inputs from real callers and stored data through to outputs, writes and errors. Preserve supported contracts unless the task changes them.
 - Make routine technical decisions independently. Simplify each working change and review the complete diff before handoff.
 
@@ -30,10 +29,16 @@ python3 "$helper" validate plan "$plan"
 
 Read the report and check that the relevant base and requirements still match. On missing, stale or incomplete evidence, follow the focused review procedure from dicoding-writing-plans for this plan before coding. Reuse existing valid evidence. If the check still fails, report the reason and continue safe preparation only until resolved or the user explicitly proceeds without review. Honor explicit overrides. If the companion is unavailable, disclose the missing check and follow the standalone execution workflow. Do not require a new plan for direct fixes, discussions or small routine work. Repository preflight remains separate.
 
+## Choose the implementation before writing custom logic
+
+For each nontrivial operation, identify the behavior the caller needs. Before hand-writing validation, list processing, data mapping or persistence logic, search the repository by operation. Check the applicable guideline, comparable code and its tests, shared helpers and relevant PHP or Laravel facilities. A nearby feature may only demonstrate part of the solution.
+
+Try the simplest established mechanism against a normal case and the boundary that could rule it out. Check types, omitted fields versus explicit nulls, ordering, error selection and stored data where relevant. Prefer the existing pattern when it satisfies the contract. Keep explicit logic for a concrete gap or a clearer business rule. Verify that reason with a focused example or test.
+
 ## Work one behavior at a time
 
 1. Follow the [TDD guide](references/execute.md). Identify an observable outcome, confirm the relevant failure, make the smallest change and rerun. For bugs, [reproduce and trace the cause](references/debugging.md). For refactors, establish passing coverage first.
-2. [Simplify the working change](references/execute.md#refactor---clean-up) and rerun affected checks. When replacing a data shape, check a representative older input against the caller or its tests. If the caller is unavailable, identify the assumption and the integration check still needed.
+2. [Simplify the working change](references/execute.md#refactor---clean-up) before moving on. Revisit each custom check, loop and helper in the actual diff. If you cannot point to an example that justifies it, search again and simplify where possible. Rerun affected checks. When replacing a data shape, check a representative older input against the caller or its tests. If the caller is unavailable, identify the assumption and the integration check still needed.
 3. [Review the complete diff](references/verify.md#review-the-diff-before-handoff), including new files. Check behavior, ownership, naming, explicit mappings and whether the tests catch a plausible regression. Verify the rendered UI in the correct checkout when applicable. Follow repository build and test rules.
 
 Use [delegation](references/delegation.md) only when authorized and useful for independent changes with clear file ownership and isolated tests. Verify the combined result yourself. Keep sequential work together.
@@ -49,7 +54,7 @@ Reuse a completed review for the same diff and base. Reviewers return findings d
 
 ## Verify and report
 
-Follow the [verification guide](references/verify.md). Report observed results, checks run, deviations, remaining gaps and blockers concisely. Distinguish mocked behavior from verified integration.
+Follow the [verification guide](references/verify.md). For a material choice, briefly cite the comparable implementation and the case that determined reuse or custom logic. Report observed results, checks run, deviations, remaining gaps and blockers concisely. Distinguish mocked behavior from verified integration.
 
 Keep the index untouched unless staging or commits are requested. Treat publication and comments as separate authorizations. Follow repository preflight and user model preferences when applicable. Update notes only as requested or required. After a verified draft update, follow authorized cleanup rules and retain reports.
 
