@@ -53,7 +53,7 @@ Report what passed and what remains unverified. Do not commit or push.
 
 The agent applies settled requirements and project conventions directly. A spec can have no open choices. When a trade-off depends on your priorities, the agent explains one concrete case and recommends an option. Ask for a deeper comparison whenever you want one.
 
-Plans place each change with the first PR that needs it. Execution looks for existing solutions across the repository and checks real callers before changing behavior. Every change gets a self-review. Shared contract changes, migrations, concurrency, transactions, complex rules and other material regression risks also get one independent implementation review when permitted. Repository preflight remains a separate step.
+Plans place each change with the first PR that needs it. Execution looks for existing solutions across the repository and checks real callers before changing behavior. Every change gets a self-review. When permitted, one independent reviewer checks the complete diff after all tasks in a PR implementation plan, new feature or major refactor are done, even for low-risk work. Standalone fixes and responses to review comments get independent review when they carry material regression risk. Repository preflight remains a separate step.
 
 ## Focused review
 

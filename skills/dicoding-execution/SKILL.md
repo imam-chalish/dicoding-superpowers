@@ -45,10 +45,11 @@ Use [delegation](references/delegation.md) only when authorized and useful for i
 
 ## Independent implementation review
 
-After self-review, decide from the actual diff and the author's instructions. Follow any required repository reviews.
+Honor the author's explicit review instructions and required repository reviews. Apply the first matching rule when independent review is permitted.
 
-- Dispatch one fresh, read-only [reviewer](references/verify.md#independent-implementation-review) when permitted for shared contract changes, migrations, concurrency, transactions, complex business rules or other material regression risks.
-- Use self-review for isolated copy edits and routine changes following established patterns. For a new field or simple CRUD, check whether existing consumers, saved records, permissions or related writes could break. Use independent review when those risks apply.
+1. **Every PR implementation plan, new feature or major refactor.** After all tasks in the selected scope are complete, run the relevant checks and self-review. Then dispatch one fresh, read-only [reviewer](references/verify.md#independent-implementation-review) for the complete diff before handoff, even for low-risk work. When resuming a partial plan, include earlier tasks in this single review. Defer the review until the last task is complete.
+2. **Standalone fixes and review feedback.** Dispatch one reviewer when the change affects shared contracts, migrations, concurrency, transactions, complex business rules or other material regression risks.
+3. **Routine isolated edits.** Use self-review for low-risk fixes, copy changes and typos.
 
 Reuse a completed review for the same diff and base. Reviewers return findings directly without dispatching others. Verify [feedback](references/feedback.md) against the code, address supported findings within scope and rerun affected checks. Respect requests to discuss findings before editing.
 
