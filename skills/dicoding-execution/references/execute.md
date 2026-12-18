@@ -164,11 +164,9 @@ Confirm:
 
 ### REFACTOR - Clean Up
 
-Read the changed behavior from its caller while the inputs and expected result are fresh. Look for duplicated rules, confusing names, nested conditions and helpers that only forward arguments. Compare manual checks and loops with the closest matching repository pattern. Reuse examples already found during implementation.
+Read the change from its caller. Remove duplicated rules, confusing names, unnecessary branches and helpers that only forward arguments. Compare with the closest existing operation. Trace a normal case and a failure through both approaches, including the error the caller receives.
 
-Choose the clearest version that preserves the result and failure behavior. For example, a uniqueness rule may work for required IDs. When new records can share a null ID, verify that case and the error for a repeated saved ID before switching. Keep the existing solution if the alternative adds complexity.
-
-Make routine improvements directly within this behavior. Rerun affected tests after edits and resolve regressions before moving on. Keep this check internal and reserve independent review for the combined implementation.
+Apply routine improvements directly. Rerun affected tests and resolve regressions before moving on. Keep this step internal.
 
 ### Repeat
 
