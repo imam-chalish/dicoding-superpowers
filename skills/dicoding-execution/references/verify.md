@@ -9,6 +9,15 @@ Use the actual PR base, pending changes and new files. Keep this review internal
 
 Fix issues within scope and rerun affected checks. Report material trade-offs and gaps without adding a new approval step or replacing the repository's preflight.
 
+## Change checks
+
+From the checkout root run `python3 <skill-dir>/scripts/check_changes.py --base <PR-parent>` using this skill's absolute directory and the actual target ref, including a stacked parent. Use HEAD only for an explicitly local-only check. The script includes committed, staged, unstaged and nonignored untracked files.
+
+- Default to one successful integration flow per HTTP method and route. Combine compatible assertions in one request. Keep business failures at the owning layer. Do not hide extra requests inside one test to meet a count.
+- The script checks changed methods against other cases in touched integration files. It flags repeated requests, data providers and ambiguous routes. It approximates literal URLs, route names and local helpers. Inspect other files, aliases, dynamic URLs, shared setup and providers manually. A clean scan alone cannot prove coverage or uniqueness.
+- Resolve each REVIEW before handoff. Merge redundant cases or rerun with one `--reason 'relative/path.php::test_method=specific regression and why a cheaper test misses it'` per retained case. For example, a real database page boundary can duplicate items with equal names even when a mock returns correctly ordered pages. For distinct endpoints caught together, name the routes. No blanket exceptions. Missing, blank or unmatched reasons fail the check. Report retained reasons. The script checks presence, not the quality of evidence.
+- For frontend TypeScript changes the script runs the local project compiler with `--noEmit`, including tests covered by tsconfig. Vitest, ESLint and a build cannot substitute. Compiler failures return nonzero. Fix introduced diagnostics, including affected callers. Compare remaining diagnostics against the same compiler and dependencies on the base before calling them pre-existing. Report unresolved errors separately and never claim a clean project check if it failed.
+
 ## Check test coverage
 
 - For a helper used by one page, check whether a page test already proves its visible behavior. Prefer adding a missing assertion there. Keep separate helper tests for distinct branches or edge cases that are hard to exercise through the page.
@@ -33,7 +42,7 @@ Fix issues within scope and rerun affected checks. Report material trade-offs an
    - **Simpler alternatives.** Independently search for a comparable implementation across domains when the diff introduces custom validation or data processing. Cite the source and a concrete input showing why reuse fits or fails. When no comparable example exists, assess the current code directly. Avoid findings based only on line count or syntax preference.
    - **Readability.** Read top to bottom as a maintainer. Inspect names, units, conditions, nested mapping and error messages against real inputs. Identify where a reader must mentally reconstruct an intermediate value or translate a formula. Suggest a clearer sequence when it helps. Keep obvious expressions concise.
    - **Consistency and history.** Tie a repeated review concern to the changed line and current project convention. Check names, explicit mappings and test conventions. Avoid applying an old comment mechanically across different contexts.
-   - **Test ownership and strength.** [Check test coverage](#check-test-coverage) for gaps and duplication. Name a plausible wrong implementation that could pass. Isolate one rule at a time with the other inputs valid. Check exact rejection, event, write or visible result at the layer able to prove it.
+   - **Test ownership and strength.** Independently verify each retained integration reason against the route and cheaper coverage. [Check test coverage](#check-test-coverage) for gaps and duplication. Name a plausible wrong implementation that could pass. Isolate one rule at a time with the other inputs valid. Check exact rejection, event, write or visible result at the layer able to prove it.
 4. The implementer verifies each finding against current sources. Fix supported in-scope issues unless the author asked to see results first. Recheck the affected diff and rerun affected checks. Request a focused recheck from the same reviewer for material changes to behavior or ownership. Avoid open-ended review loops. State any unresolved risk or consequential disagreement with evidence.
 5. Report review scope, actual model and effort, findings and verification succinctly. If independent review is unavailable or not permitted, disclose the gap and provide the available work and self-review evidence. Do not claim independent approval or substitute this pass for PR preflight.
 

@@ -1,0 +1,140 @@
+"""Review changed integration tests and check the frontend TypeScript project."""
+import argparse
+from pathlib import Path
+import re
+import subprocess
+import sys
+
+
+def git(*args):
+    return subprocess.check_output(["git", *args], text=True)
+
+
+def changed_files(start):
+    tracked = git("diff", "--name-only", "-z", start, "--")
+    new = git("ls-files", "-z", "--others", "--exclude-standard")
+    return sorted({Path(name) for name in (tracked + new).split("\0") if name})
+
+
+REQUEST = re.compile(r"->(get|post|put|patch|delete)(?:Json)?\s*\(\s*([^\n]+)")
+METHOD = re.compile(r"^[ \t]*(?:(?:public|protected|private|final|static)\s+)+function\s+(\w+)\s*\(", re.M)
+
+
+def endpoint(path, verb, argument):
+    # Resolve common URL forms only. Helper names are local to their class.
+    literal = re.match(r"""(route\s*\(\s*)?(['"])(.+?)\2""", argument)
+    if literal:
+        target = literal[3].split("?")[0]
+        target = re.sub(r"/(?:\d+|\{?\$\w+\}?)(?=/|$)", "/{id}", target)
+        return f"{verb.upper()} {target}"
+    helper = re.match(r"(?:self::|\$this->)(\w+)", argument)
+    if helper:
+        return f"{verb.upper()} {path}:{helper[1]}"
+    return None
+
+
+def changed_lines(start, path):
+    if not git("ls-files", "--", str(path)):
+        return None
+    diff = git("diff", "--unified=0", start, "--", str(path))
+    ranges = re.findall(r"^@@ .*?\+(\d+)(?:,(\d+))? @@", diff, re.M)
+    return [range(int(line), int(line) + max(1, int(count or 1))) for line, count in ranges]
+
+
+def integration_cases(path, start):
+    changes = changed_lines(start, path)
+    source = path.read_text()
+    methods = list(METHOD.finditer(source))
+    for index, method in enumerate(methods):
+        annotations = source[:method.start()].rsplit("}", 1)[-1]
+        if not method[1].startswith("test") and not re.search(r"@test\b|#\[.*?\bTest\b", annotations):
+            continue
+        end = methods[index + 1].start() if index + 1 < len(methods) else len(source)
+        body = source[method.end():end]
+        requests = [endpoint(path, *match.groups()) for match in REQUEST.finditer(body)]
+        provider = re.search(r"@dataProvider\b|\bDataProvider(?:External)?\b", annotations)
+        first = source.count("\n", 0, method.start()) + 1 - annotations.count("\n")
+        last = source.count("\n", 0, end) + int(end == len(source))
+        touched = changes is None or any(r.start <= last and r.stop > first for r in changes)
+        yield f"{path}::{method[1]}", requests, bool(provider), touched
+
+
+def check_integration(paths, start, reasons):
+    seen = {}
+    pending = []
+    cases = []
+    for path in paths:
+        if "IntegrationTests" not in path.parts or path.suffix != ".php" or not path.is_file():
+            continue
+        file_cases = list(integration_cases(path, start))
+        cases.extend((*case, len(file_cases)) for case in file_cases)
+
+    # Index unchanged cases first so a new test above an older one gets the review.
+    for key, requests, provider, touched, count in sorted(cases, key=lambda case: case[3]):
+        flags = []
+        if provider:
+            flags.append("data provider")
+        if (not requests or None in requests) and (count > 1 or len(requests) > 1):
+            flags.append("verify unresolved routes")
+        for request in filter(None, requests):
+            first = seen.setdefault(request, key)
+            if first != key or requests.count(request) > 1:
+                flags.append(f"{request} repeated (first: {first})")
+        if not touched or not flags:
+            continue
+        reason = reasons.pop(key, "").strip()
+        if reason:
+            print(f"RETAINED {key}: {reason}", flush=True)
+        else:
+            pending.append(key)
+            print(f"REVIEW {key}: {', '.join(dict.fromkeys(flags))}", flush=True)
+    if reasons:
+        print("Unmatched reasons:", *reasons, file=sys.stderr)
+    if pending:
+        print("Merge redundant coverage or pass --reason 'path::method=specific evidence'.", file=sys.stderr)
+    return not pending and not reasons
+
+
+def check_types():
+    compiler = Path("frontend/node_modules/.bin/tsc")
+    if not compiler.is_file():
+        sys.exit("Missing frontend/node_modules/.bin/tsc. Install frontend dependencies first.")
+    result = subprocess.run(
+        [str(compiler.absolute()), "--noEmit", "--pretty", "false"], cwd="frontend"
+    )
+    if result.returncode:
+        print("TypeScript failed. Compare diagnostics with the base before attributing errors.", file=sys.stderr)
+    return result.returncode
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--base", required=True, help="PR parent ref or SHA. Use HEAD for local changes only.")
+    parser.add_argument("--reason", action="append", default=[], metavar="PATH::METHOD=EVIDENCE")
+    args = parser.parse_args()
+    reasons = {}
+    for entry in args.reason:
+        key, separator, reason = entry.partition("=")
+        if not separator or not reason.strip() or key in reasons:
+            parser.error("Provide one nonempty reason per reviewed case.")
+        reasons[key] = reason
+    if Path(git("rev-parse", "--show-toplevel").strip()) != Path.cwd():
+        parser.error("Run from the project root.")
+    start = git("merge-base", "HEAD", args.base).strip()
+    paths = changed_files(start)
+    reviewed = check_integration(paths, start, reasons)
+    typescript = any(
+        p.parts[0] == "frontend" and (p.suffix in {".ts", ".tsx"} or p.name.startswith("tsconfig"))
+        for p in paths
+    )
+    if typescript:
+        status = check_types()
+        if status:
+            return status
+    else:
+        print("No frontend TypeScript changes detected.")
+    return 0 if reviewed else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

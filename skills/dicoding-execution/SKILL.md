@@ -55,6 +55,8 @@ Reuse a completed review for the same diff and base. Reviewers return findings d
 
 ## Verify and report
 
+For integration or frontend TypeScript changes, run the [change checks](references/verify.md#change-checks) before handoff. Default to one integration happy path per endpoint. Resolve every flagged scenario by merging redundant checks or recording specific evidence with --reason. Include test files in type checking.
+
 Follow the [verification guide](references/verify.md). For a material choice, briefly cite the comparable implementation and the case that determined reuse or custom logic. Report observed results, checks run, deviations, remaining gaps and blockers concisely. Distinguish mocked behavior from verified integration.
 
 Keep the index untouched unless staging or commits are requested. Treat publication and comments as separate authorizations. Follow repository preflight and user model preferences when applicable. Update notes only as requested or required. After a verified draft update, follow authorized cleanup rules and retain reports.

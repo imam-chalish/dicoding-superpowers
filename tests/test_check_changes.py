@@ -1,0 +1,101 @@
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+SCRIPT = Path(__file__).resolve().parents[1] / "skills/dicoding-execution/scripts/check_changes.py"
+
+
+class ChangeChecks(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root = Path(temp.name)
+        self.git("init", "-q")
+        self.git("commit", "-qm", "base", "--allow-empty")
+
+    def git(self, *args):
+        subprocess.run(["git", "-c", "user.name=Test", "-c", "user.email=test@example.org", *args],
+                       cwd=self.root, check=True)
+
+    def check(self, *args):
+        return subprocess.run([sys.executable, SCRIPT, "--base", "HEAD", *args], cwd=self.root,
+                              capture_output=True, text=True)
+
+    def test_unresolved_cases_require_review(self):
+        path = self.root / "app/tests/IntegrationTests/IndexTest.php"
+        path.parent.mkdir(parents=True)
+        path.write_text("public function test_index() {}\n")
+        self.assertNotIn("WARNING", self.check().stdout)
+        path.write_text(path.read_text() + "#[Test]\npublic function no_results() {}\n")
+        self.git("add", ".")
+        result = self.check()
+        self.assertNotEqual(0, result.returncode)
+        self.assertIn("REVIEW", result.stdout)
+        self.assertIn("no_results", result.stdout)
+
+    def integration(self, name, body):
+        path = self.root / "app/tests/IntegrationTests" / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(body)
+        return path.relative_to(self.root)
+
+    def test_distinct_endpoints_in_one_file_are_allowed(self):
+        self.integration("Crud.php", """
+public function test_index() { $this->get('/items'); }
+public function test_create() { $this->post('/items'); }
+public function test_edit() { $this->get('/items/1/edit'); }
+""")
+        self.assertEqual(0, self.check().returncode)
+
+    def test_same_route_across_files_requires_targeted_reason(self):
+        self.integration("A.php", "public function test_index() { $this->get('/items'); }")
+        path = self.integration("B.php", "public function test_filter() { $this->getJson('/items?q=a'); }")
+        self.assertNotEqual(0, self.check().returncode)
+        key = f"{path}::test_filter"
+        self.assertNotEqual(0, self.check("--reason", key + "=").returncode)
+        result = self.check("--reason", key + "=Verifies SQL filtering with real collation")
+        self.assertEqual(0, result.returncode)
+
+    def test_repeated_helper_calls_in_one_case_need_review(self):
+        self.integration("Options.php", """
+public function test_pages() {
+    $this->get($this->optionsUrl(1));
+    $this->get($this->optionsUrl(2));
+}
+""")
+        self.assertNotEqual(0, self.check().returncode)
+
+    def test_existing_cases_only_supply_context_for_new_cases(self):
+        path = self.integration("Index.php", """
+public function test_index() { $this->get('/items'); }
+public function test_empty() { $this->get('/items'); }
+""")
+        self.git("add", ".")
+        self.git("commit", "-qm", "existing cases")
+        file = self.root / path
+        file.write_text("public function test_more() { $this->get('/items'); }\n" + file.read_text())
+        result = self.check()
+        self.assertNotEqual(0, result.returncode)
+        self.assertIn("::test_more:", result.stdout)
+        self.assertNotIn("::test_empty:", result.stdout)
+
+    def test_provider_requires_review_even_for_single_method(self):
+        self.integration("Index.php", """
+#[DataProvider('cases')]
+public function test_index() { $this->get('/items'); }
+""")
+        self.assertNotEqual(0, self.check().returncode)
+
+    def test_untracked_page_test_propagates_compiler_status(self):
+        compiler = self.root / "frontend/node_modules/.bin/tsc"
+        compiler.parent.mkdir(parents=True)
+        (self.root / "frontend/page.test.tsx").touch()
+        compiler.write_text('#!/bin/sh\ntest "$1" = "--noEmit" || exit 1\nexit 2\n')
+        compiler.chmod(0o755)
+        self.assertEqual(2, self.check().returncode)
+
+
+if __name__ == "__main__":
+    unittest.main()
