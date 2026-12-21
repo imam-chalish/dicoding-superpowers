@@ -5,9 +5,22 @@ Use the actual PR base, pending changes and new files. Keep this review internal
 - **Read from the caller.** Which current operation uses each addition? Flag work needed only by a later PR. Trace a business decision back to its owner. Check for a second implementation in a repository, adapter or UI.
 - **Challenge complexity.** Mentally remove the extra branch, nullable state, query or guard. What breaks? Check the actual data constraints and concurrent writers before simplifying. Preserve required safeguards. If evidence is missing, name the unverified risk.
 - **Compare the implementation with repo patterns.** Revisit manual checks, repeated error mappings, loops and nested constructor logic in the diff. Look for a simpler rule or operation used elsewhere. Trace a normal input and an edge case through both versions. Check which error reaches the caller. Use mapping for independent transformations and keep explicit iteration when state or early exit makes it clearer.
-- **Challenge the test.** Imagine a different error with the same status, or a successful update with the old value still in the event. Would the test catch it? Check specific outcomes, forbidden writes and relevant event fields. Before removing a test, identify the application behavior it protects and where that behavior is still verified.
+- **Challenge the test.** Imagine a different error with the same status, or a successful update with the old value still in the event. Would the test catch it? Check specific outcomes, forbidden writes and relevant event fields. Apply the [coverage checks](#check-test-coverage). Before removing a test, identify the application behavior it protects and where that behavior is still verified.
 
 Fix issues within scope and rerun affected checks. Report material trade-offs and gaps without adding a new approval step or replacing the repository's preflight.
+
+## Check test coverage
+
+- For a helper used by one page, check whether a page test already proves its visible behavior. Prefer adding a missing assertion there. Keep separate helper tests for distinct branches or edge cases that are hard to exercise through the page.
+- After a refactor, ask which regression each case would catch. Merge cases that now exercise the same behavior and assertion. Preserve distinct boundaries, failure paths and integration checks even when their outputs match.
+- Compare supported UI states with page tests, including empty and populated lists. Check what users can see and do, such as counts and link destinations. Flag missing evidence when a broken rendering would still pass.
+
+## Compare rendered UI with the design
+
+- Before coding, match each in-scope screen and state to its current design frame. Inspect the actual frames via Figma MCP when available. Record deliberate changes requested by the author and defer controls assigned to a later PR.
+- Check what the admin sees and can do in each state. For example, compare the empty upload target with the populated preview, the first product with a reordered list, and the picker with items already selected. Trace displayed fields to the read response and keep display-only data out of writes.
+- Confirm the browser serves assets built from this checkout. Capture each relevant state at the reference width and inspect it beside the design. Check hierarchy, spacing, typography, copy, images, chips, enabled actions and alignment. Exercise transitions and check a narrow viewport for clipping, wrapping and unreachable controls.
+- Fix unintended differences and inspect the updated render again. Report the states checked, intentional departures and any unverified states. Identify fixture data and missing access explicitly. A passing build or DOM test alone cannot establish visual agreement.
 
 ## Independent implementation review
 
@@ -18,7 +31,7 @@ Fix issues within scope and rerun affected checks. Report material trade-offs an
    - **Simpler alternatives.** Independently search for a comparable implementation across domains when the diff introduces custom validation or data processing. Cite the source and a concrete input showing why reuse fits or fails. When no comparable example exists, assess the current code directly. Avoid findings based only on line count or syntax preference.
    - **Readability.** Read top to bottom as a maintainer. Inspect names, units, conditions, nested mapping and error messages against real inputs. Identify where a reader must mentally reconstruct an intermediate value or translate a formula. Suggest a clearer sequence when it helps. Keep obvious expressions concise.
    - **Consistency and history.** Tie a repeated review concern to the changed line and current project convention. Check names, explicit mappings and test conventions. Avoid applying an old comment mechanically across different contexts.
-   - **Test ownership and strength.** Name a plausible wrong implementation that could pass. Isolate one rule at a time with the other inputs valid. Check exact rejection, event, write or visible result at the layer able to prove it.
+   - **Test ownership and strength.** [Check test coverage](#check-test-coverage) for gaps and duplication. Name a plausible wrong implementation that could pass. Isolate one rule at a time with the other inputs valid. Check exact rejection, event, write or visible result at the layer able to prove it.
 4. The implementer verifies each finding against current sources. Fix supported in-scope issues unless the author asked to see results first. Recheck the affected diff and rerun affected checks. Request a focused recheck from the same reviewer for material changes to behavior or ownership. Avoid open-ended review loops. State any unresolved risk or consequential disagreement with evidence.
 5. Report review scope, actual model and effort, findings and verification succinctly. If independent review is unavailable or not permitted, disclose the gap and provide the available work and self-review evidence. Do not claim independent approval or substitute this pass for PR preflight.
 
