@@ -16,5 +16,6 @@ Keep each skill independently installable. Put workflow changes in the skill or 
 | Plan a read-only page | Avoid unnecessary mutation flows and form state |
 | Plan an editable list | Identify who owns edits, failed saves, and stale responses |
 | Execute a single PR | Respect scope and distinguish tests run from checks proposed |
+| Review a change to list ordering | Trace one move, check the assertion and pause before the next task |
 
 Use examples that transfer across projects. Avoid embedding the answer to a specific internal task in shared instructions.

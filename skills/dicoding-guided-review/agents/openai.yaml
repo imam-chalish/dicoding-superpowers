@@ -1,0 +1,4 @@
+interface:
+  display_name: "Dicoding · Guided PR review"
+  short_description: "Review a diff together, one scenario at a time"
+  default_prompt: "Use $dicoding-guided-review to walk me through the PR overview and first task using actual code and tests. Wait before continuing."
