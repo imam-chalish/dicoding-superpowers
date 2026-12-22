@@ -59,7 +59,7 @@ Choose the view that answers the question. Vary the format as needed and combine
 - **Domain.** Show values inside each VO, one example per item type, enum cases and serialized values, rule ownership and rejection outcomes.
 - **Database.** For new tables show all columns, types, nullability, defaults, primary and foreign keys, indexes and constraints. Include example rows. For existing tables highlight changed columns and affected data.
 - **Web.** Connect the payload to identity sources, callers, decisions, persistence mappings and success or error responses.
-- **UI.** Show screen structure and state transitions during selection, edits, cancellation, submission, failure and recovery. Distinguish local and persisted state.
+- **UI.** Show how an action changes state and what the user sees. For complex edits, follow one example through confirmation, cancellation, save and recovery as relevant. Distinguish persisted values, editable drafts, temporary dialog state and values derived from them. For example, applying a selection may update a preview while the saved list stays unchanged until Save succeeds. Use a short comparison when it helps. A simple action may need only one sentence.
 - **Integration and refactoring.** Compare old and new contracts, affected callers and behavior that must stay unchanged.
 
 Use examples from current task sources or label illustrative data. Show how the same values move across layers. Distinguish proposed code from verified excerpts.

@@ -13,6 +13,8 @@ Use the language requested by the user. Treat “Vault” as the project notes f
 
 For a saved roadmap or implementation plan with substantive changes to behavior, architecture, shared contracts, PR boundaries, persistence or tests, follow the [focused review procedure](references/focused-review.md) after drafting and self-review. Explicitly dispatch one independent read-only subagent with fresh context when permitted. Validate the final document with [the helper](scripts/focused_review.py) before marking it reviewed or handing it to the next phase. A missing or stale record means review pending. Deliver available work and disclose the gap. Honor explicit user overrides.
 
+For UI plans, ask the reviewer to trace one action through the proposed code owners to the visible result. Check what changes and what stays saved. Flag unclear ownership, duplicated state that can drift or details that obscure the deciding rule. Give a concrete consequence.
+
 Skip for discussion, isolated wording edits and small routine work. Reuse a valid review of unchanged decisions when the base and requirements still match. Do not duplicate a builder check or automatically start the next stage.
 
 When consuming a substantive saved spec or roadmap, run the same validation with its stage before relying on it. If evidence is missing or stale, include the relevant upstream decisions in the next independent review. Never label the upstream document reviewed without its own evidence. Do not edit unrelated documents.
@@ -100,6 +102,8 @@ Apply these checks where the change introduces the corresponding risk. Record th
 5. Read with callouts collapsed. Ensure the purpose, changes and important outcomes remain clear. Compare examples with contracts, fixtures, assertions and the spec. Reconcile cross-PR decisions in the spec when authorized or flag the gap.
 
 ### UI plans
+
+Group UI tasks by user-facing behavior, then map each behavior to its code owners. Use the feature's vocabulary to describe what changes and why. Identify where incoming data becomes usable by the feature. Leave routine variable names and helper choices to implementation.
 
 Apply the relevant UI review lessons (U1–U6 where available) to the proposed files and tests. Keep detailed checks inside the implementation callouts. Skip form and mutation steps for read-only screens.
 
