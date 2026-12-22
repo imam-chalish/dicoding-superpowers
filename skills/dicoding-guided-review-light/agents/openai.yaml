@@ -1,0 +1,4 @@
+interface:
+  display_name: "Dicoding · Guided Review Light"
+  short_description: "Trace the whole PR in one concise walkthrough"
+  default_prompt: "Use $dicoding-guided-review-light to explain this PR in one response using a connected example and actual code."

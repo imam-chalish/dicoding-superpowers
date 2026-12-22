@@ -1,6 +1,6 @@
 # Dicoding Superpowers
 
-Five agent skills for taking a feature from a product brief to a verified pull request. Each stage can run independently. You decide when to move from discussion to design, planning, and code.
+Six agent skills for taking a feature from a product brief to a verified pull request. Each stage can run independently. You decide when to move from discussion to design, planning, and code.
 
 | Skill | Use it when | Result |
 | --- | --- | --- |
@@ -8,11 +8,12 @@ Five agent skills for taking a feature from a product brief to a verified pull r
 | [Design](skills/dicoding-design/SKILL.md) | The goal is clear but the approach is open | A spec with decisions, trade-offs, and failure cases |
 | [Writing plans](skills/dicoding-writing-plans/SKILL.md) | The design needs reviewable PRs | A roadmap and a concise preview of each requested PR |
 | [Execution](skills/dicoding-execution/SKILL.md) | One PR is ready to implement | A scoped diff, verification results, and remaining gaps |
+| [Guided review light](skills/dicoding-guided-review-light/SKILL.md) | You want the whole implementation flow | One concise walkthrough with connected code excerpts |
 | [Guided review](skills/dicoding-guided-review/SKILL.md) | You want to read a diff together | A review map and one scenario at a time |
 
 ## Install for Codex
 
-Run these commands in Bash on Linux or macOS. They link the five skills into your user skills directory and leave existing installations untouched. Keep the clone in place while using the links.
+Run these commands in Bash on Linux or macOS. They link the six skills into your user skills directory and leave existing installations untouched. Keep the clone in place while using the links.
 
 ```bash
 git clone https://github.com/imam-chalish/dicoding-superpowers.git
@@ -48,6 +49,8 @@ Show the file changes, data shapes, and expected behavior before the checklist.
 
 $dicoding-execution Implement PR 01 only. Run the relevant tests.
 Report what passed and what remains unverified. Do not commit or push.
+
+$dicoding-guided-review-light Explain the whole PR in one pass using a concrete example.
 
 $dicoding-guided-review Walk me through PR 01. Show the overview and first task, then pause.
 ```
@@ -86,7 +89,7 @@ notes/reading-list/
         └── plan.md
 ```
 
-All five skills and their supporting references are written in English. The skills follow your preferred language for conversations and generated documents.
+All six skills and their supporting references are written in English. The skills follow your preferred language for conversations and generated documents.
 
 For a blind planning exercise, specify the allowed sources and base revision. Keep the completed solution and its reviews out of the planning context. Compare the result only after the plan is complete.
 
