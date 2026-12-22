@@ -37,6 +37,8 @@ Try the simplest established mechanism against a normal case and the boundary th
 
 ## Work one behavior at a time
 
+For frontend work, trace one user action from the state it changes to the decision and visible result. Group related logic by that flow even when the screen places controls elsewhere. Derive display values from their source when possible. Keep a separate draft when Apply or Cancel gives it a distinct lifetime. Name decisions in feature terms, such as whether a learner can continue. Keep a malformed response distinct from a valid empty state.
+
 Write production code and test fixtures in the order a reader needs the values. When a condition combines independent decisions, name each decision or use early returns. If a nested map, spread or ternary hides what gets assembled, name the transformed data first. For example, build the product options before adding a default choice. Keep simple expressions inline and preserve short-circuit guards when extracting values.
 
 1. Follow the [TDD guide](references/execute.md). Identify an observable outcome, confirm the relevant failure, make the smallest change and rerun. For bugs, [reproduce and trace the cause](references/debugging.md). For refactors, establish passing coverage first.
