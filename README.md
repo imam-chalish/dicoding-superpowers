@@ -10,7 +10,7 @@ Seven agent skills for taking a feature from a product brief to a verified pull 
 | [Execution](skills/dicoding-execution/SKILL.md) | One PR is ready to implement | A scoped diff, verification results, and remaining gaps |
 | [Guided review light](skills/dicoding-guided-review-light/SKILL.md) | You want the whole implementation flow | One concise walkthrough with connected code excerpts |
 | [Guided review](skills/dicoding-guided-review/SKILL.md) | You want to read a diff together | A review map and one scenario at a time |
-| [Guided fundamental](skills/guided-fundamental/SKILL.md) | You want to understand why a decision works in any project | One concise lesson and a transfer exercise |
+| [Guided fundamental](skills/guided-fundamental/SKILL.md) | You want to understand why a decision works in any project | One connected lesson, with practice on request |
 
 ## Install for Codex
 

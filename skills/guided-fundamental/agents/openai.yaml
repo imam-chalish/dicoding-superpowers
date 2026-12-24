@@ -1,4 +1,4 @@
 interface:
   display_name: "Guided Fundamental"
   short_description: "Learn transferable concepts from real engineering decisions"
-  default_prompt: "Use $guided-fundamental to teach one underlying principle from this implementation and give me one new case to solve."
+  default_prompt: "Use $guided-fundamental to explain the connected principles behind this implementation in one concise lesson."
