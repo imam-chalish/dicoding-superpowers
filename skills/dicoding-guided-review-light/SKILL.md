@@ -23,3 +23,7 @@ Help the author explain how the change works. Stay read-only and answer in the u
 6. End with the key relationship the author should remember. No forced pause, quiz, or session-by-session progression. On follow-up, deepen just the requested part without restarting.
 
 For example, when an item moves, follow its ID from the click through the list callback to the parent draft, then show the submitted order and the saved result. Explain the reorder algorithm only if it affects correctness or the user asks.
+
+## Optional learning after the walkthrough
+
+By default, append a compact Fundamental Map to a completed PR walkthrough. Connect one to three concrete decisions to transferable concepts and recommend one starting point with a reason. Omit it for narrow follow-ups or a requested format that excludes it. Keep the walkthrough complete. Do not start a lesson or quiz. When the learner asks to continue with fundamentals, use $guided-fundamental if available, carrying over the selected case and source references.
