@@ -32,6 +32,8 @@ done
 
 Start a new Codex session and invoke a skill by name. To install one skill manually, copy its entire directory, including references and license, into your skills directory.
 
+Implementation defaults to local commits by verified behavior. Say “do not commit” to keep changes in Local Changes. Push and publication need separate authorization. Planning and guided reviews leave Git untouched.
+
 ## Try a task
 
 Use these prompts separately. Replace the example with your own feature.
@@ -49,7 +51,7 @@ $dicoding-writing-plans Propose small PRs and detail only the first one.
 Show the file changes, data shapes, and expected behavior before the checklist.
 
 $dicoding-execution Implement PR 01 only. Run the relevant tests.
-Report what passed and what remains unverified. Do not commit or push.
+Commit each verified behavior locally with its tests. Report plan changes and checks. Do not push.
 
 $dicoding-guided-review-light Explain the whole PR in one pass using a concrete example.
 

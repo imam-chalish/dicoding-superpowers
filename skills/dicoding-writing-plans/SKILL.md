@@ -83,6 +83,14 @@ Before listing a Laravel FormRequest test, identify the application behavior it 
 4. Specify fixtures, exact assertions, expected initial failure, smallest implementation and verified repository commands. For existing behavior start from a green baseline. Separate mock, database and browser evidence. Propose commit boundaries independently of task size.
 5. Connect review lessons to specific files. Trace each output to its consumer. Mark blockers and never report planned tests as completed.
 
+## Make the plan easy to follow during execution
+
+For complex changes, open the implementation plan with one compact map using the same example throughout. Integrate it with the file map. Show proposed names, existing owners and new responsibilities. For a small change a sentence is enough.
+
+- UI: show the component tree, who owns each draft and when it resets. Trace one action through callbacks to the visible result. Contrast Apply, Cancel and Save using draft and persisted values.
+- Backend: show callers, the decision owner, the transaction and the observable result on success or failure.
+- Order work by dependency. For each proposed local commit, name the behavior, its observable outcome and the focused check that can pass at that point. Combine inseparable steps. A shared prerequisite can stand alone when it preserves existing behavior and has a regression check. Keep planning read-only with respect to Git.
+
 ## Dicoding audit
 
 After drafting or revising a roadmap or completing plan self-review, check the actual document against current standards and review lessons. Prefer guidance applicable to the reference base over older examples. Disclose unavailable evidence.

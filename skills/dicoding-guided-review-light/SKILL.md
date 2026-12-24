@@ -15,8 +15,10 @@ Help the author explain how the change works. Stay read-only and answer in the u
 
 ## Teach the complete flow in one response
 
+When a plan is available, compare it with the final diff and any later revisions. Briefly flag significant differences in behavior, ownership or contracts before tracing the flow. Cite the reason when known and label uncertainty. Skip unchanged details. If the user already studied the earlier revision, focus on the delta unless they request a full walkthrough.
+
 1. Start with the outcome, initial state and data source. Orient the reader with a small structure map using actual names and responsibilities. Point to the best entry point.
-2. Follow one concrete example through the user's actions or a backend operation. Prefer fixtures. Label illustrated values. Organize by execution order across layers, never commit or file order. Adapt to the layer actually changed.
+2. Build understanding incrementally in the same response. Carry the result of one action into the next. Use commit links for navigation when helpful, even if one flow spans multiple commits. Follow one concrete example through the user's actions or a backend operation. Prefer fixtures. Label illustrated values. Organize by execution order across layers, never commit or file order. Adapt to the layer actually changed.
 3. At each meaningful transition, show a short verbatim excerpt with file and line link. Keep the glue visible, such as which callback connects a child to its parent, or which repository maps a domain result to a write. Use separate excerpts for separate locations. Preserve the distinction between real code and illustrative snapshots.
 4. Explain what changed, what stayed the same and what runs next. Use before/after values where helpful. Show when temporary state becomes durable and how success or rejection affects it. Explain important design choices at the point they solve a problem.
 5. Cover remaining paths briefly. Explain shared mechanisms once and refer back when another action reuses them. Include an assertion only when it clarifies surprising behavior. Skip routine syntax, boilerplate and helper internals unless needed for the decision.

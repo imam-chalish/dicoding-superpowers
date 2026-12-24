@@ -1,4 +1,4 @@
 interface:
   display_name: "Dicoding · Implement a PR"
   short_description: "Implement a scoped change and verify its behavior"
-  default_prompt: "Use $dicoding-execution to implement the selected PR from its plan, run relevant checks and report the results. Leave Git unstaged."
+  default_prompt: "Use $dicoding-execution to implement the selected PR from its plan, run relevant checks and report the results. Commit verified behaviors locally with their tests and keep them unpushed."

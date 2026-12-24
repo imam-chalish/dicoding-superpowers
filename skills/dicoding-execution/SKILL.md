@@ -47,6 +47,15 @@ Write production code and test fixtures in the order a reader needs the values. 
 
 Use [delegation](references/delegation.md) only when authorized and useful for independent changes with clear file ownership and isolated tests. Verify the combined result yourself. Keep sequential work together.
 
+## Local commits during implementation
+
+For requested implementation work, default to one local commit per coherent, verified behavior with its tests. Follow explicit instructions and checkout rules first. If the author asks for an explanation first, will commit personally, or says "jangan commit dulu", preserve the index unless specific staging was requested. Leave later author-requested UI or readability revisions unstaged for inspection unless asked to commit them.
+
+- Establish the starting HEAD, actual PR parent and existing edits. Work in dependency order. Group steps that would otherwise break callers or tests. For example, verify shared cropping against the existing cover before adding photo editing, then handle reordering separately if it can stand alone.
+- At each boundary run focused checks and inspect the incremental diff. Stage only owned paths or hunks. Inspect the staged patch and run `git diff --cached --check`. Never include unrelated edits or generated bundles. If existing staged work prevents isolation or checks fail, preserve the user's work, resolve what you can and report any uncommitted scope.
+- Verify each resulting commit, then continue automatically. Keep the full independent review at the existing end-of-scope checkpoint. Verify fixes and commit them separately during the initial implementation. Preserve history unless rewriting was explicitly authorized.
+- Track material changes to the plan as you go. At handoff give commit hashes by behavior, the base for inspecting the whole diff, uncommitted changes, and concise plan → actual → reason notes. Distinguish user feedback from implementation choices. Update the ownership map only where it changed and suggest focused manual checks. No extra report file is required.
+
 ## Independent implementation review
 
 Honor the author's explicit review instructions and required repository reviews. Apply the first matching rule when independent review is permitted.
@@ -63,7 +72,7 @@ For integration or frontend TypeScript changes, run the [change checks](referenc
 
 Follow the [verification guide](references/verify.md). For a material choice, briefly cite the comparable implementation and the case that determined reuse or custom logic. Report observed results, checks run, deviations, remaining gaps and blockers concisely. Distinguish mocked behavior from verified integration.
 
-Keep the index untouched unless staging or commits are requested. Treat publication and comments as separate authorizations. Follow repository preflight and user model preferences when applicable. Update notes only as requested or required. After a verified draft update, follow authorized cleanup rules and retain reports.
+Local commits never imply permission to push, open or update a PR, or post comments. Only perform those actions when requested. Follow repository preflight and user model preferences when applicable. Update notes only as requested or required. After a verified draft update, follow authorized cleanup rules and retain reports.
 
 ## Upstream references
 
