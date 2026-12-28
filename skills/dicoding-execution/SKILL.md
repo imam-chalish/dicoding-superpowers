@@ -41,6 +41,10 @@ Recheck the plan against the current input and return types, decision owner and 
 
 Before adding or moving a query, mapping or guard, follow the working caller into its dependencies. Inspect the constructors, factories and tests that establish what the returned data guarantees. When fixing review feedback, check whether reusing that path removes the need for the proposed check. For example, if a factory already rejects an invalid combination, use its result and verify the caller handles the failure. Keep any separate check that protects a distinct boundary, such as access to the requested resource.
 
+For a custom mapping, describe the input and output first. Search by operation across features and inspect one matching implementation before writing the loop. For example, for rows keyed by ID compare a nearby `mapWithKeys(...)->all()` against the required key types, duplicate handling and null values. Keep a loop when it expresses the behavior more clearly.
+
+Before adding a rejection test, find the test that owns the rule. Name the distinct failure the new test would catch. If it only repeats an Aggregate rejection through a Repository, exercise the lookup and save on the successful path instead. Keep separate coverage for a real mapping, lookup or transaction risk.
+
 ## Work one behavior at a time
 
 For frontend work, trace one user action from the state it changes to the decision and visible result. Group related logic by that flow even when the screen places controls elsewhere. Derive display values from their source when possible. Keep a separate draft when Apply or Cancel gives it a distinct lifetime. Name decisions in feature terms, such as whether a learner can continue. Keep a malformed response distinct from a valid empty state.
