@@ -13,6 +13,8 @@ Use the language requested by the user. Treat “Vault” as the project notes f
 
 For a saved roadmap or implementation plan with substantive changes to behavior, architecture, shared contracts, PR boundaries, persistence or tests, follow the [focused review procedure](references/focused-review.md) after drafting and self-review. Explicitly dispatch one independent read-only subagent with fresh context when permitted. Validate the final document with [the helper](scripts/focused_review.py) before marking it reviewed or handing it to the next phase. A missing or stale record means review pending. Deliver available work and disclose the gap. Honor explicit user overrides.
 
+For a material change to a shared contract, ask the reviewer to reconstruct the closest existing flow from its caller and tests independently. Try keeping that contract. Cite the first input or failure that requires a different design, or flag an unsupported deviation. For repeatable writes, check the outcome of replaying a completed request.
+
 For UI plans, ask the reviewer to trace one action through the proposed code owners to the visible result. Check what changes and what stays saved. Flag unclear ownership, duplicated state that can drift or details that obscure the deciding rule. Give a concrete consequence.
 
 Skip for discussion, isolated wording edits and small routine work. Reuse a valid review of unchanged decisions when the base and requirements still match. Do not duplicate a builder check or automatically start the next stage.
@@ -39,9 +41,15 @@ For a single test, limit research to relevant behavior and reviews and include a
 
 Trace comparable code and tests. Inspect existing files and comments across stacks. Distinguish existing contracts from proposed APIs and unmerged dependencies. When the spec is missing, use recorded decisions, flag material gaps and detail independent work.
 
+For a consequential design choice, start with the same operation or entity in the same module. Widen the search when it leaves a gap. Compare inputs, return shape and types, who owns each decision, and where side effects occur. Trace any value passed through unchanged to its first consumer. Consider building it there using available data. Check the cost of extra reads, stale data or lost atomicity before moving it.
+
+In the relevant task, cite the closest example and explain any material departure with one case the existing contract cannot handle. A distant precedent alone does not justify a change. Keep routine matches brief.
+
 ## Analyze complexity before choosing structure
 
 Follow the main path and variations that change the outcome. Identify who owns data, when it changes, possible interruptions or overlapping actions and the evidence needed. Derive modules and file boundaries from these observations. Apply the [complexity checks](references/implementation-plan.md#complexity-analysis) proportionally.
+
+For writes with cumulative or external effects, distinguish concurrent operations from a retry after success with a lost response. Predict the stored result and side-effect count in both cases. For example, distinguish retrying a credit grant from intentionally granting the same amount twice. Identify how the system can tell them apart. If intent is unspecified, record that decision before prescribing a deduplication mechanism. Include the expected user-facing failure and the test that would expose the wrong outcome.
 
 Separate sourced needs, technical consequences and proposals. For each addition identify what would fail without it. Simplify where there is no concrete need.
 
