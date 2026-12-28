@@ -49,9 +49,9 @@ For blind exercises establish permitted sources and the reference revision befor
 
 ## Split from the reviewer's perspective
 
-Check current review guidelines (including `docs/guidelines/review/review.md` where available) and comparable merged PRs. Group related PRs by feature and inspect the diffs, tests and dependencies. Link the closest examples and explain which boundaries transfer. Respect blind-test dates. Without history, label the split as a snapshot-based proposal.
+Aim for the fewest PRs a reviewer can assess confidently. Follow current repository guidance (including `docs/guidelines/review/review.md` where available). Compare two or three similar merged PRs when available. Match the behavior, risk and dependencies. Inspect which changes and tests shipped together, what was deferred, and whether reviewers requested a split. Link the closest examples in the roadmap and say how they affected the recommendation. A large merged PR alone does not justify another. If history is unavailable, label the proposal as snapshot-based.
 
-For a feature spanning all three layers, start with **three PRs for the whole feature**. Use these review boundaries by default.
+For a feature spanning all three layers, consider these three review boundaries first. The count depends on the work.
 
 1. **Domain** — business rules and their tests. Related operations can share this PR even when they use separate aggregates.
 2. **Web** — connect requests, persistence and responses. Keep a single-use parser or mapper with its caller.
@@ -61,7 +61,13 @@ Skip unused layers and combine small, tightly coupled changes. Place cross-layer
 
 Use one review question and observable evidence per PR. Within it, use **commits** for coherent changes and **tasks** for checkable implementation outcomes. Independently testable components can stay together.
 
-Before adding PRs, map the likely files and tests, separating generated assets. Apply the repository's current size guidance and its exceptions. Split an oversized or risky PR along an independently reviewable behavior, or isolate a genuine rollout dependency. Explain what makes the combined review difficult. If adjacent PRs require the reviewer to reconstruct the same flow, prefer commits within one PR. Keep intermediate builds working and unfinished flows hidden. Reassess after detailed planning.
+Before adding a PR, compare one PR with coherent commits against the proposed split.
+
+- Trace one user action from input to visible result and tests. Keep a list, its search, filters, counts and pagination together by default when they share one query and screen. If adjacent PRs revisit the same contract, files and tests, prefer separate commits unless splitting removes a concrete risk.
+- Split when each part has a distinct review question and a useful outcome, or when a rollout prerequisite needs independent verification. For example, a new import workflow can ship independently of a reporting dashboard. State what still works if the next PR never lands and what becomes easier to verify.
+- Estimate meaningful changes from the likely files and tests, separating generated assets. Apply the repository's size guidance and exceptions. At a review threshold, look for a separable behavior. If splitting would fragment one flow, explain why it stays together and give the commit order. Reassess against the detailed plan and actual diff.
+
+Keep intermediate builds working and unfinished flows hidden. In the roadmap, summarize the deciding evidence once and keep each PR focused on one review question.
 
 ## Choose the document
 
