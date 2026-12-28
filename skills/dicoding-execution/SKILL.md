@@ -19,6 +19,8 @@ Identify the checkout, branch, base, working tree and index. Preserve local chan
 
 Read one or two comparable implementations and their tests end to end. Check the plan against current code and product decisions. Adapt implementation details when a simpler approach meets the contract. Ask only when an unresolved business, scope or shared-contract decision needs the author's judgment. Give one concrete consequence and a recommendation. Continue independent work.
 
+Read the relevant sections of the guidelines, standards and review lessons in context. Use search to locate them. Carry the applicable rules into the diff review with a concrete line or test for each material decision. State any source you could not check.
+
 ## Check the planning handoff
 
 Before implementing a substantive PR plan, run the companion planning skill's validator on the selected document. Resolve the helper from the installed dicoding-writing-plans folder.
@@ -34,6 +36,8 @@ Read the report and check that the relevant base and requirements still match. O
 For each nontrivial operation, identify the behavior the caller needs. Before hand-writing validation, list processing, data mapping or persistence logic, search the repository by operation. Check the applicable guideline, comparable code and its tests, shared helpers and relevant PHP or Laravel facilities. A nearby feature may only demonstrate part of the solution.
 
 Try the simplest established mechanism against a normal case and the boundary that could rule it out. Check types, omitted fields versus explicit nulls, ordering, error selection and stored data where relevant. Prefer the existing pattern when it satisfies the contract. Keep explicit logic for a concrete gap or a clearer business rule. Verify that reason with a focused example or test.
+
+Recheck material plan choices against the closest working caller, implementation and tests. Compare the actual input and return types, decision owner and write boundary. Try preserving the nearby contract first. If it fails, identify the failing case and the smallest necessary change. Apply this check again when a review fix introduces a new rule or moves data across layers.
 
 ## Work one behavior at a time
 
@@ -69,6 +73,8 @@ Honor the author's explicit review instructions and required repository reviews.
 3. **Routine isolated edits.** Use self-review for low-risk fixes, copy changes and typos.
 
 Reuse a completed review for the same diff and base. Reviewers return findings directly without dispatching others. Verify [feedback](references/feedback.md) against the code, address supported findings within scope and rerun affected checks. Respect requests to discuss findings before editing.
+
+Before closing a review, reconcile findings and explicitly mentioned coverage gaps using [the closure checks](references/feedback.md#close-review-findings). Report remaining gaps even when the reviewer finds no additional defects.
 
 ## Verify and report
 
