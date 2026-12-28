@@ -41,6 +41,8 @@ For a single test, limit research to relevant behavior and reviews and include a
 
 Trace comparable code and tests. Inspect existing files and comments across stacks. Distinguish existing contracts from proposed APIs and unmerged dependencies. When the spec is missing, use recorded decisions, flag material gaps and detail independent work.
 
+When revising a plan or continuing earlier work, compare the original design and completed steps with relevant changes on the current base. Use the recorded revision or earlier PR when available. Check whether new abstractions, contracts or conventions change decisions in earlier layers. Include required revisions and their tests in the plan, even across PR boundaries. Explain any dependency on another PR. Keep compatible work and list optional refactors separately.
+
 For a consequential design choice, start with the same operation or entity in the same module. Widen the search when it leaves a gap. Compare inputs, return shape and types, who owns each decision, and where side effects occur. Trace any value passed through unchanged to its first consumer. Consider building it there using available data. Check the cost of extra reads, stale data or lost atomicity before moving it.
 
 Before proposing a new query, mapping or validation, follow the closest caller through its dependencies, including constructors and factories, until you find where the behavior is enforced. Check the tests for what callers can rely on. In the relevant task, cite the closest example and name the method to reuse. Justify any departure with a concrete input or failure the closest contract cannot handle. A distant precedent alone does not justify a change. Keep routine matches brief.

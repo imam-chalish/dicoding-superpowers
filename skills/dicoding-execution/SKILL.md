@@ -39,6 +39,8 @@ Try the simplest established mechanism against a normal case and the boundary th
 
 Recheck the plan against the current input and return types, decision owner and write boundary. Try preserving the nearby contract first. If it fails, identify the failing case and the smallest necessary change.
 
+Before resuming work, verify assumptions inherited from earlier steps against the current base and working tree. Trace relevant changes since planning through callers and tests, including newly available shared code. If an earlier decision no longer works, identify the failing case and make the smallest correction within scope. Surface any required change outside scope and keep optional improvements separate.
+
 Before adding or moving a query, mapping or guard, follow the working caller into its dependencies. Inspect the constructors, factories and tests that establish what the returned data guarantees. When fixing review feedback, check whether reusing that path removes the need for the proposed check. For example, if a factory already rejects an invalid combination, use its result and verify the caller handles the failure. Keep any separate check that protects a distinct boundary, such as access to the requested resource.
 
 For a custom mapping, describe the input and output first. Search by operation across features and inspect one matching implementation before writing the loop. For example, for rows keyed by ID compare a nearby `mapWithKeys(...)->all()` against the required key types, duplicate handling and null values. Keep a loop when it expresses the behavior more clearly.
