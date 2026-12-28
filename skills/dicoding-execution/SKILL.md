@@ -80,7 +80,9 @@ Before closing a review, reconcile findings and explicitly mentioned coverage ga
 
 ## Verify and report
 
-For integration or frontend TypeScript changes, run the [change checks](references/verify.md#change-checks) before handoff. Default to one integration happy path per endpoint. Resolve every flagged scenario by merging redundant checks or recording specific evidence with --reason. Include test files in type checking.
+Within each unit test group for the same operation, place rejection cases before success cases in source order. Check the final method order after edits, including review fixes. Keep independent operations separate and preserve test independence.
+
+For PHPUnit or frontend TypeScript changes, run the [change checks](references/verify.md#change-checks) before handoff. Default to one integration happy path per endpoint. Inspect unit order warnings manually. Resolve every flagged integration scenario by merging redundant checks or recording specific evidence with --reason. Include test files in type checking.
 
 Follow the [verification guide](references/verify.md). For a material choice, briefly cite the comparable implementation and the case that determined reuse or custom logic. Report observed results, checks run, deviations, remaining gaps and blockers concisely. Distinguish mocked behavior from verified integration.
 

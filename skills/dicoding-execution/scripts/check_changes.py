@@ -1,4 +1,4 @@
-"""Review changed integration tests and check the frontend TypeScript project."""
+"""Review changed PHPUnit test order and integration coverage and check the frontend TypeScript project."""
 import argparse
 from pathlib import Path
 import re
@@ -41,7 +41,7 @@ def changed_lines(start, path):
     return [range(int(line), int(line) + max(1, int(count or 1))) for line, count in ranges]
 
 
-def integration_cases(path, start):
+def test_methods(path, start):
     changes = changed_lines(start, path)
     source = path.read_text()
     methods = list(METHOD.finditer(source))
@@ -51,12 +51,63 @@ def integration_cases(path, start):
             continue
         end = methods[index + 1].start() if index + 1 < len(methods) else len(source)
         body = source[method.end():end]
-        requests = [endpoint(path, *match.groups()) for match in REQUEST.finditer(body)]
-        provider = re.search(r"@dataProvider\b|\bDataProvider(?:External)?\b", annotations)
-        first = source.count("\n", 0, method.start()) + 1 - annotations.count("\n")
+        line = source.count("\n", 0, method.start()) + 1
+        first = line - annotations.count("\n")
         last = source.count("\n", 0, end) + int(end == len(source))
         touched = changes is None or any(r.start <= last and r.stop > first for r in changes)
-        yield f"{path}::{method[1]}", requests, bool(provider), touched
+        yield method[1], line, annotations, body, touched
+
+
+# Prefer the declared outcome over words in the input (e.g. "when_invalid_then_saves_draft").
+REJECTION = re.compile(
+    r"^(rejects?|fails?|failure|throws?|denies|error|invalid|refuses?|prevents?|returns?_(?:error|failure|false))(_|$)"
+)
+SUCCESS = re.compile(
+    r"^(succeeds?|success|successful|accepts?|creates?|saves?|updates?|returns?|stores?|persists?|"
+    r"allows?|removes?|deletes?|records?|exposes?)(_|$)"
+)
+
+
+def unit_outcome(name, body):
+    normalized = re.sub(r"(?<=[a-z0-9])(?=[A-Z])", "_", name).lower().removeprefix("test_")
+    group, _, outcome = normalized.partition("_then_")
+    group, when, _ = group.partition("_when_")
+    if not outcome and not when:
+        group, _, outcome = group.rpartition("_")
+    if not group:
+        return None
+    if REJECTION.match(outcome) or re.search(r"->expectException\w*\s*\(", body):
+        return group, "rejection"
+    if SUCCESS.match(outcome):
+        return group, "success"
+    return None
+
+
+def check_unit_order(paths, start):
+    for path in paths:
+        if "UnitTests" not in path.parts or path.suffix != ".php" or not path.is_file():
+            continue
+        successes = {}
+        for name, line, _, body, touched in test_methods(path, start):
+            case = unit_outcome(name, body)
+            if not case:
+                continue
+            group, outcome = case
+            if outcome == "success":
+                if touched or group not in successes:
+                    successes[group] = name, line, touched
+            elif group in successes:
+                earlier, position, changed = successes[group]
+                if touched or changed:
+                    print(f"WARNING {path}:{line} {name} may belong before {earlier} "
+                          f"(line {position}). Check rejection before success for {group}.", flush=True)
+
+
+def integration_cases(path, start):
+    for name, _, annotations, body, touched in test_methods(path, start):
+        requests = [endpoint(path, *match.groups()) for match in REQUEST.finditer(body)]
+        provider = re.search(r"@dataProvider\b|\bDataProvider(?:External)?\b", annotations)
+        yield f"{path}::{name}", requests, bool(provider), touched
 
 
 def check_integration(paths, start, reasons):
@@ -122,6 +173,7 @@ def main():
         parser.error("Run from the project root.")
     start = git("merge-base", "HEAD", args.base).strip()
     paths = changed_files(start)
+    check_unit_order(paths, start)
     reviewed = check_integration(paths, start, reasons)
     typescript = any(
         p.parts[0] == "frontend" and (p.suffix in {".ts", ".tsx"} or p.name.startswith("tsconfig"))

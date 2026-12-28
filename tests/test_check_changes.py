@@ -23,6 +23,64 @@ class ChangeChecks(unittest.TestCase):
         return subprocess.run([sys.executable, SCRIPT, "--base", "HEAD", *args], cwd=self.root,
                               capture_output=True, text=True)
 
+    def unit(self, body):
+        path = self.root / "app/tests/UnitTests/ExampleTest.php"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(body)
+        return path
+
+    def test_rejection_after_success_warns_with_both_methods(self):
+        self.unit("""public function test_create_when_valid_then_saves_record() {}
+public function test_create_when_duplicate_then_rejects_input() {}
+""")
+        result = self.check()
+        self.assertEqual(0, result.returncode)
+        self.assertIn("WARNING", result.stdout)
+        self.assertIn("ExampleTest.php:2", result.stdout)
+        self.assertIn("test_create_when_duplicate_then_rejects_input", result.stdout)
+        self.assertIn("test_create_when_valid_then_saves_record", result.stdout)
+
+    def test_committed_inversion_is_checked_against_pr_parent(self):
+        self.unit("""public function test_submit_when_ready_then_records_result() {}
+public function test_submit_when_late_then_returns_error() {}
+""")
+        self.git("add", ".")
+        self.git("commit", "-qm", "add tests")
+        result = subprocess.run([sys.executable, SCRIPT, "--base", "HEAD^"], cwd=self.root,
+                                capture_output=True, text=True)
+        self.assertIn("WARNING", result.stdout)
+        self.assertNotIn("WARNING", self.check().stdout)
+
+    def test_negative_first_and_unrelated_operations_are_quiet(self):
+        self.unit("""public function test_create_when_duplicate_then_rejects() {}
+public function test_create_when_valid_then_saves() {}
+public function test_delete_when_missing_then_rejects() {}
+public function test_create_preview_when_invalid_then_fails() {}
+""")
+        result = self.check()
+        self.assertEqual(0, result.returncode)
+        self.assertNotIn("WARNING", result.stdout)
+
+    def test_added_success_before_existing_exception_warns_even_when_staged(self):
+        path = self.unit("""#[Test]
+public function updateWhenMissingThenStops() { $this->expectException(Error::class); }
+""")
+        self.git("add", ".")
+        self.git("commit", "-qm", "existing rejection")
+        path.write_text("public function testUpdateWhenValidThenSucceeds() {}\n" + path.read_text())
+        self.git("add", ".")
+        self.assertIn("WARNING", self.check().stdout)
+
+    def test_unrelated_change_does_not_report_an_old_inversion(self):
+        path = self.unit("""public function test_create_success() {}
+public function test_create_failure() {}
+""")
+        self.assertIn("WARNING", self.check().stdout)
+        self.git("add", ".")
+        self.git("commit", "-qm", "old ordering")
+        path.write_text(path.read_text() + "public function test_delete_success() {}\n")
+        self.assertNotIn("WARNING", self.check().stdout)
+
     def test_unresolved_cases_require_review(self):
         path = self.root / "app/tests/IntegrationTests/IndexTest.php"
         path.parent.mkdir(parents=True)
