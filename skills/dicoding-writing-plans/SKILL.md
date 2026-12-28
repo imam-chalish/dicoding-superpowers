@@ -43,7 +43,7 @@ Trace comparable code and tests. Inspect existing files and comments across stac
 
 For a consequential design choice, start with the same operation or entity in the same module. Widen the search when it leaves a gap. Compare inputs, return shape and types, who owns each decision, and where side effects occur. Trace any value passed through unchanged to its first consumer. Consider building it there using available data. Check the cost of extra reads, stale data or lost atomicity before moving it.
 
-In the relevant task, cite the closest example and explain any material departure with one case the existing contract cannot handle. A distant precedent alone does not justify a change. Keep routine matches brief.
+Before proposing a new query, mapping or validation, follow the closest caller through its dependencies, including constructors and factories, until you find where the behavior is enforced. Check the tests for what callers can rely on. In the relevant task, cite the closest example and name the method to reuse. Justify any departure with a concrete input or failure the closest contract cannot handle. A distant precedent alone does not justify a change. Keep routine matches brief.
 
 ## Analyze complexity before choosing structure
 

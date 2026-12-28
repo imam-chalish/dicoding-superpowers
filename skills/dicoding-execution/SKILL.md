@@ -37,7 +37,9 @@ For each nontrivial operation, identify the behavior the caller needs. Before ha
 
 Try the simplest established mechanism against a normal case and the boundary that could rule it out. Check types, omitted fields versus explicit nulls, ordering, error selection and stored data where relevant. Prefer the existing pattern when it satisfies the contract. Keep explicit logic for a concrete gap or a clearer business rule. Verify that reason with a focused example or test.
 
-Recheck material plan choices against the closest working caller, implementation and tests. Compare the actual input and return types, decision owner and write boundary. Try preserving the nearby contract first. If it fails, identify the failing case and the smallest necessary change. Apply this check again when a review fix introduces a new rule or moves data across layers.
+Recheck the plan against the current input and return types, decision owner and write boundary. Try preserving the nearby contract first. If it fails, identify the failing case and the smallest necessary change.
+
+Before adding or moving a query, mapping or guard, follow the working caller into its dependencies. Inspect the constructors, factories and tests that establish what the returned data guarantees. When fixing review feedback, check whether reusing that path removes the need for the proposed check. For example, if a factory already rejects an invalid combination, use its result and verify the caller handles the failure. Keep any separate check that protects a distinct boundary, such as access to the requested resource.
 
 ## Work one behavior at a time
 
