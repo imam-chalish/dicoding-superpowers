@@ -86,6 +86,8 @@ Before closing a review, reconcile findings and explicitly mentioned coverage ga
 
 ## Verify and report
 
+Before handoff, [check the agreed behavior against evidence](references/verify.md#check-the-agreed-behavior-against-evidence). Include plan acceptance criteria and later decisions. Report missing proof separately from defects.
+
 Within each unit or UI test group (including Vitest) for the same operation, place rejection cases before success cases in source order. Check the final method order after edits, including review fixes. Keep independent operations separate and preserve test independence.
 
 For PHPUnit or frontend TypeScript changes, run the [change checks](references/verify.md#change-checks) before handoff. Default to one integration happy path per endpoint. Inspect unit order warnings manually. Resolve every flagged integration scenario by merging redundant checks or recording specific evidence with --reason. Include test files in type checking.
