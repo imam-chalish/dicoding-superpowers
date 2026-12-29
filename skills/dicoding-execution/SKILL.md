@@ -80,13 +80,13 @@ Honor the author's explicit review instructions and required repository reviews.
 2. **Standalone fixes and review feedback.** Dispatch one reviewer when the change affects shared contracts, migrations, concurrency, transactions, complex business rules or other material regression risks.
 3. **Routine isolated edits.** Use self-review for low-risk fixes, copy changes and typos.
 
-Reuse a completed review for the same diff and base. Reviewers return findings directly without dispatching others. Verify [feedback](references/feedback.md) against the code, address supported findings within scope and rerun affected checks. Respect requests to discuss findings before editing.
+Reuse a completed review only for the same diff and base. After fixes, repeat the independent review and verification loop in references/verify.md until the final diff has no outstanding supported findings. Never treat an earlier pass as approval of later changes. Reviewers return findings directly without dispatching others. Verify [feedback](references/feedback.md) against the code, address supported findings within scope and rerun affected checks. Respect requests to discuss findings before editing.
 
 Before closing a review, reconcile findings and explicitly mentioned coverage gaps using [the closure checks](references/feedback.md#close-review-findings). Report remaining gaps even when the reviewer finds no additional defects.
 
 ## Verify and report
 
-Within each unit test group for the same operation, place rejection cases before success cases in source order. Check the final method order after edits, including review fixes. Keep independent operations separate and preserve test independence.
+Within each unit or UI test group (including Vitest) for the same operation, place rejection cases before success cases in source order. Check the final method order after edits, including review fixes. Keep independent operations separate and preserve test independence.
 
 For PHPUnit or frontend TypeScript changes, run the [change checks](references/verify.md#change-checks) before handoff. Default to one integration happy path per endpoint. Inspect unit order warnings manually. Resolve every flagged integration scenario by merging redundant checks or recording specific evidence with --reason. Include test files in type checking.
 

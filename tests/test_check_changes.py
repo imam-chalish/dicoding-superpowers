@@ -29,6 +29,14 @@ class ChangeChecks(unittest.TestCase):
         path.write_text(body)
         return path
 
+    def test_lists_vitest_cases_in_source_order_for_review(self):
+        path = self.root / "form.spec.js"
+        path.write_text("it('rejects invalid input', () => {});\ntest('saves valid input', () => {});\n")
+        result = self.check()
+        self.assertEqual(0, result.returncode)
+        self.assertIn("form.spec.js", result.stdout)
+        self.assertLess(result.stdout.index("1 it('rejects"), result.stdout.index("2 test('saves"))
+
     def test_rejection_after_success_warns_with_both_methods(self):
         self.unit("""public function test_create_when_valid_then_saves_record() {}
 public function test_create_when_duplicate_then_rejects_input() {}

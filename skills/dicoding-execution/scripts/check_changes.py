@@ -146,6 +146,16 @@ def check_integration(paths, start, reasons):
     return not pending and not reasons
 
 
+def list_ui_tests(paths):
+    for path in paths:
+        if not path.is_file() or not re.search(r"\.(test|spec)\.[jt]sx?$", path.name):
+            continue
+        print(f"Inspect rejection order and distinct coverage in {path}:")
+        for number, line in enumerate(path.read_text().splitlines(), 1):
+            if re.match(r"\s*(?:describe|it|test)\s*[.(]", line):
+                print(f"  {number} {line.strip()[:120]}")
+
+
 def check_types():
     compiler = Path("frontend/node_modules/.bin/tsc")
     if not compiler.is_file():
@@ -173,6 +183,7 @@ def main():
         parser.error("Run from the project root.")
     start = git("merge-base", "HEAD", args.base).strip()
     paths = changed_files(start)
+    list_ui_tests(paths)
     check_unit_order(paths, start)
     reviewed = check_integration(paths, start, reasons)
     typescript = any(
