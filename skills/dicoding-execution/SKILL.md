@@ -90,6 +90,8 @@ Before handoff, [check the agreed behavior against evidence](references/verify.m
 
 Within each unit or UI test group (including Vitest) for the same operation, place rejection cases before success cases in source order. Check the final method order after edits, including review fixes. Keep independent operations separate and preserve test independence.
 
+Before adding or retaining a `Tested at` reference on changed code, open the test and check what it calls and asserts. Cite an endpoint integration test on the relevant Action or Specification. For a Gateway or other dependency, cite only tests that exercise it directly. Omit the reference when coverage is indirect. Do not add a test solely to fill the annotation.
+
 For PHPUnit or frontend TypeScript changes, run the [change checks](references/verify.md#change-checks) before handoff. Default to one integration happy path per endpoint. Inspect unit order warnings manually. Resolve every flagged integration scenario by merging redundant checks or recording specific evidence with --reason. Include test files in type checking.
 
 Follow the [verification guide](references/verify.md). For a material choice, briefly cite the comparable implementation and the case that determined reuse or custom logic. Report observed results, checks run, deviations, remaining gaps and blockers concisely. Distinguish mocked behavior from verified integration.
