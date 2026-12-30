@@ -15,6 +15,8 @@ For a saved roadmap or implementation plan with substantive changes to behavior,
 
 For a material change to a shared contract, ask the reviewer to reconstruct the closest existing flow from its caller and tests independently. Try keeping that contract. Cite the first input or failure that requires a different design, or flag an unsupported deviation. For repeatable writes, check the outcome of replaying a completed request.
 
+For an implementation plan, include this check in the reviewer instructions. In step one, derive the expected owners from a comparable caller, its tests and the applicable guideline section. In step two, compare those owners with the proposed file map, including nested components. Identify missing or unnecessary files by their consumers. Return one concise rule or precedent and the affected path, even when the map fits. Respect optional conventions.
+
 For UI plans, ask the reviewer to trace one action through the proposed code owners to the visible result. Check what changes and what stays saved. Flag unclear ownership, duplicated state that can drift or details that obscure the deciding rule. Give a concrete consequence.
 
 Skip for discussion, isolated wording edits and small routine work. Reuse a valid review of unchanged decisions when the base and requirements still match. Do not duplicate a builder check or automatically start the next stage.
@@ -44,6 +46,10 @@ For mutations, walk one concrete before → after example through current state,
 Separate confirmed outcomes from inferred edge cases. For each new or changed branch, including defaults and missing values, trace every outcome from a concrete producer to its consumer. Check constraints, validation and other writers, including imports or older records where relevant. Drop a scenario only when the evidence excludes it. Preserve checks for untrusted input and real failures. If evidence is missing, state the uncertainty and its consequence before turning it into a requirement or test.
 
 For a single test, limit research to relevant behavior and reviews and include a concrete assertion. For roadmaps and PR plans, identify the task notes folder, checkout and base. Read requirements, shared and local specs, card, PRD, discussion, relevant Figma frames, predecessor contracts, AGENTS.md, project guidelines, testing standards and cross-feature review lessons.
+
+Read the actual passages before choosing files. Use search to locate a rule, then inspect the surrounding section, including exceptions. Redirecting output to /dev/null, listing filenames or reading headings alone cannot establish compliance. Retrieve any truncated passages. Distinguish explicit requirements, local standards and optional precedents.
+
+For each material operation, inspect the nearest implementation, its directory and tests on the target base. Derive the [file map](references/implementation-plan.md#file-structure) from real consumers. Check nested components individually. Include the relevant rule and comparison beside the proposed files, then recheck the map before review. Keep this evidence brief.
 
 Trace comparable code and tests. Inspect existing files and comments across stacks. Distinguish existing contracts from proposed APIs and unmerged dependencies. When the spec is missing, use recorded decisions, flag material gaps and detail independent work.
 

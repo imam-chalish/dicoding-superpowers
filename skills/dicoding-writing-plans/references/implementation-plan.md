@@ -1,7 +1,11 @@
 Write implementation plans for an engineer who has not seen this codebase or this spec. Assume they write idiomatic code in the project's language once they know the exact interface and the exact test, and that they will make a reasonable choice wherever the plan leaves one open. What they cannot know is what you decided: which files, which names and signatures, which values from the spec, which tests prove each task. Document those. Give them the whole plan as bite-sized tasks. DRY. YAGNI. TDD. Propose reviewable commit boundaries only.
 ## File Structure
 
-Before defining tasks, map out which files will be created or modified and what each one is responsible for. This is where decomposition decisions get locked in.
+Before defining tasks, map out which files will be created or modified and what each one is responsible for. Treat the map as a proposal the implementer can challenge against the current checkout.
+
+Compare the proposed tree with a working sibling, including imports, exports, tests and supporting files. For each new contract identify its producer and consumers. Include needed files even if a parent already has a similar file. Omit unused scaffolding.
+
+For example, when the local standard scopes types by consumer, a dialog and its hook can share `edit-dialog.types.ts` while the page and several components share `orders.types.ts`. A private hook detail can stay local. Check the actual rule and nearby use before deciding. For a server change, trace the equivalent request through validation, business rules and persistence to avoid duplicating an existing owner.
 
 - Design units with clear boundaries and well-defined interfaces. Each file should have one clear responsibility.
 - You reason best about code you can hold in context at once, and your edits are more reliable when files are focused. Prefer smaller, focused files over large ones that do too much.
