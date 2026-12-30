@@ -33,6 +33,10 @@ Read the report and check that the relevant base and requirements still match. O
 
 ## Choose the implementation before writing custom logic
 
+Compare the guarantees behind a nearby pattern with this operation. Trace required and optional relationships through constraints, joins, return types and consumer checks. A missing record differs from a nullable field on an existing record. Match the query and types to the states that can occur. Keep guards where input crosses a trust boundary.
+
+When data crosses an API, UI, event or persistence boundary, identify which fields the consumer should receive. Prefer explicit mapping or an existing serializer that defines the contract. Add a hypothetical internal field upstream and check that it stays private. Removing known fields before forwarding the rest leaves future fields exposed. Copying state within the same contract is a separate case.
+
 For each nontrivial operation, identify the behavior the caller needs. Before hand-writing validation, list processing, data mapping or persistence logic, search the repository by operation. Check the applicable guideline, comparable code and its tests, shared helpers and relevant PHP or Laravel facilities. A nearby feature may only demonstrate part of the solution.
 
 Try the simplest established mechanism against a normal case and the boundary that could rule it out. Check types, omitted fields versus explicit nulls, ordering, error selection and stored data where relevant. Prefer the existing pattern when it satisfies the contract. Keep explicit logic for a concrete gap or a clearer business rule. Verify that reason with a focused example or test.
@@ -82,7 +86,7 @@ Honor the author's explicit review instructions and required repository reviews.
 
 Reuse a completed review only for the same diff and base. After fixes, repeat the independent review and verification loop in references/verify.md until the final diff has no outstanding supported findings. Never treat an earlier pass as approval of later changes. Reviewers return findings directly without dispatching others. Verify [feedback](references/feedback.md) against the code, address supported findings within scope and rerun affected checks. Respect requests to discuss findings before editing.
 
-Before closing a review, reconcile findings and explicitly mentioned coverage gaps using [the closure checks](references/feedback.md#close-review-findings). Report remaining gaps even when the reviewer finds no additional defects.
+Before assigning fixes, apply the [review decision checks](references/feedback.md#close-review-findings), including when coordinating repository preflight. Before closing a review, reconcile findings and explicitly mentioned coverage gaps using [the closure checks](references/feedback.md#close-review-findings). Report remaining gaps even when the reviewer finds no additional defects.
 
 ## Verify and report
 

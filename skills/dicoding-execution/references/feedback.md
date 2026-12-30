@@ -13,6 +13,8 @@ WHEN receiving code review feedback:
 
 ## Close review findings
 
+Before accepting a design or test change from any review, including preflight, compare it with the reason for the current choice, applicable guidelines, human feedback and comparable code. For a new test layer, identify the failure it catches beyond existing coverage. For simplification, identify which guarantee would disappear. If guidance conflicts, cite both sources, explain scope and trade-offs, and resolve the conflict under the repository workflow before assigning a fix. Keep case-specific feedback scoped to its context. Verify the resulting patch against the original guarantee.
+
 For each finding or missing proof, keep a short working note with the failing example, decision and evidence. Include caveats in follow-up reviews even if the verdict says the fix works.
 
 - **Fixed.** Verify the observable outcome and the layer that now owns the rule. For a behavior bug, point to a regression test in the repository or current diff. Show how it catches the original failure and verify it passes after the fix. Reuse adequate coverage. If automation is impractical, document the reason, reproducible alternative and remaining risk. A temporary probe alone leaves a coverage gap.

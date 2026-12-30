@@ -37,6 +37,8 @@ For roadmap requests stop after the split. For one PR focus on that PR. Do not i
 
 ## Ground the plan in evidence
 
+Separate confirmed outcomes from inferred edge cases. For each proposed fallback, optional value or exceptional branch, trace a concrete trigger from a producer to the consumer. Check constraints, validation and other writers, including imports or older records where relevant. Drop unreachable scenarios. Preserve checks for untrusted input and real failures. If evidence is missing, state the uncertainty and its consequence before turning it into a requirement or test.
+
 For a single test, limit research to relevant behavior and reviews and include a concrete assertion. For roadmaps and PR plans, identify the task notes folder, checkout and base. Read requirements, shared and local specs, card, PRD, discussion, relevant Figma frames, predecessor contracts, AGENTS.md, project guidelines, testing standards and cross-feature review lessons.
 
 Trace comparable code and tests. Inspect existing files and comments across stacks. Distinguish existing contracts from proposed APIs and unmerged dependencies. When the spec is missing, use recorded decisions, flag material gaps and detail independent work.
