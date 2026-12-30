@@ -11,7 +11,7 @@ Use the language requested by the user. Treat “Vault” as the project notes f
 
 ## Focused review before handoff
 
-For a saved roadmap or implementation plan with substantive changes to behavior, architecture, shared contracts, PR boundaries, persistence or tests, follow the [focused review procedure](references/focused-review.md) after drafting and self-review. When permitted, explicitly dispatch one fresh read-only design reviewer for both steps of that procedure. Obtain their independent approach before sharing the proposed solution. Validate the final document with [the helper](scripts/focused_review.py) before marking it reviewed or handing it to the next phase. A missing or stale record means review pending. Deliver available work and disclose the gap. Honor explicit user overrides.
+For a saved roadmap or implementation plan with substantive changes to behavior, architecture, shared contracts, PR boundaries, persistence or tests, follow the [focused review procedure](references/focused-review.md) after drafting and self-review. When permitted, explicitly dispatch one fresh read-only design reviewer for both steps of that procedure. Capture the independent approach and its assumptions before sharing the proposal. Record the comparison separately. Use [the helper](scripts/focused_review.py) to validate the final document, current target base and relevant local inputs before handoff. Apply the [reuse rules](references/focused-review.md#reuse-and-changes) to prior reviews. Deliver available work and disclose pending review. Honor explicit user overrides.
 
 For a material change to a shared contract, ask the reviewer to reconstruct the closest existing flow from its caller and tests independently. Try keeping that contract. Cite the first input or failure that requires a different design, or flag an unsupported deviation. For repeatable writes, check the outcome of replaying a completed request.
 
@@ -19,7 +19,7 @@ For UI plans, ask the reviewer to trace one action through the proposed code own
 
 Skip for discussion, isolated wording edits and small routine work. Reuse a valid review of unchanged decisions when the base and requirements still match. Do not duplicate a builder check or automatically start the next stage.
 
-When consuming a substantive saved spec or roadmap, run the same validation with its stage before relying on it. If evidence is missing or stale, include the relevant upstream decisions in the next independent review. Never label the upstream document reviewed without its own evidence. Do not edit unrelated documents.
+When consuming a substantive saved spec or roadmap, validate it with its own stage, intended base and inputs. If evidence is missing or stale, include the relevant upstream decisions in the next independent review. Check the required outcome and a boundary failure before prescribing methods or tests. Never label the upstream document reviewed without its own evidence. Do not edit unrelated documents.
 
 ## Method and boundaries
 

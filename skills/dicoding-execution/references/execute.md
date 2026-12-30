@@ -17,7 +17,7 @@ read its output, and compare. Three outcomes:
 - **The code is wrong.** Use [debugging](debugging.md). Find the
   cause; never patch the symptom to make the step's output match.
 
-- **Incorrect plan.** For routine technical deviations, use the smallest solution consistent with the spec. Record the task, finding, reason and downstream impact. Raise business or scope changes with the user and continue independent work.
+- **Incorrect plan.** For routine technical deviations, use the smallest solution consistent with the spec. Record the task, finding, reason and downstream impact. For a material design departure, follow [the decision check](../SKILL.md#when-implementation-changes-the-design) before implementing dependent steps. Raise business or scope changes with the user and continue independent work.
 
 ## Evidence per task
 

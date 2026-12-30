@@ -23,13 +23,15 @@ Read the relevant sections of the guidelines, standards and review lessons in co
 
 ## Check the planning handoff
 
-Before implementing a substantive PR plan, run the companion planning skill's validator on the selected document. Resolve the helper from the installed dicoding-writing-plans folder.
+Before implementing or resuming a substantive PR plan, validate it with `scripts/focused_review.py` from the installed dicoding-writing-plans skill. Use the application checkout and current target ref (the parent for stacked work). Choose them independently of the old report. Pass `--input` once per current local prerequisite, omitting it when none apply.
 
 ```bash
-python3 "$helper" validate plan "$plan"
+python3 "$helper" validate plan "$plan" --repo "$checkout" --base "$base" --input "$spec" --input "$roadmap"
 ```
 
-Read the report and check that the relevant base and requirements still match. On missing, stale or incomplete evidence, follow the focused review procedure from dicoding-writing-plans for this plan before coding. Reuse existing valid evidence. If the check still fails, report the reason and continue safe preparation only until resolved or the user explicitly proceeds without review. Honor explicit overrides. If the companion is unavailable, disclose the missing check and follow the standalone execution workflow. Do not require a new plan for direct fixes, discussions or small routine work. Repository preflight remains separate.
+Read both review steps. Check the assumptions against current decisions and callers. Predict a successful outcome and a boundary failure before writing the test. Reuse a valid review when these still match. Follow the planning skill's `references/focused-review.md` reuse rules for changed inputs, base or assumptions. Missing or obsolete evidence needs both steps before coding.
+
+If unresolved, disclose the gap and continue independent work only. Honor explicit overrides. If the companion is unavailable, disclose the missing check and follow the standalone execution workflow. Direct fixes, discussions and routine edits need no new plan. Preflight stays separate.
 
 ## Choose the implementation before writing custom logic
 
@@ -55,6 +57,12 @@ For a custom mapping, describe the input and output first. Search by operation a
 
 Before adding a rejection test, find the test that owns the rule. Name the distinct failure the new test would catch. If it only repeats an Aggregate rejection through a Repository, exercise the lookup and save on the successful path instead. Keep separate coverage for a real mapping, lookup or transaction risk.
 
+## When implementation changes the design
+
+If a discovery invalidates a reviewed assumption or introduces a consequential unplanned choice, check it **before dependent code spreads**. Examples include a new shared contract, moving rule ownership, changing persistence or transaction guarantees, and introducing another source of UI state.
+
+Trace the failing case and try the closest existing approach. When permitted, request a focused independent design review of just that decision using the two messages in [the review procedure](references/verify.md#independent-implementation-review). Verify the conclusion, record the decision and adjust affected tests before continuing. Reuse a review already covering that choice. Escalate only unresolved material decisions, disclose any unavailable review and continue unrelated work. Keep routine implementation details in self-review.
+
 ## Work one behavior at a time
 
 For frontend work, trace one user action from the state it changes to the decision and visible result. Group related logic by that flow even when the screen places controls elsewhere. Derive display values from their source when possible. Keep a separate draft when Apply or Cancel gives it a distinct lifetime. Name decisions in feature terms, such as whether a learner can continue. Keep a malformed response distinct from a valid empty state.
@@ -77,7 +85,7 @@ For requested implementation work, default to one local commit per coherent, ver
 
 - Establish the starting HEAD, actual PR parent and existing edits. Work in dependency order. Group steps that would otherwise break callers or tests. For example, verify shared cropping against the existing cover before adding photo editing, then handle reordering separately if it can stand alone.
 - At each boundary run focused checks and inspect the incremental diff. Stage only owned paths or hunks. Inspect the staged patch and run `git diff --cached --check`. Never include unrelated edits or generated bundles. If existing staged work prevents isolation or checks fail, preserve the user's work, resolve what you can and report any uncommitted scope.
-- Verify each resulting commit, then continue automatically. Keep the full independent review at the existing end-of-scope checkpoint. Verify fixes and commit them separately during the initial implementation. Preserve history unless rewriting was explicitly authorized.
+- Verify each resulting commit, then continue automatically. Keep the full independent review at the end even when an individual decision was reviewed earlier. Verify fixes and commit them separately during the initial implementation. Preserve history unless rewriting was explicitly authorized.
 - Track material changes to the plan as you go. At handoff give commit hashes by behavior, the base for inspecting the whole diff, uncommitted changes, and concise plan → actual → reason notes. Distinguish user feedback from implementation choices. Update the ownership map only where it changed and suggest focused manual checks. No extra report file is required.
 
 ## Independent implementation review
@@ -88,7 +96,7 @@ Honor the author's explicit review instructions and required repository reviews.
 2. **Standalone fixes and feedback.** Use independent review for material regression risks or consequential design decisions. Self-review routine isolated edits, copy changes and typos.
 3. **Select the roles for either reviewed path.** Add a separate independent design reviewer for new domain models, shared contracts or components, cross-layer refactors, transaction or locking changes, complex UI state or significant departures from existing patterns. Classify by impact, not line count. Straightforward changes following an established contract need only the functional reviewer.
 
-Follow the [review procedure](references/verify.md#independent-implementation-review). Keep reviewers independent of each other. Obtain the design reviewer's initial approach before disclosing the proposed solution to them.
+Follow the [review procedure](references/verify.md#independent-implementation-review). Run the selected roles in parallel when permitted. Keep their findings separate until both finish. Obtain the design reviewer's initial approach before disclosing the proposed solution to them.
 
 Reuse a completed review only for the same diff and base. After fixes, repeat the independent review and verification loop in references/verify.md until the final diff has no outstanding supported findings. Never treat an earlier pass as approval of later changes. Reviewers return findings directly without dispatching others. Verify [feedback](references/feedback.md) against the code, address supported findings within scope and rerun affected checks. Respect requests to discuss findings before editing.
 

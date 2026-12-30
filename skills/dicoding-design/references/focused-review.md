@@ -1,18 +1,20 @@
 # Focused independent review
 
-Run after self-review of a substantial spec, roadmap or implementation plan. Use one fresh read-only reviewer per document. A spec and roadmap prepared together can share one reviewer with separate records. Use a clean context without author chat, scores or previous verdicts. Follow user and host permissions. Never impersonate the reviewer.
+Run after self-review of a substantial spec, roadmap or implementation plan. Use one fresh read-only reviewer per document. A spec and roadmap prepared together can share one reviewer with separate records if both initial approaches are captured before sharing either proposal. Use a clean context without author chat, scores or previous verdicts. Follow user and host permissions. Never impersonate the reviewer.
 
 ## Prepare
 
-Use the absolute path to this skill's `scripts/focused_review.py` as `$helper`. Set `$stage` to `design`, `roadmap` or `plan` and `$doc` to the saved document.
+Set `$helper` to this skill's `scripts/focused_review.py`, `$stage` to `design`, `roadmap` or `plan`, and `$doc` to the saved document. Use the application checkout and current target ref. For stacked work use the actual parent. Check ref freshness against available evidence. Use a fixed revision only for an explicitly pinned task.
+
+Pass each local document that supplies material requirements or decisions with `--input`. For example, a spec might depend on a brief, a roadmap on that spec and a PR plan on both the spec and roadmap. Select the inputs from current dependencies each time. Omit the flag if none apply. Exclude the document itself, generated reports and unrelated notes.
 
 ```bash
-python3 "$helper" prepare "$stage" "$doc"
+python3 "$helper" prepare "$stage" "$doc" --repo "$checkout" --base "$base" --input "$brief"
 ```
 
-Keep the digest and report path with the coordinator. Use two messages to the same reviewer. Respect blind exercise exclusions throughout.
+The first line is JSON metadata. The second is the private report path. The helper only reads local data. Keep the metadata with the coordinator and send the resolved base commit to the reviewer. Use two messages to the same reviewer. Respect blind exercise exclusions throughout.
 
-1. **Before sharing the proposal**, send confirmed requirements, scope, constraints, base revision, applicable guidelines and relevant prior human decisions. Separate settled business requirements from suggested implementations. Ask the reviewer to inspect only the base and its tests (for example via `git show <base>:<path>` and `git grep` at that revision). Withhold the draft, solution hints, current diff and earlier verdicts. Wait for a short independent approach identifying owners, the simplest safe sequence and a comparable caller or test for each material decision. If no precedent fits, explain the closest mismatch. If the reviewer already saw the proposal, use fresh context or disclose the limitation.
+1. **Before sharing the proposal**, send confirmed requirements, scope, constraints, base revision, applicable guidelines and relevant prior human decisions. Separate settled business requirements from suggested implementations. Ask the reviewer to inspect only the base and its tests (for example via `git show <base>:<path>` and `git grep` at that revision). Withhold the draft, solution hints, current diff and earlier verdicts. Wait for a short independent approach identifying owners, the simplest safe sequence and a comparable caller or test for each material decision. If no precedent fits, explain the closest mismatch. Record the first response in `before` at this point. If the reviewer already saw it, use fresh context or report review pending.
 2. **Compare with the proposal.** Now send the document, digest, relevant upstream plans and supporting sources. Ask the reviewer to verify and return the digest. For each consequential deviation, cite the precedent and a concrete constraint or failure that explains why it does or does not fit. Compare safety, readability and change cost. Trace one plausible requirement change to the files that would need edits. Use that exercise to expose misplaced responsibilities without implementing hypothetical features. Keep justified differences and challenge unsupported complexity.
 
 ## Reviewer assignment
@@ -29,15 +31,22 @@ Review independently for simplicity and responsibility. Treat technical choices 
 
 Verify every finding against the sources. Fix clear problems in scope and record the evidence. Decline unsupported changes with a reason. Surface unresolved consequential choices. Never dismiss a blocker to pass. If the text changes, have the same reviewer recheck the changed scope and confirm the final digest. Keep earlier findings and decisions. Stop after one corrective pass if unresolved and report pending work.
 
-Save a local JSON record at the printed path, creating the parent directory as needed. Keep it out of the application diff and public artifacts. Preserve previous evidence when revising. Populate these fields with real values only.
+Save the private JSON report at the printed path outside the application diff. Start with the metadata from `prepare` for the final document. Keep `workflow_version` (2), `stage`, `sha256`, `base_commit` and `inputs` together. Verify the reviewer confirmed that digest against that context. Add these fields from the actual exchange.
 
-- `stage`, `sha256` confirmed by the reviewer for the final document.
-- `agent_id`, `model`, `effort` from the actual review session, and `independent` set to true only for a fresh independent context.
-- `evidence` as a string summarizing the independent approach, comparison and supporting source lines, even with no findings. Disclose missing evidence. A document hash alone cannot establish the order of review.
-- `findings` as an array, each with strings `issue`, `source`, `change`, `decision` (fixed or declined), and `reason` including verification. Leave unresolved decisions open so validation fails.
+- `agent_id`, `model`, `effort` and `independent` set to true only for a fresh independent context.
+- `before` object with short strings for `approach` (owners and sequence), `precedent` (comparable source lines or nearest mismatch) and `assumptions` (facts the choice relies on, including external decisions and their sources).
+- `after` object with `comparison` (simplest safe alternative, concrete outcome and decision with source lines) and `change_impact` (a plausible rule change and affected owners). Record both steps even when the approaches agree.
+- `findings` array with strings `issue`, `source`, `change`, `decision` (fixed or declined) and `reason` including verification for each finding. Use an empty list for no findings. Leave unresolved decisions open so validation fails.
 
 ```bash
-python3 "$helper" validate "$stage" "$doc"
+python3 "$helper" validate "$stage" "$doc" --repo "$checkout" --base "$base" --input "$brief"
 ```
 
-Only report reviewed after exit 0 and checking the actual reviewer response. Include the report path, model, outcome and any declined trade-off in the handoff. If delegation, identity, storage or validation is unavailable, deliver the draft with review pending and explain why. Never silently substitute self-review. The helper checks record structure and document freshness. It cannot authenticate a reviewer or launch one.
+## Reuse and changes
+
+- At handoff and before reuse, validate with the current target and inputs. Check the assumptions against current callers, tests, uncommitted work and product decisions even on a pass. A matching digest cannot establish whether an external decision changed.
+- Missing, older or incomplete review evidence requires both steps. Never upgrade an old record by filling in a version or reconstructing the first response. Preserve old evidence privately.
+- For a base or input change, compare the reviewed and current state. If only unrelated material changed, retain the original evidence and record the old metadata, changed sources and reason in a private `rechecks` entry before refreshing the metadata and validating again. Never silently refresh a digest. A changed reviewed document itself still needs reviewer confirmation.
+- If a decision changed, an assumption failed or its impact is uncertain, review the affected choices against the current context before relying on them. Preserve unaffected findings. Use fresh context for new approaches. If unresolved, leave the affected work pending.
+
+Report reviewed only after exit 0 and checking the actual reviewer responses. Include the report path, model, outcome and any declined trade-off. If delegation, identity, storage or validation is unavailable, deliver the draft with review pending and explain why. The helper checks structure and local snapshots. It cannot launch reviewers, authenticate them, verify message order or judge their reasoning.
