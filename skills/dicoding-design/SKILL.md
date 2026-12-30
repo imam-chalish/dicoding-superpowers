@@ -11,7 +11,7 @@ Use the language requested by the user. Treat “Vault” as the project notes f
 
 ## Focused review before handoff
 
-For a saved spec with substantive changes to behavior, architecture, shared contracts, PR boundaries, persistence or tests, follow the [focused review procedure](references/focused-review.md) after drafting and self-review. Explicitly dispatch one independent read-only subagent with fresh context when permitted. Validate the final document with [the helper](scripts/focused_review.py) before marking it reviewed or handing it to the next phase. A missing or stale record means review pending. Deliver available work and disclose the gap. Honor explicit user overrides.
+For a saved spec with substantive changes to behavior, architecture, shared contracts, PR boundaries, persistence or tests, follow the [focused review procedure](references/focused-review.md) after drafting and self-review. When permitted, explicitly dispatch one fresh read-only design reviewer for both steps of that procedure. Obtain their independent approach before sharing the proposed solution. Validate the final document with [the helper](scripts/focused_review.py) before marking it reviewed or handing it to the next phase. A missing or stale record means review pending. Deliver available work and disclose the gap. Honor explicit user overrides.
 
 Skip for discussion, isolated wording edits and small routine work. Reuse a valid review of unchanged decisions when the base and requirements still match. Do not duplicate a builder check or automatically start the next stage.
 

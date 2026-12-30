@@ -82,11 +82,13 @@ For requested implementation work, default to one local commit per coherent, ver
 
 ## Independent implementation review
 
-Honor the author's explicit review instructions and required repository reviews. Apply the first matching rule when independent review is permitted.
+Honor the author's explicit review instructions and required repository reviews. Choose the scope and roles below when independent review is permitted.
 
-1. **Every PR implementation plan, new feature or major refactor.** After all tasks in the selected scope are complete, run the relevant checks and self-review. Then dispatch one fresh, read-only [reviewer](references/verify.md#independent-implementation-review) for the complete diff before handoff, even for low-risk work. When resuming a partial plan, include earlier tasks in this single review. Defer the review until the last task is complete.
-2. **Standalone fixes and review feedback.** Dispatch one reviewer when the change affects shared contracts, migrations, concurrency, transactions, complex business rules or other material regression risks.
-3. **Routine isolated edits.** Use self-review for low-risk fixes, copy changes and typos.
+1. **PR implementation plans, new features and major refactors.** After the last task, checks and self-review, dispatch a fresh read-only functional reviewer for the entire change, including earlier work when resuming.
+2. **Standalone fixes and feedback.** Use independent review for material regression risks or consequential design decisions. Self-review routine isolated edits, copy changes and typos.
+3. **Select the roles for either reviewed path.** Add a separate independent design reviewer for new domain models, shared contracts or components, cross-layer refactors, transaction or locking changes, complex UI state or significant departures from existing patterns. Classify by impact, not line count. Straightforward changes following an established contract need only the functional reviewer.
+
+Follow the [review procedure](references/verify.md#independent-implementation-review). Keep reviewers independent of each other. Obtain the design reviewer's initial approach before disclosing the proposed solution to them.
 
 Reuse a completed review only for the same diff and base. After fixes, repeat the independent review and verification loop in references/verify.md until the final diff has no outstanding supported findings. Never treat an earlier pass as approval of later changes. Reviewers return findings directly without dispatching others. Verify [feedback](references/feedback.md) against the code, address supported findings within scope and rerun affected checks. Respect requests to discuss findings before editing.
 

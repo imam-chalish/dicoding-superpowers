@@ -64,11 +64,11 @@ $dicoding-guided-review Walk me through PR 01. Show the overview and first task,
 
 The agent applies settled requirements and project conventions directly. A spec can have no open choices. When a trade-off depends on your priorities, the agent explains one concrete case and recommends an option. Ask for a deeper comparison whenever you want one.
 
-Plans place each change with the first PR that needs it. Execution looks for existing solutions across the repository and checks real callers before changing behavior. Every change gets a self-review. When permitted, one independent reviewer checks the complete diff after all tasks in a PR implementation plan, new feature or major refactor are done, even for low-risk work. Standalone fixes and responses to review comments get independent review when they carry material regression risk. Repository preflight remains a separate step.
+Plans place each change with the first PR that needs it. Execution looks for existing solutions across the repository and checks real callers before changing behavior. Every change gets a self-review. When permitted, a functional reviewer checks the complete diff after all tasks in a PR implementation plan, new feature or major refactor are done, even for low-risk work. Standalone fixes and responses to review comments get independent review when they carry material regression risk. For consequential design changes, a separate reviewer derives a minimal approach from the base before comparing it with the diff. The coordinator reconciles trade-offs and verifies the final change. Repository preflight remains a separate step.
 
 ## Focused review
 
-For substantive written designs, roadmaps and PR plans, the author requests one independent reviewer to challenge technical choices and check the simplest safe alternative. The author verifies each recommendation and records the outcome in a local `.reviews/<document>.json` next to the document. Keep these records private. See the [procedure](skills/dicoding-writing-plans/references/focused-review.md).
+For substantive written designs, roadmaps and PR plans, the author requests one independent design reviewer to propose an approach from requirements and base code first, then compare it with the draft. The author verifies each recommendation and records the outcome in a local `.reviews/<document>.json` next to the document. Keep these records private. See the [procedure](skills/dicoding-writing-plans/references/focused-review.md).
 
 With Python 3, check a planning handoff from this clone using the appropriate stage (`design`, `roadmap` or `plan`).
 

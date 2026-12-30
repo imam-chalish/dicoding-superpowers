@@ -10,7 +10,10 @@ Use the absolute path to this skill's `scripts/focused_review.py` as `$helper`. 
 python3 "$helper" prepare "$stage" "$doc"
 ```
 
-This prints the SHA-256 and expected local report path. Give the reviewer the document, digest, scope, confirmed requirements, base revision, relevant specs and roadmap, guidelines, standards, review index, nearby code and tests. Include relevant workflow lessons if available. Respect blind exercise exclusions. Never supply hidden answers. Ask the reviewer to verify the digest and return it with their findings.
+Keep the digest and report path with the coordinator. Use two messages to the same reviewer. Respect blind exercise exclusions throughout.
+
+1. **Before sharing the proposal**, send confirmed requirements, scope, constraints, base revision, applicable guidelines and relevant prior human decisions. Separate settled business requirements from suggested implementations. Ask the reviewer to inspect only the base and its tests (for example via `git show <base>:<path>` and `git grep` at that revision). Withhold the draft, solution hints, current diff and earlier verdicts. Wait for a short independent approach identifying owners, the simplest safe sequence and a comparable caller or test for each material decision. If no precedent fits, explain the closest mismatch. If the reviewer already saw the proposal, use fresh context or disclose the limitation.
+2. **Compare with the proposal.** Now send the document, digest, relevant upstream plans and supporting sources. Ask the reviewer to verify and return the digest. For each consequential deviation, cite the precedent and a concrete constraint or failure that explains why it does or does not fit. Compare safety, readability and change cost. Trace one plausible requirement change to the files that would need edits. Use that exercise to expose misplaced responsibilities without implementing hypothetical features. Keep justified differences and challenge unsupported complexity.
 
 ## Reviewer assignment
 
@@ -30,7 +33,7 @@ Save a local JSON record at the printed path, creating the parent directory as n
 
 - `stage`, `sha256` confirmed by the reviewer for the final document.
 - `agent_id`, `model`, `effort` from the actual review session, and `independent` set to true only for a fresh independent context.
-- `evidence` as a string identifying the decision checked and source lines, even with no findings.
+- `evidence` as a string summarizing the independent approach, comparison and supporting source lines, even with no findings. Disclose missing evidence. A document hash alone cannot establish the order of review.
 - `findings` as an array, each with strings `issue`, `source`, `change`, `decision` (fixed or declined), and `reason` including verification. Leave unresolved decisions open so validation fails.
 
 ```bash

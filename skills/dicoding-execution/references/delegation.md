@@ -52,4 +52,4 @@ Implementer subagents report one of four statuses. Handle each appropriately:
 - NEEDS_CONTEXT — provide the missing contract before continuing.
 - BLOCKED — check dependencies and take over where possible. Avoid reassigning without new information.
 
-Give independent reviewers the diff boundaries and spec. Request findings with locations and impact. Check spec compliance before quality. Verify findings before revising. Review final integration without duplicating preflight.
+Follow the [independent review procedure](verify.md#independent-implementation-review). Share the solution with design reviewers only after receiving their independent approach. Verify findings before revising. Review final integration without duplicating preflight.
