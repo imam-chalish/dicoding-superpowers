@@ -164,7 +164,13 @@ Confirm:
 
 ### REFACTOR - Clean Up
 
-Read the change from its caller. Remove duplicated rules, confusing names, unnecessary branches and helpers that only forward arguments. Compare with the closest existing operation. Trace a normal case and a failure through both approaches, including the error the caller receives.
+Read the working diff from its caller. Remove duplicated rules, unnecessary branches and helpers that only forward arguments. For the logic that remains, ask three questions.
+
+- **Existing mechanisms.** Can a framework feature or a nearby implementation express the same behavior more simply? Trace a normal case and a failure through both approaches. Check the status, error shape and stored values the caller relies on.
+- **Data flow.** Which values belong to the whole operation and which vary per item? Where a value is shared, consider passing it once. Remove redundant transformations while keeping writable columns and public response fields explicit.
+- **Readability.** Can a reviewer see what a dense expression accepts or produces? Name meaningful parts when that makes the rule easier to follow. Keep straightforward expressions inline.
+
+Keep the current implementation when the alternative obscures intent, adds indirection or weakens a required guarantee.
 
 Apply routine improvements directly. Rerun affected tests and resolve regressions before moving on. Keep this step internal.
 
