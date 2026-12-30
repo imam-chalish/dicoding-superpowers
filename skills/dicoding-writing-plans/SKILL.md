@@ -111,7 +111,8 @@ For complex changes, open the implementation plan with one compact map using the
 
 - UI: show the component tree, who owns each draft and when it resets. Trace one action through callbacks to the visible result. Contrast Apply, Cancel and Save using draft and persisted values.
 - Backend: show callers, the decision owner, the transaction and the observable result on success or failure.
-- Order work by dependency. For each proposed local commit, name the behavior, its observable outcome and the focused check that can pass at that point. Combine inseparable steps. A shared prerequisite can stand alone when it preserves existing behavior and has a regression check. Keep planning read-only with respect to Git.
+- Plan commits in dependency order within the PR. For each, name one question a reviewer can answer, the affected files or hunks, the observable outcome and the focused check that can pass at that point. Pair each change with its tests. Keep planning read-only with respect to Git.
+- A single user action can involve several review questions. Separate a business rule, its persistence and the endpoint when each can be verified independently. Keep coupled changes together if splitting would break a caller, build or test. Avoid quotas by layer, file count or line count. A shared prerequisite can stand alone when it preserves existing behavior and has a regression check.
 
 ## Dicoding audit
 
