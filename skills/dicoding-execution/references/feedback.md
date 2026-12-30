@@ -11,6 +11,14 @@ WHEN receiving code review feedback:
 6. IF AUTHORIZED, IMPLEMENT: One item at a time, test each
 ```
 
+## Group review fixes
+
+Evaluate each comment separately. Group accepted fixes by what the reviewer needs to verify. Several comments can share a commit when they address the same decision. Split independent concerns even when they touch the same file.
+
+For example, move a rule into the aggregate together with its test and removal of the old check. Keep an unrelated query optimization and its tests in a separate commit. Combine dependent edits if separating them would break an intermediate revision.
+
+When commits are authorized, inspect and verify each group in dependency order. Default to follow-up commits on a reviewed PR. Amend or rewrite only when explicitly requested. For a multi-comment handoff, map comment numbers or thread links to the relevant commit or pending changes and the check performed. List deferred or declined items separately with reasons.
+
 ## Close review findings
 
 Before accepting a design or test change from any review, including preflight, compare it with the reason for the current choice, applicable guidelines, human feedback and comparable code. For a new test layer, identify the failure it catches beyond existing coverage. For simplification, identify which guarantee would disappear. If guidance conflicts, cite both sources, explain scope and trade-offs, and resolve the conflict under the repository workflow before assigning a fix. Keep case-specific feedback scoped to its context. Verify the resulting patch against the original guarantee.
