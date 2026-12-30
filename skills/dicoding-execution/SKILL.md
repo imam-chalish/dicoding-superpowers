@@ -29,7 +29,7 @@ Before implementing or resuming a substantive PR plan, validate it with `scripts
 python3 "$helper" validate plan "$plan" --repo "$checkout" --base "$base" --input "$spec" --input "$roadmap"
 ```
 
-Read both review steps. Check the assumptions against current decisions and callers. Predict a successful outcome and a boundary failure before writing the test. Reuse a valid review when these still match. Follow the planning skill's `references/focused-review.md` reuse rules for changed inputs, base or assumptions. Missing or obsolete evidence needs both steps before coding.
+Read both review steps. Compare the first approach with the final decisions and verify the new evidence and caller impact for each change or withdrawal in `after.revisions`. Check the assumptions against current decisions and callers. Predict a successful outcome and a boundary failure before writing the test. Reuse a valid review when these still match. Follow the planning skill's `references/focused-review.md` reuse rules for changed inputs, base or assumptions. Missing or obsolete evidence needs both steps before coding.
 
 If unresolved, disclose the gap and continue independent work only. Honor explicit overrides. If the companion is unavailable, disclose the missing check and follow the standalone execution workflow. Direct fixes, discussions and routine edits need no new plan. Preflight stays separate.
 
@@ -39,7 +39,7 @@ Choose examples by responsibility when one feature spans multiple operations. Tr
 
 Trace a successful change through public getters, returned objects, events, responses and persistence as applicable. Expose the updated value consistently and name historical snapshots explicitly. Preserve deliberately different contracts such as pending changes. Assign defaults to the owner of the decision. When creating or restoring an object, check whether an unrelated field silently changes a supplied value or masks invalid input.
 
-Compare the guarantees behind a nearby pattern with this operation. Trace required and optional relationships through constraints, joins, return types and consumer checks. A missing record differs from a nullable field on an existing record. Match the query and types to the states that can occur. Keep guards where input crosses a trust boundary.
+Compare the guarantees behind a nearby pattern with this operation. Trace required and optional relationships through constraints, joins, return types and consumer checks. A missing record differs from a nullable field on an existing record. Match the query and types to the states that can occur. Check each outcome of every new or changed branch against its producers before coding. Keep guards where input crosses a trust boundary.
 
 When data crosses an API, UI, event or persistence boundary, identify which fields the consumer should receive. Prefer explicit mapping or an existing serializer that defines the contract. Add a hypothetical internal field upstream and check that it stays private. Removing known fields before forwarding the rest leaves future fields exposed. Copying state within the same contract is a separate case.
 
@@ -96,7 +96,7 @@ Honor the author's explicit review instructions and required repository reviews.
 2. **Standalone fixes and feedback.** Use independent review for material regression risks or consequential design decisions. Self-review routine isolated edits, copy changes and typos.
 3. **Select the roles for either reviewed path.** Add a separate independent design reviewer for new domain models, shared contracts or components, cross-layer refactors, transaction or locking changes, complex UI state or significant departures from existing patterns. Classify by impact, not line count. Straightforward changes following an established contract need only the functional reviewer.
 
-Follow the [review procedure](references/verify.md#independent-implementation-review). Run the selected roles in parallel when permitted. Keep their findings separate until both finish. Obtain the design reviewer's initial approach before disclosing the proposed solution to them.
+Follow the [review procedure](references/verify.md#independent-implementation-review). Run the selected roles in parallel when permitted. Keep their findings separate until both finish. Obtain the design reviewer's initial approach before disclosing the proposed solution to them. Check any changed recommendation against new evidence. Require a final pass over each changed branch and assertion, including coverage removed during fixes.
 
 Reuse a completed review only for the same diff and base. After fixes, repeat the independent review and verification loop in references/verify.md until the final diff has no outstanding supported findings. Never treat an earlier pass as approval of later changes. Reviewers return findings directly without dispatching others. Verify [feedback](references/feedback.md) against the code, address supported findings within scope and rerun affected checks. Respect requests to discuss findings before editing.
 
@@ -110,7 +110,7 @@ Within each unit or UI test group (including Vitest) for the same operation, pla
 
 Before adding or retaining a `Tested at` reference on changed code, open the test and check what it calls and asserts. Cite an endpoint integration test on the relevant Action or Specification. For a Gateway or other dependency, cite only tests that exercise it directly. Omit the reference when coverage is indirect. Do not add a test solely to fill the annotation.
 
-For PHPUnit or frontend TypeScript changes, run the [change checks](references/verify.md#change-checks) before handoff. Default to one integration happy path per endpoint. Inspect unit order warnings manually. Resolve every flagged integration scenario by merging redundant checks or recording specific evidence with --reason. Include test files in type checking.
+For PHP, JavaScript or TypeScript changes, run the [change checks](references/verify.md#change-checks) before handoff. Note the prior commit before feedback edits. Include `--previous` when comparing test changes across revisions. Default to one integration happy path per endpoint. Inspect unit order warnings manually. Resolve every flagged integration scenario by merging redundant checks or recording specific evidence with --reason. Include test files in type checking.
 
 Follow the [verification guide](references/verify.md). For a material choice, briefly cite the comparable implementation and the case that determined reuse or custom logic. Report observed results, checks run, deviations, remaining gaps and blockers concisely. Distinguish mocked behavior from verified integration.
 

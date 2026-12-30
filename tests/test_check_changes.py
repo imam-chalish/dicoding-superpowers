@@ -37,6 +37,99 @@ class ChangeChecks(unittest.TestCase):
         self.assertIn("form.spec.js", result.stdout)
         self.assertLess(result.stdout.index("1 it('rejects"), result.stdout.index("2 test('saves"))
 
+    def test_new_branches_have_current_line_numbers_across_languages(self):
+        (self.root / "read.php").write_text(
+            "<?php\nif ($old) return;\n$next = 1;\n")
+        self.git("add", ".")
+        self.git("commit", "-qm", "old guard")
+        (self.root / "read.php").write_text(
+            "<?php\nif ($old) return;\nif ($fresh) return;\n$next = $input ?? 1;\n")
+        self.git("add", ".")
+        (self.root / "page.js").write_text(
+            "// if (comment)\nconst n = ok ? 1 : 0;\nif (n === 0) return;\n")
+        self.unit("public function test_guard() { if ($skip) return; }")
+        result = self.check()
+        self.assertEqual(0, result.returncode)
+        self.assertIn("BRANCH read.php:3,4", result.stdout)
+        self.assertIn("BRANCH page.js:2,3", result.stdout)
+        self.assertNotIn("BRANCH app/tests", result.stdout)
+        self.assertNotIn("WARNING", result.stdout)
+
+    def test_declarations_do_not_count_as_fallbacks(self):
+        (self.root / "reader.php").write_text(
+            "<?php\nfunction read(?string $name): ?string {\n    return $name ?: 'unknown';\n}\n")
+        (self.root / "view.ts").write_text(
+            "export default function view(name?: string) {\n  return name ?? 'untitled';\n}\n")
+        result = self.check()
+        self.assertEqual(0, result.returncode)
+        self.assertIn("BRANCH reader.php:3", result.stdout)
+        self.assertIn("BRANCH view.ts:2", result.stdout)
+
+    def test_removed_empty_value_and_neighboring_hunks_retain_line_numbers(self):
+        self.git("config", "diff.interHunkContext", "5")
+        path = self.root / "label.test.js"
+        path.write_text("test.each([\n  '',\n  'other',\n  'before',\n])('rejects %s', reject);\n")
+        self.git("add", ".")
+        self.git("commit", "-qm", "value cases")
+        path.write_text("test.each([\n  'input',\n  'other',\n  'after',\n])('rejects %s', reject);\n")
+        result = self.check()
+        self.assertEqual(0, result.returncode)
+        self.assertIn("REMOVED label.test.js:2,4", result.stdout)
+
+    def test_assertions_and_parameter_rows_are_visible_without_blocking(self):
+        self.unit("""public function test_ready() {
+    self::assertTrue($job->ready());
+    $this->assertSame(5, $job->count());
+}
+""")
+        (self.root / "view.test.js").write_text(
+            "it.each([0, 1])('shows quantity', n => {\n  expect(view(n)).toBeVisible();\n});\n")
+        result = self.check()
+        self.assertIn("ASSERT app/tests/UnitTests/ExampleTest.php:2,3", result.stdout)
+        self.assertIn("ASSERT view.test.js:2", result.stdout)
+        self.assertIn("CASE view.test.js:1", result.stdout)
+        self.assertEqual(0, result.returncode)
+
+    def test_changed_provider_and_removed_assertion_show_previous_lines(self):
+        path = self.unit("""public function test_name() {
+    self::assertSame('A', $item->name());
+    self::assertTrue($item->visible());
+}
+public static function data(): array {
+    return [
+        'empty' => [''],
+        'short' => ['a'],
+    ];
+}
+""")
+        self.git("add", ".")
+        self.git("commit", "-qm", "existing coverage")
+        original = path.read_text()
+        path.write_text(original.replace("    self::assertTrue($item->visible());\n", "")
+                        .replace("'short' => ['a']", "'long' => ['abc']"))
+        result = self.check()
+        self.assertIn("REMOVED app/tests/UnitTests/ExampleTest.php:3,8", result.stdout)
+        self.assertIn("CASE app/tests/UnitTests/ExampleTest.php:7", result.stdout)
+        self.assertNotIn("ASSERT ", result.stdout)
+        self.assertEqual(0, result.returncode)
+
+    def test_previous_revision_exposes_test_added_and_removed_inside_pr(self):
+        helper = self.root / "format.helpers.test.js"
+        helper.write_text("it('shows zero', () => expect(format(0)).toBe('0'));\n")
+        self.git("add", ".")
+        self.git("commit", "-qm", "add boundary case")
+        helper.unlink()
+        (self.root / "view.test.js").write_text("it('renders', () => expect(view(1)).toBe('1'));\n")
+        self.git("add", ".")
+        self.git("commit", "-qm", "replace helper with page test")
+        self.assertNotIn("REMOVED", self.check("--base", "HEAD~2").stdout)
+        result = self.check("--base", "HEAD~2", "--previous", "HEAD~1")
+        self.assertEqual(0, result.returncode, result.stderr)
+        self.assertIn("REMOVED format.helpers.test.js:1", result.stdout)
+        self.assertIn("ASSERT view.test.js:1", result.stdout)
+        self.assertNotIn("ASSERT format.helpers.test.js", result.stdout)
+        self.assertNotEqual(0, self.check("--previous", "unknown-revision").returncode)
+
     def test_rejection_after_success_warns_with_both_methods(self):
         self.unit("""public function test_create_when_valid_then_saves_record() {}
 public function test_create_when_duplicate_then_rejects_input() {}

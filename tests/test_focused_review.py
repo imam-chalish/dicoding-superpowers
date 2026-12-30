@@ -27,13 +27,13 @@ class FocusedReviewTest(unittest.TestCase):
         self.path = self.doc.parent / ".reviews" / "PR plan.md.json"
         self.path.parent.mkdir()
         self.record = dict(
-            workflow_version=2, stage="plan", sha256=hashlib.sha256(self.doc.read_bytes()).hexdigest(),
+            workflow_version=3, stage="plan", sha256=hashlib.sha256(self.doc.read_bytes()).hexdigest(),
             base_commit=self.base, inputs={}, agent_id="sample-reviewer", model="test",
             effort="medium", independent=True, findings=[],
             before=dict(approach="Update the name through the existing editor.",
                         precedent="Editor.rename and edit_test.py line 15",
                         assumptions="Renaming never transfers ownership."),
-            after=dict(comparison="The plan preserves ownership without another query.",
+            after=dict(revisions=[], comparison="The plan preserves ownership without another query.",
                        change_impact="A new naming rule would change Editor.rename only."),
         )
 
@@ -87,7 +87,7 @@ class FocusedReviewTest(unittest.TestCase):
         self.assertIn("workflow", self.run_check(False))
 
     def test_version_and_review_metadata(self):
-        for version in (1, 3, "2", True, 2.0):
+        for version in (1, 2, 4, "2", True, 2.0):
             with self.subTest(version=version):
                 self.save(workflow_version=version)
                 self.run_check(False)
@@ -105,6 +105,33 @@ class FocusedReviewTest(unittest.TestCase):
                 with self.subTest(step=step, key=key):
                     self.save(**{step: {**self.record[step], key: " "}})
                     self.run_check(False)
+
+    def test_decision_revisions_must_be_explicit_even_when_none_changed(self):
+        after = self.record["after"].copy()
+        del after["revisions"]
+        self.save(after=after)
+        self.assertIn("revisions", self.run_check(False))
+        for revisions in (None, "unchanged", [False], [{}]):
+            self.save(after=dict(after, revisions=revisions))
+            self.run_check(False)
+        self.save(after=dict(after, revisions=[]))
+        self.run_check(True)
+
+    def test_each_reversal_requires_a_new_fact_and_its_consequence(self):
+        revision = dict(initial="Read the file first", revised="Use the existing cache",
+                        evidence="Cache.read checks the version on every call, cache.py:24",
+                        impact="Updated files remain visible and cache hits skip a read")
+        after = self.record["after"]
+        for key in revision:
+            with self.subTest(field=key):
+                incomplete = dict(revision, **{key: " "})
+                self.save(after=dict(after, revisions=[revision, incomplete]))
+                self.assertIn(key, self.run_check(False))
+        duplicate = dict(revision, revised=revision["initial"] + " ")
+        self.save(after=dict(after, revisions=[duplicate]))
+        self.run_check(False)
+        self.save(after=dict(after, revisions=[revision]))
+        self.run_check(True)
 
     def test_checks_selected_parent_even_when_head_differs(self):
         self.save()

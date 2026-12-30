@@ -11,7 +11,7 @@ Use the language requested by the user. Treat “Vault” as the project notes f
 
 ## Focused review before handoff
 
-For a saved spec with substantive changes to behavior, architecture, shared contracts, PR boundaries, persistence or tests, follow the [focused review procedure](references/focused-review.md) after drafting and self-review. When permitted, explicitly dispatch one fresh read-only design reviewer for both steps of that procedure. Capture the independent approach and its assumptions before sharing the proposal. Record the comparison separately. Use [the helper](scripts/focused_review.py) to validate the final document, current target base and relevant local inputs before handoff. Apply the [reuse rules](references/focused-review.md#reuse-and-changes) to prior reviews. Deliver available work and disclose pending review. Honor explicit user overrides.
+For a saved spec with substantive changes to behavior, architecture, shared contracts, PR boundaries, persistence or tests, follow the [focused review procedure](references/focused-review.md) after drafting and self-review. When permitted, explicitly dispatch one fresh read-only design reviewer for both steps of that procedure. Capture the independent approach and its assumptions before sharing the proposal. Keep that first response intact. For each changed or withdrawn recommendation require new evidence and its effect on a real caller in the comparison. Use [the helper](scripts/focused_review.py) to validate the final document, current target base and relevant local inputs before handoff. Apply the [reuse rules](references/focused-review.md#reuse-and-changes) to prior reviews. Deliver available work and disclose pending review. Honor explicit user overrides.
 
 Skip for discussion, isolated wording edits and small routine work. Reuse a valid review of unchanged decisions when the base and requirements still match. Do not duplicate a builder check or automatically start the next stage.
 
@@ -58,7 +58,7 @@ Add a PR-specific spec only for a complex local decision. For small choices reco
 
 ## Review
 
-Read the [discussion guide](references/brainstorming.md) and [spec checklist](references/spec-check.md) for substantive designs. For authorized parallel work follow [parallel guidance](references/parallel.md). Trace success and a boundary failure, showing who owns each rule, what persists and what remains unchanged. Identify contracts engineers need to share. Proceed to planning only within the requested scope.
+Read the [discussion guide](references/brainstorming.md) and [spec checklist](references/spec-check.md) for substantive designs. For authorized parallel work follow [parallel guidance](references/parallel.md). Trace success and a boundary failure, showing who owns each rule, what persists and what remains unchanged. For each proposed branch, identify a real trigger and who can produce it. Check what would prove each outcome at its owner. Identify contracts engineers need to share. Proceed to planning only within the requested scope.
 
 ---
 

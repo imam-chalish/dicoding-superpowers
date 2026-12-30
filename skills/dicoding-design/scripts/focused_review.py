@@ -8,7 +8,7 @@ import subprocess
 import sys
 
 
-WORKFLOW_VERSION = 2
+WORKFLOW_VERSION = 3
 
 
 def require(condition, message):
@@ -55,6 +55,15 @@ def check_review(record, stage, sha256):
         require(isinstance(evidence, dict), f"missing {step} evidence")
         for field in fields:
             require(nonempty(evidence.get(field)), f"missing {step}.{field}")
+
+    revisions = record["after"].get("revisions")
+    require(isinstance(revisions, list), "expected after.revisions, use [] when no decision changed")
+    for index, revision in enumerate(revisions, 1):
+        require(isinstance(revision, dict), f"invalid decision revision {index}")
+        for key in ("initial", "revised", "evidence", "impact"):
+            require(nonempty(revision.get(key)), f"decision revision {index} missing {key}")
+        require(revision["initial"].strip() != revision["revised"].strip(),
+                f"decision revision {index} repeats the initial choice")
 
     items = record.get("findings")
     require(isinstance(items, list), "expected a findings list")

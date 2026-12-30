@@ -1,4 +1,4 @@
-"""Review changed PHPUnit test quality and integration coverage and check the frontend TypeScript project."""
+"""List changed branches and test evidence, review PHPUnit coverage and check TypeScript."""
 import argparse
 from pathlib import Path
 import re
@@ -11,7 +11,7 @@ def git(*args):
 
 
 def changed_files(start):
-    tracked = git("diff", "--name-only", "-z", start, "--")
+    tracked = git("diff", "--no-renames", "--name-only", "-z", start, "--")
     new = git("ls-files", "-z", "--others", "--exclude-standard")
     return sorted({Path(name) for name in (tracked + new).split("\0") if name})
 
@@ -208,9 +208,73 @@ def check_integration(paths, start, reasons):
     return not pending and not reasons
 
 
+SOURCE_EXTENSIONS = {".php", ".js", ".jsx", ".ts", ".tsx"}
+UI_TEST = re.compile(r"\.(test|spec)\.[jt]sx?$")
+CONDITION = re.compile(
+    r"\b(?:if|elseif|switch|match)\s*\(|\b(?:else|case)\b|\bdefault\s*(?::|=>)|\?\?|(?<!\w)\?:|\s\?(?:\s|$)|&&|\|\|"
+)
+CHECK = re.compile(r"\b(?:assert\w*|expect\w*|should(?:Have)?Be\w*)\s*\(")
+CASE = re.compile(r"\b(?:test\w*|it|describe|DataProvider)\s*[.(]|@dataProvider\b|=>\s*\[")
+HUNK = re.compile(r"^@@ -(\d+)(?:,\d+)? \+(\d+)(?:,\d+)? @@")
+
+
+def diff_lines(start, path):
+    """Yield old locations for removals and current locations for additions."""
+    patch = git("diff", "--no-color", "--no-ext-diff", "--no-renames", "-U0",
+                "--inter-hunk-context=0", start, "--", str(path))
+    if not patch and path.is_file():  # An untracked file has no Git patch.
+        for number, line in enumerate(path.read_text().splitlines(), 1):
+            yield "+", number, line
+        return
+    old = new = None
+    for line in patch.splitlines():
+        hunk = HUNK.match(line)
+        if hunk:
+            old, new = map(int, hunk.groups())
+        elif old is not None and line.startswith("-"):
+            yield "-", old, line[1:]
+            old += 1
+        elif new is not None and line.startswith("+"):
+            yield "+", new, line[1:]
+            new += 1
+
+
+def list_review_targets(paths, start, removals_only=False):
+    """Point reviewers to decisions and evidence, without guessing semantic defects."""
+    for path in paths:
+        if path.suffix not in SOURCE_EXTENSIONS or path.is_symlink():
+            continue
+        is_test_file = (UI_TEST.search(path.name) or path.name.endswith("Test.php")
+                        or "tests" in path.parts or "__tests__" in path.parts)
+        if removals_only and not is_test_file:
+            continue
+        targets = {"BRANCH": [], "CASE": [], "ASSERT": [], "REMOVED": []}
+        for sign, number, source in diff_lines(start, path):
+            code = source.strip()
+            if not code or code.startswith(("//", "/*", "*")):
+                continue
+            if sign == "-":
+                # Include fixture values and multiline assertions, even when the test name survives.
+                if is_test_file and code.strip("(){}[],; "):
+                    targets["REMOVED"].append(number)
+            elif not removals_only:
+                if is_test_file:
+                    if CASE.search(code):
+                        targets["CASE"].append(number)
+                    if CHECK.search(code):
+                        targets["ASSERT"].append(number)
+                elif CONDITION.search(code):
+                    targets["BRANCH"].append(number)
+
+        for label, lines in targets.items():
+            if lines:
+                previous = f" (old lines at {start[:12]})" if label == "REMOVED" else ""
+                print(f"{label} {path}:{','.join(map(str, lines))}{previous}", flush=True)
+
+
 def list_ui_tests(paths):
     for path in paths:
-        if not path.is_file() or not re.search(r"\.(test|spec)\.[jt]sx?$", path.name):
+        if not path.is_file() or not UI_TEST.search(path.name):
             continue
         print(f"Inspect rejection order and distinct coverage in {path}:")
         for number, line in enumerate(path.read_text().splitlines(), 1):
@@ -233,6 +297,7 @@ def check_types():
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--base", required=True, help="PR parent ref or SHA. Use HEAD for local changes only.")
+    parser.add_argument("--previous", help="Also inspect tests removed since this earlier PR revision.")
     parser.add_argument("--reason", action="append", default=[], metavar="PATH::METHOD=EVIDENCE")
     args = parser.parse_args()
     reasons = {}
@@ -245,6 +310,14 @@ def main():
         parser.error("Run from the project root.")
     start = git("merge-base", "HEAD", args.base).strip()
     paths = changed_files(start)
+    list_review_targets(paths, start)
+    if args.previous:
+        try:
+            previous = git("rev-parse", "--verify", "--end-of-options", args.previous + "^{commit}").strip()
+        except subprocess.CalledProcessError:
+            parser.error("Cannot resolve --previous to a commit")
+        if previous != start:
+            list_review_targets(changed_files(previous), previous, removals_only=True)
     list_ui_tests(paths)
     check_unit_order(paths, start)
     check_test_quality(paths, start)

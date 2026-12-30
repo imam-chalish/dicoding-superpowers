@@ -77,9 +77,11 @@ python3 skills/dicoding-writing-plans/scripts/focused_review.py validate plan "/
   --repo "/path/to/application" --base origin/main --input "/path/to/spec.md"
 ```
 
-Use the actual target ref, including the parent branch for stacked PRs. Repeat `--input` for each local prerequisite or omit it if none apply. Workflow v2 records the initial approach and later comparison separately. Legacy reviews need both steps before reuse. A changed document, base, input set or unresolved finding returns a nonzero exit code.
+Use the actual target ref, including the parent branch for stacked PRs. Repeat `--input` for each local prerequisite or omit it if none apply. Workflow v3 keeps the independent approach intact. For each recommendation the reviewer changes or withdraws, record the new evidence and its effect on a caller. Use `after.revisions: []` when all recommendations stand. Legacy reviews need both steps before reuse. A changed document, base, input set or unresolved finding returns a nonzero exit code.
 
 Execution rechecks assumptions before coding. Unrelated base changes need only a documented impact check. A new material decision during coding gets a focused design review before dependent work. Keep the final review of the integrated change. The design and planning skills share the same standalone helper. It checks local records and cannot verify reviewer identity or reasoning.
+
+During implementation, check each changed branch against real inputs and each changed assertion against the behavior its test names. When moving tests, trace the old cases to equivalent checks. From the application root, run the execution skill's `scripts/check_changes.py --base <PR-parent>` with Python 3. Add `--previous <prior-PR-head>` to also find tests removed between revisions. The [review locations](skills/dicoding-execution/references/verify.md#change-checks) guide inspection. The script cannot decide reachability or equivalent coverage.
 
 ## Configure project context
 
