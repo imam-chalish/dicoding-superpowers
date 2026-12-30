@@ -1,4 +1,4 @@
-"""Review changed PHPUnit test order and integration coverage and check the frontend TypeScript project."""
+"""Review changed PHPUnit test quality and integration coverage and check the frontend TypeScript project."""
 import argparse
 from pathlib import Path
 import re
@@ -41,14 +41,12 @@ def changed_lines(start, path):
     return [range(int(line), int(line) + max(1, int(count or 1))) for line, count in ranges]
 
 
-def test_methods(path, start):
+def php_methods(path, start):
     changes = changed_lines(start, path)
     source = path.read_text()
     methods = list(METHOD.finditer(source))
     for index, method in enumerate(methods):
         annotations = source[:method.start()].rsplit("}", 1)[-1]
-        if not method[1].startswith("test") and not re.search(r"@test\b|#\[.*?\bTest\b", annotations):
-            continue
         end = methods[index + 1].start() if index + 1 < len(methods) else len(source)
         body = source[method.end():end]
         line = source.count("\n", 0, method.start()) + 1
@@ -56,6 +54,17 @@ def test_methods(path, start):
         last = source.count("\n", 0, end) + int(end == len(source))
         touched = changes is None or any(r.start <= last and r.stop > first for r in changes)
         yield method[1], line, annotations, body, touched
+
+
+def is_test(name, annotations):
+    return name.startswith("test") or re.search(r"@test\b|#\[.*?\bTest\b", annotations)
+
+
+def test_methods(path, start):
+    for method in php_methods(path, start):
+        name, _, annotations, _, _ = method
+        if is_test(name, annotations):
+            yield method
 
 
 # Prefer the declared outcome over words in the input (e.g. "when_invalid_then_saves_draft").
@@ -101,6 +110,59 @@ def check_unit_order(paths, start):
                 if touched or changed:
                     print(f"WARNING {path}:{line} {name} may belong before {earlier} "
                           f"(line {position}). Check rejection before success for {group}.", flush=True)
+
+
+ASSERTION = re.compile(r"(?:self::|static::|\$this->)assert\w+\s*\([^;]*;", re.S)
+GATEWAY_READ = re.compile(r"\b\w*Gateway(?:\s*::class\s*\))?\s*->\s*\w+\s*\(", re.I)
+REPOSITORY_WRITE = re.compile(r"\b\w*Repository\s*->\s*(?:save|persist|store)\s*\(", re.I)
+
+
+def asserts_gateway_result(body, assertions):
+    for assertion in assertions:
+        if GATEWAY_READ.search(assertion.group()):
+            return True
+        for assignment in re.finditer(r"(\$\w+)\s*=\s*([^;]+);", body[:assertion.start()]):
+            variable, expression = assignment.groups()
+            if GATEWAY_READ.search(expression) and re.search(re.escape(variable) + r"\b", assertion.group()):
+                return True
+    return False
+
+
+def single_literal_case(body):
+    # Collapse nested literal arrays before looking for a top-level separator.
+    match = re.search(r"\breturn\s*\[(.*?)\]\s*;", body, re.S)
+    if not match:
+        return False
+    items = re.sub(r"""(['"])(?:\\.|(?!\1).)*\1""", "value", match[1])
+    if "..." in items or "//" in items or "/*" in items:
+        return False
+    while re.search(r"\[[^\[\]]*\]", items):
+        items = re.sub(r"\[[^\[\]]*\]", "row", items)
+    return bool(re.fullmatch(r"\s*(?:\w+\s*=>\s*)?row\s*,?\s*", items))
+
+
+def check_test_quality(paths, start):
+    for path in paths:
+        if path.suffix != ".php" or not path.is_file() or not {"UnitTests", "IntegrationTests"}.intersection(path.parts):
+            continue
+        methods = list(php_methods(path, start))
+        providers = set()
+        for name, line, annotations, body, touched in methods:
+            if not is_test(name, annotations):
+                continue
+            providers.update(re.findall(r"""(?:@dataProvider\s+|\bDataProvider\(\s*['"])(\w+)""", annotations))
+            if not touched:
+                continue
+            assertions = list(ASSERTION.finditer(body))
+            write = REPOSITORY_WRITE.search(body)
+            if write and assertions and assertions[0].start() < write.start():
+                print(f"WARNING {path}:{line} {name}: assertion before repository write. Check action order.")
+            if "IntegrationTests" in path.parts and REQUEST.search(body) and asserts_gateway_result(body, assertions):
+                print(f"WARNING {path}:{line} {name}: Gateway result asserted in HTTP test. Check test ownership.")
+
+        for name, line, _, body, touched in methods:
+            if touched and name in providers and single_literal_case(body):
+                print(f"WARNING {path}:{line} {name}: single-case provider. Consider an inline example.")
 
 
 def integration_cases(path, start):
@@ -185,6 +247,7 @@ def main():
     paths = changed_files(start)
     list_ui_tests(paths)
     check_unit_order(paths, start)
+    check_test_quality(paths, start)
     reviewed = check_integration(paths, start, reasons)
     typescript = any(
         p.parts[0] == "frontend" and (p.suffix in {".ts", ".tsx"} or p.name.startswith("tsconfig"))

@@ -37,6 +37,10 @@ For roadmap requests stop after the split. For one PR focus on that PR. Do not i
 
 ## Ground the plan in evidence
 
+For a change spanning several decisions, pick precedents by operation. One example may explain how to mutate an object while another shows how to load it safely. Try composing existing operations first. Before proposing a special path, show a real failure under the current transaction, data or API guarantees. A mock alone cannot establish that an interleaving is possible.
+
+For mutations, walk one concrete before → after example through current state, historical values, emitted results and storage where applicable. Identify who supplies defaults on creation and who restores existing values. Check omission, explicit values and invalid input separately. Keep these checks in the reasoning and document only consequential choices.
+
 Separate confirmed outcomes from inferred edge cases. For each proposed fallback, optional value or exceptional branch, trace a concrete trigger from a producer to the consumer. Check constraints, validation and other writers, including imports or older records where relevant. Drop unreachable scenarios. Preserve checks for untrusted input and real failures. If evidence is missing, state the uncertainty and its consequence before turning it into a requirement or test.
 
 For a single test, limit research to relevant behavior and reviews and include a concrete assertion. For roadmaps and PR plans, identify the task notes folder, checkout and base. Read requirements, shared and local specs, card, PRD, discussion, relevant Figma frames, predecessor contracts, AGENTS.md, project guidelines, testing standards and cross-feature review lessons.

@@ -33,6 +33,10 @@ Read the report and check that the relevant base and requirements still match. O
 
 ## Choose the implementation before writing custom logic
 
+Choose examples by responsibility when one feature spans multiple operations. Try the existing sequence with its actual transaction and read semantics before adding alternate loaders, overrides or mixed return types. Require a concrete gap for each extra mechanism.
+
+Trace a successful change through public getters, returned objects, events, responses and persistence as applicable. Expose the updated value consistently and name historical snapshots explicitly. Preserve deliberately different contracts such as pending changes. Assign defaults to the owner of the decision. When creating or restoring an object, check whether an unrelated field silently changes a supplied value or masks invalid input.
+
 Compare the guarantees behind a nearby pattern with this operation. Trace required and optional relationships through constraints, joins, return types and consumer checks. A missing record differs from a nullable field on an existing record. Match the query and types to the states that can occur. Keep guards where input crosses a trust boundary.
 
 When data crosses an API, UI, event or persistence boundary, identify which fields the consumer should receive. Prefer explicit mapping or an existing serializer that defines the contract. Add a hypothetical internal field upstream and check that it stays private. Removing known fields before forwarding the rest leaves future fields exposed. Copying state within the same contract is a separate case.

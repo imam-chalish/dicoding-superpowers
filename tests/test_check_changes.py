@@ -107,6 +107,62 @@ public function test_create_failure() {}
         path.write_text(body)
         return path.relative_to(self.root)
 
+    def test_interrupted_repository_action_only_warns_before_save(self):
+        self.unit("""public function test_save() {
+    self::assertSame(1, $item->count());
+    $this->repository->save($item);
+}
+public function test_publish() {
+    $this->repository->save($item);
+    self::assertTrue($item->published());
+}
+""")
+        result = self.check()
+        self.assertEqual(0, result.returncode)
+        self.assertIn("test_save: assertion before repository write", result.stdout)
+        self.assertNotIn("test_publish:", result.stdout)
+
+    def test_http_gateway_assertion_warns_but_setup_and_gateway_only_tests_do_not(self):
+        self.integration("Orders.php", """public function test_edit() {
+    $item = $this->app->make(OrderGateway::class)->find(1);
+    self::assertSame(3, $item->count);
+    $this->patch('/orders/1');
+}
+public function test_create() {
+    $id = $this->orderGateway->insert($data);
+    $this->post('/orders');
+    self::assertTrue($response->successful());
+}
+""")
+        self.integration("OrderGatewayTest.php", """public function test_find() {
+    self::assertSame(2, $this->orderGateway->find(1)->count);
+}
+""")
+        result = self.check()
+        self.assertEqual(0, result.returncode)
+        self.assertIn("test_edit: Gateway result asserted", result.stdout)
+        self.assertEqual(1, result.stdout.count("WARNING"))
+
+    def test_single_provider_warning_handles_nested_arrays_and_ignores_multiple_rows(self):
+        self.unit("""#[DataProvider('single')]
+public function test_first($data) {}
+public static function single(): array {
+    return ['one' => [['a' => 1, 'b' => 2], 'a,b'],];
+}
+/** @dataProvider multiple */
+public function test_second($data) {}
+public static function multiple(): array { return [[1], [2]]; }
+""")
+        result = self.check()
+        self.assertEqual(0, result.returncode)
+        self.assertIn("single: single-case provider", result.stdout)
+        self.assertEqual(1, result.stdout.count("WARNING"))
+        self.git("add", ".")
+        self.git("commit", "-qm", "existing provider")
+        self.unit(self.root.joinpath("app/tests/UnitTests/ExampleTest.php").read_text() +
+                  "public function test_other() {}\n")
+        self.assertNotIn("WARNING", self.check().stdout)
+
     def test_distinct_endpoints_in_one_file_are_allowed(self):
         self.integration("Crud.php", """
 public function test_index() { $this->get('/items'); }
