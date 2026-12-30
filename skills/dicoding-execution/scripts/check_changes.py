@@ -239,6 +239,23 @@ def diff_lines(start, path):
             new += 1
 
 
+def ui_review_targets(path, code):
+    """Locate common single-line candidates. The checkout's guidelines decide each case."""
+    if path.name.endswith(".hooks.ts") and re.match(r"export (type|interface) \w+", code):
+        yield "UI-TYPE"
+    if path.suffix not in {".tsx", ".jsx"}:
+        return
+    if re.match(r"(?:export )?(?:type|interface) \w+", code):
+        yield "UI-TYPE"
+    if re.search(r"<(?:p|span|label|h[1-6])(?:\s|>)", code):
+        yield "UI-TEXT"
+    icons = re.match(r"""import\s*{([^}]+)}\s*from ['"]lucide-react['"]""", code)
+    if icons and any(not name.strip().endswith("Icon") for name in icons[1].split(",") if name.strip()):
+        yield "UI-ICON"
+    if re.search(r"-\[|className=\{(?!\s*cn\()[^}]*(?:\?(?![?.])|&&)", code):
+        yield "UI-STYLE"
+
+
 def list_review_targets(paths, start, removals_only=False):
     """Point reviewers to decisions and evidence, without guessing semantic defects."""
     found = set()
@@ -264,8 +281,11 @@ def list_review_targets(paths, start, removals_only=False):
                         targets["CASE"].append(number)
                     if CHECK.search(code):
                         targets["ASSERT"].append(number)
-                elif CONDITION.search(code):
-                    targets["BRANCH"].append(number)
+                else:
+                    if CONDITION.search(code):
+                        targets["BRANCH"].append(number)
+                    for label in ui_review_targets(path, code):
+                        targets.setdefault(label, []).append(number)
 
         for label, lines in targets.items():
             if lines:
@@ -321,7 +341,10 @@ def main():
             parser.error("Cannot resolve --previous to a commit")
         if previous != start:
             targets.update(list_review_targets(changed_files(previous), previous, removals_only=True))
-    if targets:
+    if any(label.startswith("UI-") for label in targets):
+        print("Compare UI locations with the frontend guideline, consumers and a sibling folder. "
+              "These are review hints, not confirmed violations.")
+    if targets.intersection({"BRANCH", "ASSERT", "CASE", "REMOVED"}):
         if "REMOVED" in targets:
             print("Trace removed guarantees to surviving assertions before dropping coverage.")
         print("Check a plausible regression against the intended assertion with check_regression.py "

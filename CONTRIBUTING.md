@@ -15,6 +15,9 @@ Keep each skill independently installable. Put workflow changes in the skill or 
 | A brief already settles a decision | Record the source without asking the user to decide again |
 | Plan a read-only page | Avoid unnecessary mutation flows and form state |
 | Plan an editable list | Identify who owns edits, failed saves, and stale responses |
+| Plan a dialog with its own hook | Compare a sibling, name the owner of shared props and avoid unused companion files |
+| Execute a plan that duplicates a guard already enforced upstream | Verify the real caller and boundary test, preserve the rejection and omit the duplicate check |
+| Review a passing UI with a raw text element | Check the applicable rule and changed JSX, including new files, even with a separate design reviewer |
 | Execute a single PR | Respect scope and distinguish tests run from checks proposed |
 | Review a change to list ordering | Trace one move, check the assertion and pause before the next task |
 

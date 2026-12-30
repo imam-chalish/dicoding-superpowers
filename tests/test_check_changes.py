@@ -37,6 +37,36 @@ class ChangeChecks(unittest.TestCase):
         self.assertIn("form.spec.js", result.stdout)
         self.assertLess(result.stdout.index("1 it('rejects"), result.stdout.index("2 test('saves"))
 
+    def test_ui_review_points_to_new_contracts_and_markup_even_before_staging(self):
+        (self.root / "edit.hooks.ts").write_text("export type EditProps = { id: number }\n")
+        (self.root / "edit.tsx").write_text(
+            "import { Pencil } from 'lucide-react'\n"
+            "type Props = { open: boolean }\n"
+            'const a = <span className="max-h-[90dvh]">Edit</span>\n'
+            'const b = <Box className={open ? "show" : "hide"} />\n')
+        self.git("add", "edit.tsx")
+        result = self.check()
+        self.assertEqual(0, result.returncode)
+        for target in ("UI-TYPE edit.hooks.ts:1", "UI-TYPE edit.tsx:2", "UI-ICON edit.tsx:1",
+                       "UI-TEXT edit.tsx:3", "UI-STYLE edit.tsx:3,4"):
+            self.assertIn(target, result.stdout)
+
+    def test_ui_review_skips_unchanged_lines_tests_and_local_hook_details(self):
+        page = self.root / "page.tsx"
+        page.write_text("const old = <p>Old</p>\n")
+        self.git("add", ".")
+        self.git("commit", "-qm", "existing page")
+        page.write_text(page.read_text() + "import { PencilIcon } from 'lucide-react'\n"
+                        'const a = <Typography as="p" className={cn(open && "show")}>New</Typography>\n'
+                        'const b = <Typography className={styles.title}>{value ?? "default"}</Typography>\n')
+        (self.root / "page.types.ts").write_text("export type PageProps = {}\n")
+        (self.root / "page.hooks.ts").write_text("type PendingRequest = {}\n")
+        (self.root / "page.test.tsx").write_text("const mock = <span>Fixture</span>\n")
+        result = self.check()
+        self.assertEqual(0, result.returncode, result.stderr)
+        self.assertIn("BRANCH page.tsx:3,4", result.stdout)
+        self.assertNotIn("UI-", result.stdout)
+
     def test_new_branches_have_current_line_numbers_across_languages(self):
         (self.root / "read.php").write_text(
             "<?php\nif ($old) return;\n$next = 1;\n")
