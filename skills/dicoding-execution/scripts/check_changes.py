@@ -288,7 +288,9 @@ def list_review_targets(paths, start, removals_only=False):
                         targets.setdefault(label, []).append(number)
 
         for label, lines in targets.items():
-            if lines:
+            if label.startswith("UI-"):
+                found.update(f"{label} {path}:{line}" for line in lines)
+            elif lines:
                 found.add(label)
                 previous = f" (old lines at {start[:12]})" if label == "REMOVED" else ""
                 print(f"{label} {path}:{','.join(map(str, lines))}{previous}", flush=True)
@@ -321,7 +323,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--base", required=True, help="PR parent ref or SHA. Use HEAD for local changes only.")
     parser.add_argument("--previous", help="Also inspect tests removed since this earlier PR revision.")
-    parser.add_argument("--reason", action="append", default=[], metavar="PATH::METHOD=EVIDENCE")
+    parser.add_argument("--reason", action="append", default=[], metavar="REVIEW_KEY=EVIDENCE")
     args = parser.parse_args()
     reasons = {}
     for entry in args.reason:
@@ -341,9 +343,17 @@ def main():
             parser.error("Cannot resolve --previous to a commit")
         if previous != start:
             targets.update(list_review_targets(changed_files(previous), previous, removals_only=True))
-    if any(label.startswith("UI-") for label in targets):
-        print("Compare UI locations with the frontend guideline, consumers and a sibling folder. "
-              "These are review hints, not confirmed violations.")
+    pending_ui = False
+    for key in sorted(target for target in targets if target.startswith("UI-")):
+        evidence = reasons.pop(key, "").strip()
+        if evidence:
+            print(f"RETAINED {key}: {evidence}")
+        else:
+            print(f"REVIEW {key}")
+            pending_ui = True
+    if pending_ui:
+        print("Check each UI location against the guideline. Fix violations or supply "
+              "--reason 'UI-KIND path:line=specific evidence' for each justified exception.", file=sys.stderr)
     if targets.intersection({"BRANCH", "ASSERT", "CASE", "REMOVED"}):
         if "REMOVED" in targets:
             print("Trace removed guarantees to surviving assertions before dropping coverage.")
@@ -363,7 +373,7 @@ def main():
             return status
     else:
         print("No frontend TypeScript changes detected.")
-    return 0 if reviewed else 1
+    return 0 if reviewed and not pending_ui else 1
 
 
 if __name__ == "__main__":

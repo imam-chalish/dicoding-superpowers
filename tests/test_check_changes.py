@@ -46,10 +46,28 @@ class ChangeChecks(unittest.TestCase):
             'const b = <Box className={open ? "show" : "hide"} />\n')
         self.git("add", "edit.tsx")
         result = self.check()
-        self.assertEqual(0, result.returncode)
+        self.assertEqual(1, result.returncode)
         for target in ("UI-TYPE edit.hooks.ts:1", "UI-TYPE edit.tsx:2", "UI-ICON edit.tsx:1",
-                       "UI-TEXT edit.tsx:3", "UI-STYLE edit.tsx:3,4"):
+                       "UI-TEXT edit.tsx:3", "UI-STYLE edit.tsx:3", "UI-STYLE edit.tsx:4"):
             self.assertIn(target, result.stdout)
+
+    def test_ui_locations_require_individual_evidence_or_a_fix(self):
+        page = self.root / "dialog.tsx"
+        page.write_text('const a = <Box className="max-h-[90vh]" />\n'
+                        'const b = <span>Title</span>\n')
+        evidence = ("--reason", "UI-TEXT dialog.tsx:2=Design system primitive implementing Typography")
+        self.assertEqual(1, self.check().returncode)
+        partial = self.check(*evidence)
+        self.assertEqual(1, partial.returncode)
+        self.assertIn("REVIEW UI-STYLE dialog.tsx:1", partial.stdout)
+        self.assertIn("RETAINED UI-TEXT dialog.tsx:2", partial.stdout)
+        page.write_text(page.read_text().replace("max-h-[90vh]", "max-h-screen"))
+        self.assertEqual(0, self.check(*evidence).returncode)
+        self.assertNotEqual(0, self.check(*evidence, *evidence).returncode)
+        self.assertNotEqual(0, self.check("--reason", "UI-TEXT dialog.tsx:2= ").returncode)
+        page.write_text("const b = <Typography>Title</Typography>\n")
+        self.assertEqual(1, self.check(*evidence).returncode)
+        self.assertEqual(0, self.check().returncode)
 
     def test_ui_review_skips_unchanged_lines_tests_and_local_hook_details(self):
         page = self.root / "page.tsx"
