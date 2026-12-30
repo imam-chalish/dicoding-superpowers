@@ -126,6 +126,7 @@ public static function data(): array {
         result = self.check("--base", "HEAD~2", "--previous", "HEAD~1")
         self.assertEqual(0, result.returncode, result.stderr)
         self.assertIn("REMOVED format.helpers.test.js:1", result.stdout)
+        self.assertIn("check_regression.py", result.stdout)
         self.assertIn("ASSERT view.test.js:1", result.stdout)
         self.assertNotIn("ASSERT format.helpers.test.js", result.stdout)
         self.assertNotEqual(0, self.check("--previous", "unknown-revision").returncode)

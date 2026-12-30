@@ -104,7 +104,7 @@ Before assigning fixes, apply the [review decision checks](references/feedback.m
 
 ## Verify and report
 
-Before handoff, [check the agreed behavior against evidence](references/verify.md#check-the-agreed-behavior-against-evidence). Include plan acceptance criteria and later decisions. Report missing proof separately from defects.
+Before handoff, [check the agreed behavior against evidence](references/verify.md#check-the-agreed-behavior-against-evidence). Include plan acceptance criteria and later decisions. For risky rules and tests moved or reduced, [verify that the intended assertion fails](references/verify.md#verify-a-regression) with a realistic mistake. Reuse a matching failing test run or use `scripts/check_regression.py` in isolation. Report surviving mistakes and missing proof separately from defects.
 
 Within each unit or UI test group (including Vitest) for the same operation, place rejection cases before success cases in source order. Check the final method order after edits, including review fixes. Keep independent operations separate and preserve test independence.
 

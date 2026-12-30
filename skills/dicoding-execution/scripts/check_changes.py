@@ -241,6 +241,7 @@ def diff_lines(start, path):
 
 def list_review_targets(paths, start, removals_only=False):
     """Point reviewers to decisions and evidence, without guessing semantic defects."""
+    found = set()
     for path in paths:
         if path.suffix not in SOURCE_EXTENSIONS or path.is_symlink():
             continue
@@ -268,8 +269,10 @@ def list_review_targets(paths, start, removals_only=False):
 
         for label, lines in targets.items():
             if lines:
+                found.add(label)
                 previous = f" (old lines at {start[:12]})" if label == "REMOVED" else ""
                 print(f"{label} {path}:{','.join(map(str, lines))}{previous}", flush=True)
+    return found
 
 
 def list_ui_tests(paths):
@@ -310,14 +313,19 @@ def main():
         parser.error("Run from the project root.")
     start = git("merge-base", "HEAD", args.base).strip()
     paths = changed_files(start)
-    list_review_targets(paths, start)
+    targets = list_review_targets(paths, start)
     if args.previous:
         try:
             previous = git("rev-parse", "--verify", "--end-of-options", args.previous + "^{commit}").strip()
         except subprocess.CalledProcessError:
             parser.error("Cannot resolve --previous to a commit")
         if previous != start:
-            list_review_targets(changed_files(previous), previous, removals_only=True)
+            targets.update(list_review_targets(changed_files(previous), previous, removals_only=True))
+    if targets:
+        if "REMOVED" in targets:
+            print("Trace removed guarantees to surviving assertions before dropping coverage.")
+        print("Check a plausible regression against the intended assertion with check_regression.py "
+              "in an isolated copy or cite equivalent failure evidence. This scan did not run tests.")
     list_ui_tests(paths)
     check_unit_order(paths, start)
     check_test_quality(paths, start)

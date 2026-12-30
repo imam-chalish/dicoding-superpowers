@@ -17,7 +17,7 @@ Before accepting a design or test change from any review, including preflight, c
 
 For each finding or missing proof, keep a short working note with the failing example, decision and evidence. Include caveats in follow-up reviews even if the verdict says the fix works.
 
-- **Fixed.** Verify the observable outcome and the layer that now owns the rule. For a behavior bug, point to a regression test in the repository or current diff. Show how it catches the original failure and verify it passes after the fix. Reuse adequate coverage. If automation is impractical, document the reason, reproducible alternative and remaining risk. A temporary probe alone leaves a coverage gap.
+- **Fixed.** Verify the observable outcome and the layer that now owns the rule. For a behavior bug, point to a regression test in the repository or current diff. Show how it catches the original failure and verify it passes after the fix. Reuse adequate coverage. If automation is impractical, document the reason, reproducible alternative and remaining risk. A temporary probe alone leaves a coverage gap. If feedback moves or merges a test, [verify the replacement](verify.md#verify-a-regression) with the old failure before closing the finding.
 - **Declined.** Cite the contract, code or test that contradicts the concern. Recheck the closest alternative before defending the change.
 - **Open.** Keep unresolved decisions, missing tests and unverified outcomes visible. A passing build or a successful retest of another finding cannot close them.
 

@@ -19,8 +19,35 @@ Fix issues within scope and rerun affected checks. Report material trade-offs an
 
 1. Make a short internal list of outcomes from the plan, acceptance criteria and subsequent decisions. For direct fixes use the requested behavior. Include applicable boundary values, unchanged results and state changes while an action is in progress.
 2. For each outcome identify its owner and the exact assertion or observed manual result that distinguishes correct from incorrect behavior. A test title, passing suite or branch hit alone is insufficient. Reuse existing proof across layers. Extend the nearest scenario when possible and add a separate case only for a distinct failure.
-3. Challenge the most consequential or uncertain checks, including boundaries affected by test moves or reductions. In an isolated disposable copy, introduce one plausible regression at a time when feasible. Run the relevant test on the original and the changed copy. Confirm it fails for the expected assertion, then discard the copy. Never alter the working tree, shared services or real data for this experiment. A compile error or unrelated failure proves nothing about the behavior.
-4. If the regression passes, verify that the scenario is reachable and required. Close supported gaps within scope, rerun affected checks on the final diff and repeat independent review. Identify unverified scenarios and reasons explicitly. Keep this proportional to risk. No full mutation suite or separate report is required.
+3. [Verify a regression](#verify-a-regression) for the most consequential or uncertain rules and for distinct guarantees at risk when tests move or shrink. Group cases that expose the same mistake. Skip unrelated changes and equivalent rewrites. No full mutation suite or separate report is required.
+
+## Verify a regression
+
+Predict a plausible mistake, a reachable input and the exact assertion that should fail. Make the fixture distinguish the outcomes.
+
+- For a rejection, keep other inputs valid and assert the specific cause. For a policy boundary, exercise adjacent accepted and rejected values.
+- For a rule with several conditions, satisfy the others and flip the condition under test. A fixture with two reasons to reject can hide a missing guard.
+- For selection or mapping, use distinguishable values and a non-default target. Check the actual destination and payload, including after refresh or retry when relevant. Derive expectations independently of the implementation.
+
+Reuse a red test run if it shows the same assertion failing for the same mistake and the surviving test passes on the fix. A missing method, build failure or a different test going red does not establish this. Otherwise the implementer runs one deliberate fault at a time. Keep reviewers read-only.
+
+Use a separate disposable copy of the current sources and tests, including pending edits, with isolated services and data. Verify the runner actually uses that copy, starts fresh and selects just the intended case. Disable caches that could retain changes. Never edit the original checkout for this experiment. The helper runs the given command directly in the supplied copy. It cannot isolate services or check the rest of the snapshot.
+
+From the original checkout root, adapt this example to the runner's verbose output. Use a unique case name, literal status markers on its line and a specific assertion diagnostic. Pass the command after `--`.
+
+```bash
+python3 "$skill_dir/scripts/check_regression.py" --copy "$scratch" \
+  --source selection.ts --test selection.test.ts --replace 'rows[index]' 'rows[0]' \
+  --case 'selects the requested row' --pass-mark '✓' --fail-mark '×' \
+  --assertion "expected 'A' to be 'B'" -- \
+  node_modules/.bin/vitest run selection.test.ts -t 'selects the requested row' --reporter=verbose --no-color
+```
+
+- `DETECTED` (0) means the case passed, the fault produced the specified failure and the restored case passed again. Inspect the actual assertion and values before claiming coverage.
+- `SURVIVED` (1) means the case stayed green. Check the runner, reachability and requirement. For a real gap strengthen the closest durable test and repeat the same experiment. Avoid adding a new layer just to increase test count.
+- `INCONCLUSIVE` (2) includes mismatched files, ambiguous replacements, unrelated errors and unsupported output. If the runner cannot print these markers or exits differently, perform the same three runs manually in isolation. If safe execution is unavailable, report the unverified behavior and reason.
+
+Discard the copy after the experiment. Rerun affected checks and repeat the applicable review after fixes. Summarize the mistake, test and observed outcome, including unresolved gaps. A static scan or a hypothetical result cannot substitute for an observed failure.
 
 ## Change checks
 
@@ -52,7 +79,7 @@ Group setup, action and assertions in order unless an intermediate observation i
 For validation cases, name the application mistake each case detects. Keep meaningful policy limits, mapping failures and boundary behavior. Avoid repeating a library's own rule matrix. Prefer a direct example for one case unless a shared provider has another purpose.
 
 - For a helper used by one page, check whether a page test already proves its visible behavior. Prefer adding a missing assertion there. Keep separate helper tests for distinct branches or edge cases that are hard to exercise through the page.
-- Before moving, merging or removing tests, map every protected input and outcome to a surviving assertion or a verified change of requirement. Preserve distinct boundaries, failure paths and integration guarantees. For example, a page test that rejects an empty string can still accept a one-character value below the minimum. Try lowering that limit in an isolated copy and check that the replacement test fails for the right reason when feasible. Keep or restore missing coverage and report any unverified guarantee.
+- Before moving, merging or removing tests, map every protected input and outcome to a surviving assertion or a verified change of requirement. Preserve distinct boundaries, failure paths and integration guarantees. For example, a page test that rejects an empty string can still accept a one-character value below the minimum. [Check the replacement test](#verify-a-regression) against that mistake. Keep or restore missing coverage and report any unverified guarantee.
 - Compare supported UI states with page tests, including empty and populated lists. Check what users can see and do, such as counts and link destinations. Flag missing evidence when a broken rendering would still pass.
 
 ## Compare rendered UI with the design
@@ -67,7 +94,7 @@ For validation cases, name the application mistake each case detects. Keep meani
 For a new decision during implementation, use only the design comparison below. Limit it to the affected callers, guarantees and tests. In the second message share the proposed change and any relevant partial diff. The final review still covers the integrated result.
 
 1. Use the roles selected in SKILL.md. Give each reviewer fresh context, confirmed outcomes, constraints, target base and merge base, relevant standards and review lessons. Follow project or author model and effort preferences. Require read-only work without edits, external posts or delegation. Withhold previous verdicts and the implementation conversation. Parallelize only when permitted. Share no findings between reviewers until both return.
-2. **Functional review.** Provide the plan, checkout, scope and diff boundaries. Verify observable behavior, failure paths, authorization, data integrity, concurrency, regressions and test effectiveness. Identify a plausible wrong implementation that passes the tests or show what detects it.
+2. **Functional review.** Provide the plan, checkout, scope and diff boundaries. Verify observable behavior, failure paths, authorization, data integrity, concurrency, regressions and test effectiveness. Independently predict a plausible mistake and identify the fixture and assertion that would expose it. Flag masked failures and missing proof. Ask the implementer to verify uncertain cases using the [regression procedure](#verify-a-regression). Recheck the actual failure and final passing result after fixes.
 3. **Design review when selected.** Use a separate agent and two messages. First, give only requirements and base context. Have the reviewer inspect callers and tests from the base revision, without opening the working tree, plan or diff. Wait for a brief independent approach with owners, sequence and precedents by operation. Then provide the actual diff and plan. Compare with the independent approach. Reuse verified planning research once disclosed if the base and assumptions still hold. Focus on deviations and decisions introduced during implementation. For UI changes include design system reuse, component boundaries, state ownership and interaction consistency.
 
    For each significant deviation, cite a comparable caller or test and show where reuse succeeds or fails. When no equivalent exists, document the nearest mismatch. Apply KISS by comparing equally safe options. Apply YAGNI by identifying the first real consumer. Simulate one likely change and name the owners that must change together. Avoid speculative scaffolding and style-only rewrites. Report a concrete decision even when the current design wins.

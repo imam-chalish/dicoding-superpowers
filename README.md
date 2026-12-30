@@ -81,7 +81,9 @@ Use the actual target ref, including the parent branch for stacked PRs. Repeat `
 
 Execution rechecks assumptions before coding. Unrelated base changes need only a documented impact check. A new material decision during coding gets a focused design review before dependent work. Keep the final review of the integrated change. The design and planning skills share the same standalone helper. It checks local records and cannot verify reviewer identity or reasoning.
 
-During implementation, check each changed branch against real inputs and each changed assertion against the behavior its test names. When moving tests, trace the old cases to equivalent checks. From the application root, run the execution skill's `scripts/check_changes.py --base <PR-parent>` with Python 3. Add `--previous <prior-PR-head>` to also find tests removed between revisions. The [review locations](skills/dicoding-execution/references/verify.md#change-checks) guide inspection. The script cannot decide reachability or equivalent coverage.
+During implementation, check each changed branch against real inputs and each changed assertion against the behavior its test names. When moving tests, trace the old cases to equivalent checks. From the application root, run the execution skill's `scripts/check_changes.py --base <PR-parent>` with Python 3. Add `--previous <prior-PR-head>` to also find tests removed between revisions. The [review locations](skills/dicoding-execution/references/verify.md#change-checks) guide inspection. The scan cannot decide reachability or equivalent coverage.
+
+For a risky rule or a test being replaced, verify the intended assertion against a plausible mistake. Reuse a matching failing run or use [check_regression.py](skills/dicoding-execution/references/verify.md#verify-a-regression) with an isolated copy and a focused test command. It distinguishes an expected assertion failure from a missed regression or an inconclusive run.
 
 ## Configure project context
 
